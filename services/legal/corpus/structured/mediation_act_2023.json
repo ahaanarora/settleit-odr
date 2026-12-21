@@ -1,0 +1,112 @@
+[
+  {
+    "id": "mediation_act_2023_5",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "5",
+    "heading": "Pre-litigation mediation",
+    "text": "(1) Subject to other provisions of this Act, whether any mediation agreement exists or not, any party before filing any suit or proceeding of civil or commercial nature in any court, may take steps to settle the dispute by pre-litigation mediation in accordance with the provisions of this Act:\nProvided that nothing contained in this sub-section shall prevent any court from referring the dispute to mediation at any stage of the proceeding with the consent of the parties.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944192+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_19",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "19",
+    "heading": "Role and conduct of mediator",
+    "text": "(1) The mediator shall assist the parties in an independent, neutral and impartial manner in their attempt to reach an amicable settlement of their dispute.\n(2) The mediator shall be guided by principles of objectivity and fairness and shall give consideration to, among other things, the rights and obligations of the parties, the usages of the trade concerned and the circumstances surrounding the dispute, including any previous business practices between the parties.\n(3) The mediator may conduct the mediation proceedings in such a manner as he considers appropriate, taking into account the circumstances of the case, any wishes that the parties may express and the need for a speedy settlement.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944424+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_20",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "20",
+    "heading": "Mediated settlement agreement",
+    "text": "(1) A mediated settlement agreement means and includes an agreement or contract between some or all of the parties resulting from mediation, settling some or all of the disputes between such parties, and authenticated by the mediator.\n(2) The terms of the mediated settlement agreement shall be reduced into writing and signed by the parties and authenticated by the mediator who shall provide a copy thereof to the parties.\n(3) The agreement may arrive in electronic form and authenticated through electronic signatures as defined under the Information Technology Act, 2000.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944452+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_27",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "27",
+    "heading": "Enforcement of mediated settlement agreement",
+    "text": "(1) A mediated settlement agreement resulting from a mediation signed by the parties and authenticated by the mediator shall be final and binding on the parties and persons claiming under them respectively and enforceable in accordance with the provisions of the Code of Civil Procedure, 1908, in the same manner as if it were a judgment or decree passed by a court.\n(2) The mediated settlement agreement may be relied upon by any of the parties by way of defence, set off or otherwise in any legal proceedings.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944473+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_28",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "28",
+    "heading": "Challenge to mediated settlement agreement",
+    "text": "(1) Notwithstanding anything contained in any other law for the time being in force, where a mediated settlement agreement is sought to be challenged, the party may apply to the court of competent jurisdiction on any of the following grounds, namely:—\n(i) fraud;\n(ii) corruption;\n(iii) impersonation;\n(iv) where the mediation was conducted in disputes relating to matters specified in the First Schedule:\nProvided that an application for challenging the mediated settlement agreement shall be made within ninety days from the date on which the copy of the mediated settlement agreement is received.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944494+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  }
+]

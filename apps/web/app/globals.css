@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F6F7F9;
+  --foreground: #101828;
+  --card: #FFFFFF;
+  --card-foreground: #101828;
+  --primary: #0E6B5C;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #0B5649;
+  --muted: #F2F4F7;
+  --muted-foreground: #475467;
+  --border: #E4E7EC;
+  --border-strong: #D0D5DD;
+  --ring: #0E6B5C;
+
+  /* Semantic status colors */
+  --status-amber-bg: #FEF0C7;
+  --status-amber-text: #B54708;
+  --status-amber-border: #FEDF89;
+  --status-green-bg: #ECFDF3;
+  --status-green-text: #027A48;
+  --status-green-border: #A6F4C5;
+  --status-red-bg: #FEF3F2;
+  --status-red-text: #B42318;
+  --status-red-border: #FECDCA;
+  --status-grey-bg: #F2F4F7;
+  --status-grey-text: #344054;
+  --status-grey-border: #EAECF0;
+}
+
+.dark {
+  --background: #0F1216;
+  --foreground: #F2F4F7;
+  --card: #161B22;
+  --card-foreground: #F2F4F7;
+  --primary: #14B8A6;
+  --primary-foreground: #0F1216;
+  --primary-hover: #0D9488;
+  --muted: #1F242C;
+  --muted-foreground: #98A2B3;
+  --border: #2B323B;
+  --border-strong: #3E4651;
+  --ring: #14B8A6;
+
+  /* Semantic status colors dark */
+  --status-amber-bg: #372005;
+  --status-amber-text: #FDB022;
+  --status-amber-border: #5E3609;
+  --status-green-bg: #052E1C;
+  --status-green-text: #32D583;
+  --status-green-border: #0A5030;
+  --status-red-bg: #370A09;
+  --status-red-text: #F97066;
+  --status-red-border: #6B1713;
+  --status-grey-bg: #1F242C;
+  --status-grey-text: #98A2B3;
+  --status-grey-border: #2B323B;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Monospace for IDs, hashes, timestamps, and currency tabular numerals */
+.font-mono, pre, code {
+  font-family: 'IBM Plex Mono', Menlo, Consolas, monospace;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Document typography (agreements, bundles, certificates only) */
+.font-document {
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+/* Standardized hairline borders and calm controls */
+.hairline-border {
+  border: 1px solid var(--border);
+}
+
+.control-radius {
+  border-radius: 6px;
+}
+
+.card-radius {
+  border-radius: 8px;
+}
+
+/* Custom Scrollbar - calm, discrete */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Print styles for documents */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SettleIt — Final Review Presentation (Rubric #R3)</title>
+<style>
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #e8e4dc;
+    color: #1E2430;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Cover Hero (kept matching beloved dark midnight cover) */
+  .s-cover {
+    background: #0C1222;
+    color: #FFFFFF;
+  }
+  .s-cover::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #C89B54 0%, #8A6A3B 100%);
+  }
+
+  /* Unified Warm Porcelain Canvas across all Inside Slides (2-12) */
+  .s-light {
+    background: #F8F7F2;
+    color: #1E2430;
+  }
+  .s-light::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1E293B 0%, #B88644 100%);
+  }
+
+  @media screen {
+    body.web-deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0 64px 0;
+    }
+    body.web-deck .slide {
+      box-shadow: 0 22px 54px rgba(18, 22, 32, 0.18);
+      border-radius: 6px;
+    }
+    .deck-controls {
+      position: fixed;
+      bottom: 14px;
+      right: 18px;
+      background: rgba(28, 34, 48, 0.94);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(184, 134, 68, 0.55);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      z-index: 999;
+    }
+    .deck-controls button {
+      background: #B88644;
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 11px;
+    }
+  }
+  @media print {
+    .deck-controls { display: none !important; }
+    body { background: transparent; padding: 0; }
+  }
+
+  /* Inside Chrome */
+  .slide-topbar {
+    padding: 20px 56px 0 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-lockup {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .nav-item {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6B7280;
+    padding-bottom: 4px;
+  }
+  .nav-item.active {
+    color: #1E293B;
+    font-weight: 700;
+    border-bottom: 2.5px solid #B88644;
+  }
+  .slide-pill {
+    background: #1E293B;
+    color: #F4E6CE;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .slide-title-row {
+    padding: 8px 56px 0 56px;
+  }
+  .slide-title-row h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: #182235;
+    letter-spacing: -0.01em;
+  }
+  .title-rule {
+    margin: 10px 56px 0 56px;
+    height: 1px;
+    background: #E2DDD3;
+  }
+  .slide-footer {
+    margin-top: auto;
+    padding: 10px 56px 13px 56px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #7A8190;
+    border-top: 1px solid #E5DFD5;
+  }
+
+  /* SLIDE 1 COVER */
+  .ambient-glow-gold {
+    position: absolute;
+    width: 520px; height: 520px;
+    right: 60px; top: 90px;
+    background: radial-gradient(circle, rgba(206,146,62,0.16) 0%, rgba(12,18,34,0) 70%);
+    pointer-events: none;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    height: 100%;
+    padding: 46px 56px 40px 68px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .mru-plate {
+    display: inline-block;
+    background: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    margin-bottom: 34px;
+  }
+  .mru-plate img {
+    height: 50px;
+    width: auto;
+    display: block;
+  }
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #D4A359;
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-family: Georgia, serif;
+    font-size: 74px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .hero-sub {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #EED8B2;
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+  .discipline-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .discipline-row span {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(212,163,89,0.38);
+    color: #E2E8F0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+  .credit-rule {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.16);
+    margin-bottom: 14px;
+  }
+  .credit-line {
+    font-size: 12.5px;
+    color: #CBD5E1;
+    line-height: 1.55;
+  }
+  .credit-line strong { color: #FFFFFF; }
+  .cover-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .cover-right img {
+    max-width: 100%;
+    max-height: 615px;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  /* SLIDE 2 & 11 SPLIT CONTENT + ART */
+  .split-content {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    padding: 20px 56px 12px 56px;
+    flex: 1;
+    align-items: center;
+  }
+  .big-serif-num {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #182235;
+    line-height: 1.1;
+  }
+  .big-serif-desc {
+    font-size: 14px;
+    font-weight: 600;
+    color: #9A6B2F;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .feature-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .f-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 12px;
+    padding: 13px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: 0 5px 16px rgba(24,34,53,0.04);
+  }
+  .f-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: #FFFFFF;
+  }
+  .f-icon.slate { background: #1E293B; }
+  .f-icon.bronze { background: #B88644; }
+  .f-card h4 {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #182235;
+    margin-bottom: 3px;
+  }
+  .f-card p {
+    font-size: 12.8px;
+    color: #4B5563;
+    line-height: 1.4;
+  }
+  .col-right-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .col-right-art img {
+    max-width: 100%;
+    max-height: 505px;
+    object-fit: contain;
+  }
+
+  /* SLIDE 3 PILLARS + TABLE */
+  .four-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 18px 56px 14px 56px;
+  }
+  .p-tile {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 12px;
+    padding: 15px 16px;
+    box-shadow: 0 5px 15px rgba(24,34,53,0.04);
+  }
+  .p-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+  }
+  .p-icon.slate { background: #1E293B; }
+  .p-icon.bronze { background: #B88644; }
+  .p-tile h4 {
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    color: #182235;
+    margin-bottom: 5px;
+  }
+  .p-tile p {
+    font-size: 12.3px;
+    color: #4B5563;
+    line-height: 1.42;
+  }
+  .section-mini-label {
+    padding: 4px 56px 8px 56px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9A6B2F;
+  }
+  .col-left .section-mini-label, .sol-block .section-mini-label { padding: 0 0 8px 0; }
+  .table-wrap {
+    padding: 0 56px;
+  }
+  .pro-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(24,34,53,0.05);
+    border: 1px solid #E5DFD5;
+  }
+  .pro-table th {
+    background: #1E293B;
+    color: #FFFFFF;
+    text-align: left;
+    font-size: 12px;
+    padding: 11px 16px;
+    font-weight: 600;
+  }
+  .pro-table td {
+    padding: 11px 16px;
+    font-size: 12.5px;
+    border-bottom: 1px solid #EFECE6;
+    color: #1F2937;
+  }
+  .pro-table tr.row-highlight td {
+    background: #F4EDE2;
+    border-bottom: none;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .soft-good { background: #E7F3EC; color: #1E5A3A; }
+  .soft-warn { background: #FBF1DB; color: #8A5A12; }
+  .soft-bad { background: #F8E8E8; color: #8C2D2D; }
+  .soft-muted { background: #ECEEF2; color: #475569; }
+
+  /* SLIDE 4 PROBLEM & OBJECTIVES (Harmonized Light Sand + Timeline UI) */
+  .prob-obj-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 24px;
+    padding: 18px 56px 12px 56px;
+    flex: 1;
+    min-height: 0;
+  }
+  .prob-left-card {
+    background: #F1ECE2;
+    border: 1px solid #E0D7C6;
+    border-top: 4px solid #B88644;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .prob-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9A6B2F;
+  }
+  .prob-left-card h3 {
+    font-family: Georgia, serif;
+    font-size: 17.5px;
+    color: #182235;
+    line-height: 1.28;
+  }
+  .prob-left-card p {
+    font-size: 12.2px;
+    color: #374151;
+    line-height: 1.42;
+  }
+  .prob-mini-ui {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    max-height: 315px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .prob-mini-ui .bw-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+  }
+  .obj-right-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .obj-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    flex: 1;
+  }
+  .obj-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 12px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(24,34,53,0.04);
+  }
+  .obj-num {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1E293B;
+    background: #F1ECE2;
+    border: 1px solid #DFD3BE;
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .obj-card h4 {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #182235;
+    margin-bottom: 2px;
+  }
+  .obj-card p {
+    font-size: 12.3px;
+    color: #4B5563;
+    line-height: 1.38;
+  }
+
+  /* SLIDE 5 SOLUTIONS + BROWSER MOCKUP */
+  .sol-grid {
+    display: grid;
+    grid-template-columns: 0.90fr 1.10fr;
+    gap: 24px;
+    padding: 18px 56px 10px 56px;
+    flex: 1;
+    min-height: 0;
+  }
+  .sol-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .sol-block {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 5px 15px rgba(24,34,53,0.04);
+  }
+  .sol-upgrade-sand {
+    background: #F1ECE2;
+    border: 1px solid #DECFA9;
+    border-left: 4px solid #B88644;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 5px 15px rgba(24,34,53,0.04);
+  }
+  .up-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9A6B2F;
+    margin-bottom: 10px;
+  }
+  .clean-ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .clean-ul li {
+    font-size: 12.8px;
+    line-height: 1.42;
+    padding-left: 16px;
+    position: relative;
+    color: #282E3C;
+  }
+  .clean-ul li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 7px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #B88644;
+  }
+  .sol-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .chip-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .chip {
+    flex: 1;
+    text-align: center;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .chip.slate { background: #1E293B; }
+  .chip.bronze { background: #B88644; }
+
+  /* BROWSER WINDOW CHROME */
+  .browser-win {
+    background: #FFFFFF;
+    border: 1px solid #DCD5C9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(24,34,53,0.08);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .bw-bar {
+    height: 28px;
+    background: #EFECE6;
+    border-bottom: 1px solid #E2DCD2;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .bw-dots { display: flex; gap: 6px; }
+  .bw-dots span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .d-red { background: #E8706A; }
+  .d-amber { background: #E9BA56; }
+  .d-green { background: #62B87A; }
+  .bw-url {
+    background: #FFFFFF;
+    color: #69707E;
+    font-size: 9.8px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    flex: 1;
+    text-align: center;
+    max-width: 75%;
+    margin: 0 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bw-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: #FFFFFF;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .bw-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* SLIDE 6 METHODOLOGY + ARCH */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 56px 14px 56px;
+  }
+  .flow-step {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid #E2DDD3;
+    border-top: 3.5px solid #1E293B;
+    border-radius: 12px;
+    padding: 12px 15px;
+    box-shadow: 0 5px 14px rgba(24,34,53,0.04);
+  }
+  .flow-step.accent {
+    background: #F4EDE2;
+    border-top-color: #B88644;
+  }
+  .fs-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9A6B2F;
+  }
+  .flow-step h4 {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #182235;
+    margin: 2px 0 4px 0;
+  }
+  .flow-step p {
+    font-size: 11.5px;
+    color: #4B5563;
+    line-height: 1.35;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    font-weight: 700;
+    color: #B88644;
+  }
+  .arch-split {
+    display: grid;
+    grid-template-columns: 1.85fr 0.9fr;
+    gap: 22px;
+    padding: 4px 56px 12px 56px;
+    flex: 1;
+    min-height: 0;
+  }
+  .arch-left { display: flex; min-height: 0; }
+  .arch-right {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 18px rgba(24,34,53,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .arch-right h4 {
+    font-family: Georgia, serif;
+    font-size: 16.5px;
+    color: #182235;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #EFECE6;
+    padding-bottom: 8px;
+  }
+  .clean-ul.compact { gap: 12px; }
+
+  /* SLIDE 7 & 8 IMPLEMENTATION 3-COLUMN GALLERY */
+  .demo-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 18px 56px 12px 56px;
+    flex: 1;
+    min-height: 0;
+  }
+  .demo-card3 {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .demo-card3 .browser-win { height: 392px; flex: none; }
+  .demo-card3 h4 {
+    font-family: Georgia, serif;
+    font-size: 15.5px;
+    color: #182235;
+    margin: 12px 0 4px 0;
+  }
+  .demo-card3 p {
+    font-size: 12.2px;
+    color: #4B5563;
+    line-height: 1.42;
+  }
+
+  /* SLIDE 9 TIMELINE & TEAM */
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    padding: 10px 56px 6px 56px;
+    position: relative;
+  }
+  .tl-line {
+    position: absolute;
+    left: 145px; right: 145px; top: 32px;
+    height: 4px;
+    background: linear-gradient(90deg, #1E293B 0%, #B88644 100%);
+    z-index: 1;
+  }
+  .tl-node {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .tl-dot {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #1E293B;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px auto;
+    border: 3px solid #E5DFD5;
+    box-shadow: 0 5px 12px rgba(24,34,53,0.12);
+  }
+  .tl-dot.bronze { background: #B88644; }
+  .tl-node h5 {
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    color: #182235;
+    margin-bottom: 4px;
+  }
+  .tl-node p {
+    font-size: 11.5px;
+    color: #69707E;
+    line-height: 1.35;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 4px 56px 10px 56px;
+    flex: 1;
+    align-items: stretch;
+  }
+  .team-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 6px 18px rgba(24,34,53,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .avatar {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 17px; font-weight: 700;
+    color: #FFFFFF;
+  }
+  .avatar.slate { background: #1E293B; }
+  .avatar.bronze { background: #B88644; }
+  .t-meta h4 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: #182235;
+  }
+  .t-meta span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #9A6B2F;
+  }
+  .team-card p {
+    font-size: 12.5px;
+    color: #4B5563;
+    line-height: 1.48;
+  }
+
+  /* SLIDE 10 RESULTS */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 16px 56px 14px 56px;
+  }
+  .kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-top: 3px solid #B88644;
+    border-radius: 12px;
+    padding: 13px 16px;
+    box-shadow: 0 5px 15px rgba(24,34,53,0.04);
+  }
+  .kpi-val {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 4px;
+  }
+  .kpi-val.slate { color: #1E293B; }
+  .kpi-val.bronze { color: #9A6B2F; }
+  .kpi-lbl {
+    font-size: 13px;
+    font-weight: 700;
+    color: #182235;
+    margin-bottom: 2px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: #69707E;
+  }
+  .charts-row3 {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr 1.15fr;
+    gap: 14px;
+    padding: 0 56px;
+    flex: 1;
+    min-height: 0;
+  }
+  .chart-box {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 6px 18px rgba(24,34,53,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+  .chart-box img {
+    max-width: 100%;
+    max-height: 295px;
+    object-fit: contain;
+  }
+  .honest-note {
+    padding: 8px 56px 4px 56px;
+    text-align: center;
+    font-size: 11px;
+    font-style: italic;
+    color: #69707E;
+  }
+
+  /* SLIDE 11 BENEFITS & OUTCOMES */
+  .benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .b-item {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 10px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #282E3C;
+    box-shadow: 0 4px 12px rgba(24,34,53,0.04);
+  }
+  .b-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #1E293B; flex-shrink: 0;
+  }
+  .b-dot.bronze { background: #B88644; }
+  .outcome-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .out-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .out-badge {
+    background: #1E293B;
+    color: #F4E6CE;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    min-width: 225px;
+    text-align: center;
+  }
+  .out-badge.bronze { background: #B88644; color: #FFFFFF; }
+  .out-desc { font-size: 12.5px; color: #4B5563; }
+
+  /* SLIDE 12 SDGs & HARMONIZED CLOSING */
+  .sdg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 18px 56px 16px 56px;
+    flex: 1;
+  }
+  .sdg-card {
+    background: #FFFFFF;
+    border: 1px solid #E5DFD5;
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: 0 6px 18px rgba(24,34,53,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 5px solid #1E293B;
+  }
+  .sdg-card.sand {
+    background: #F4EFE6;
+    border-left-color: #B88644;
+  }
+  .sdg-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .sdg-pill {
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .sdg-pill.slate { background: #1E293B; }
+  .sdg-pill.bronze { background: #B88644; }
+  .sdg-top h4 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: #182235;
+  }
+  .sdg-card p {
+    font-size: 13px;
+    color: #4B5563;
+    line-height: 1.45;
+  }
+  .closing-sand {
+    margin: 0 56px 14px 56px;
+    background: #F1ECE2;
+    border: 1px solid #DECFA9;
+    border-left: 6px solid #1E293B;
+    border-radius: 14px;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .closing-sand h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: #182235;
+    margin-bottom: 2px;
+  }
+  .closing-sand p {
+    font-size: 13.5px;
+    color: #4B5563;
+  }
+  .closing-badge {
+    background: #1E293B;
+    color: #F4E6CE;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body class="web-deck">
+  
+    <section class="slide s-cover" id="slide-1">
+      <div class="ambient-glow-gold"></div>
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div class="mru-plate">
+            <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/scratch/mru_logo.png" alt="Manav Rachna University">
+          </div>
+          <div class="hero-tag">END-TERM PROJECT EVALUATION &bull; RUBRIC #R3</div>
+          <h1 class="hero-title">SettleIt</h1>
+          <p class="hero-sub">Explainable AI-Assisted Online Dispute<br>Resolution Platform</p>
+          <div class="discipline-row">
+            <span>CSE (AI &amp; ML)</span>
+            <span>Cybersecurity</span>
+            <span>Indian Law</span>
+            <span>Game Theory</span>
+          </div>
+          <div class="cover-credits">
+            <div class="credit-rule"></div>
+            <p class="credit-line"><strong>Students:</strong> Ahaan Arora (2K24CSUN01220) &bull; Shorya Gupta (2K24CSUN01252) &bull; Ujjwal Sejwal (2K24CSUN01255)</p>
+            <p class="credit-line"><strong>School:</strong> School of Engineering, Dept. of CSE (AI &amp; ML), Manav Rachna University</p>
+            <p class="credit-line"><strong>Faculty Mentor:</strong> Dr. Arushi Malik &nbsp;&bull;&nbsp; December, 2026</p>
+          </div>
+        </div>
+        <div class="cover-right">
+          <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/cover_justice_1797860071755.jpg" alt="Digital Justice Scales">
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="slide s-light" id="slide-2">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item active">Context</span><span class="nav-item ">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">02 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Background &amp; Motivation</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="split-content">
+        <div class="col-left">
+          <div class="big-serif-num">Claims up to &#8377;5,00,000</div>
+          <div class="big-serif-desc">Millions of retail refunds, non-deliveries, defective gadgets &amp; unpaid MSME bills stall across India every year.</div>
+          <div class="feature-stack">
+            <div class="f-card">
+              <div class="f-icon bronze"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div>
+                <h4>Background: Court Delays Exceed Claim Size</h4>
+                <p>For &#8377;15,000&ndash;&#8377;65,000 disputes, advocate fees and months of waiting in consumer commissions outweigh the disputed value.</p>
+              </div>
+            </div>
+            <div class="f-card">
+              <div class="f-icon slate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <div>
+                <h4>Motivation 1: E-Commerce Portals Are Closed Boxes</h4>
+                <p>Support tickets give arbitrary partial payouts with zero reasoning and no verification that uploaded bills stayed intact.</p>
+              </div>
+            </div>
+            <div class="f-card">
+              <div class="f-icon bronze"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <div>
+                <h4>Motivation 2: Raw AI Chatbots Risk Legal Errors</h4>
+                <p>Cloud LLMs can invent fake statutory sections, expose citizen PII to third-party servers, and bypass certified human mediators.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-right-art">
+          <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/context_editorial_1797860078872.jpg" alt="Indian Digital Commerce & Fairness">
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-3">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item active">Context</span><span class="nav-item ">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">03 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Why Interdisciplinary? &amp; Literature Review</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="four-pillars">
+        <div class="p-tile">
+          <div class="p-icon slate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg></div>
+          <h4>Computer Science</h4>
+          <p>Reads complaints locally, pulls key amounts/dates, and classifies 5 dispute types in ~1.5 ms.</p>
+        </div>
+        <div class="p-tile">
+          <div class="p-icon bronze"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>Cybersecurity</h4>
+          <p>Locks exhibits, offers, and signatures inside a tamper-evident SHA-256 fingerprint chain.</p>
+        </div>
+        <div class="p-tile">
+          <div class="p-icon slate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div>
+          <h4>Indian Law</h4>
+          <p>Aligns with Consumer Protection Act 2019, Mediation Act 2023 (Sec 27), BSA Sec 63 &amp; DPDPA.</p>
+        </div>
+        <div class="p-tile">
+          <div class="p-icon bronze"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></div>
+          <h4>Economics</h4>
+          <p>Applies Nash bargaining fallback weights to propose practical compromises fair to both parties.</p>
+        </div>
+      </div>
+
+      <div class="section-mini-label">LITERATURE REVIEW &amp; COMPARISON WITH EXISTING PLATFORMS</div>
+      <div class="table-wrap">
+        <table class="pro-table">
+          <thead>
+            <tr>
+              <th>Existing System / Study</th>
+              <th>Speed</th>
+              <th>Clear Reasoning</th>
+              <th>Verified Indian Law</th>
+              <th>Tamper-Proof Audit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Civil Courts &amp; DCDRC [5]</strong></td>
+              <td><span class="badge soft-warn">Months&ndash;Years</span></td>
+              <td><span class="badge soft-good">&check; Written Order</span></td>
+              <td><span class="badge soft-good">&check; Full Authority</span></td>
+              <td><span class="badge soft-warn">Manual / Paper</span></td>
+            </tr>
+            <tr>
+              <td><strong>Shopping Support Portals</strong></td>
+              <td><span class="badge soft-muted">Moderate</span></td>
+              <td><span class="badge soft-bad">&times; Hidden Formula</span></td>
+              <td><span class="badge soft-bad">&times; Not Shown</span></td>
+              <td><span class="badge soft-bad">&times; Mutable Tickets</span></td>
+            </tr>
+            <tr>
+              <td><strong>Smartsettle &amp; Public LLMs [1,2,3]</strong></td>
+              <td><span class="badge soft-good">Fast</span></td>
+              <td><span class="badge soft-warn">Varies Randomly</span></td>
+              <td><span class="badge soft-bad">&times; Can Invent Laws</span></td>
+              <td><span class="badge soft-bad">&times; Cloud Exposure</span></td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>SettleIt (Proposed System)</strong></td>
+              <td><span class="badge soft-good">&check; Instant Local</span></td>
+              <td><span class="badge soft-good">&check; Clear Score Steps</span></td>
+              <td><span class="badge soft-good">&check; Citation Guard</span></td>
+              <td><span class="badge soft-good">&check; SHA-256 Chain</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-4">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item active">Context</span><span class="nav-item ">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">04 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Problem Statement &amp; Project Objectives</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="prob-obj-grid">
+        <div class="prob-left-card">
+          <div class="prob-kicker">CORE PROBLEM STATEMENT</div>
+          <h3>Consumers &amp; MSMEs need transparent, affordable digital justice</h3>
+          <p>Disputes up to <strong>&#8377;5,00,000</strong> routinely stall because courts are expensive, corporate tickets give zero reasoning, and public AI chatbots hallucinate statutes.</p>
+          <div class="prob-mini-ui">
+            
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / cockpit — Unified Case Timeline</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/docket_ingestion_case_cockpit_verified.png" alt="settleit.in / cockpit — Unified Case Timeline">
+      </div>
+    </div>
+    
+          </div>
+        </div>
+        <div class="obj-right-col">
+          <div class="section-mini-label" style="padding: 0 0 8px 0;">DEFINED PROJECT OBJECTIVES</div>
+          <div class="obj-stack">
+            <div class="obj-card">
+              <div class="obj-num">01</div>
+              <div>
+                <h4>Guided 3-Tier ODR Pipeline</h4>
+                <p>Progress disputes smoothly from Direct Negotiation to Human Mediation and Arbitration up to &#8377;5,00,000.</p>
+              </div>
+            </div>
+            <div class="obj-card">
+              <div class="obj-num">02</div>
+              <div>
+                <h4>Flexible Intake &amp; PDF Petition Upload</h4>
+                <p>Allow guided complaint filing or full PDF/TXT Consumer Commission petition upload with bilingual Hindi viewing.</p>
+              </div>
+            </div>
+            <div class="obj-card">
+              <div class="obj-num">03</div>
+              <div>
+                <h4>Explainable Evidence &amp; Nash Bargaining</h4>
+                <p>Score supporting receipts clearly (25&ndash;98%) and propose three balanced settlement options as decision support.</p>
+              </div>
+            </div>
+            <div class="obj-card">
+              <div class="obj-num">04</div>
+              <div>
+                <h4>Citation-Checked Law &amp; Privacy Ledger</h4>
+                <p>Verify Indian statutes via BM25, require mediator override reasons, mask public names &amp; lock actions in SHA-256.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-5">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item active">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">05 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Proposed Solutions &amp; Review Updates (Rubric a)</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="sol-grid">
+        <div class="sol-left">
+          <div class="sol-block">
+            <div class="section-mini-label">CORE PLATFORM SOLUTIONS</div>
+            <ul class="clean-ul">
+              <li><strong>Agreed vs. Disputed Matrix:</strong> Shows both parties' claims clearly side-by-side.</li>
+              <li><strong>Three Balanced Options:</strong> High Restitution, Nash Compromise &amp; +15% Store Credit.</li>
+              <li><strong>Sec 27 OTP + DPDPA Verify:</strong> Signed agreements tracked via UTR/AWB with masked initials.</li>
+            </ul>
+          </div>
+          <div class="sol-upgrade-sand">
+            <div class="up-tag">INCORPORATED AFTER PREVIOUS REVIEW (RUBRIC a)</div>
+            <ul class="clean-ul">
+              <li><strong>1. Discreet Role Dropdown:</strong> Clean sidebar session selector replacing prominent persona buttons.</li>
+              <li><strong>2. Real PDF Petition Upload:</strong> Upload live public Consumer Court files for instant decomposition.</li>
+              <li><strong>3. Hindi Mode &amp; Speed Fix:</strong> One-click Hindi petition view and faster cockpit loading.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sol-right">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / dockets / PUB-2026-3371 — IndiGo Petition</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/live_file_upload_decomposition_verified.png" alt="settleit.in / dockets / PUB-2026-3371 — IndiGo Petition">
+      </div>
+    </div>
+    
+          <div class="chip-bar">
+            <span class="chip slate">&check; Discreet RBAC Dropdown</span>
+            <span class="chip bronze">&check; Live PDF Upload</span>
+            <span class="chip slate">&check; Hindi Reading Mode</span>
+          </div>
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-6">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item active">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">06 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Proposed Methodology &amp; Solution Model</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="flow-row">
+        <div class="flow-step">
+          <span class="fs-badge">STEP 01</span>
+          <h4>Read &amp; Sort</h4>
+          <p>Regex &amp; TF-IDF extract amounts, dates &amp; class (~1.5 ms)</p>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step accent">
+          <span class="fs-badge">STEP 02</span>
+          <h4>Score Proof</h4>
+          <p>Weights exhibit types + SHA-256 digests + matching facts</p>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">
+          <span class="fs-badge">STEP 03</span>
+          <h4>Suggest &amp; Check</h4>
+          <p>3 Nash offers + BM25 India Code citation blocker</p>
+        </div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step accent">
+          <span class="fs-badge">STEP 04</span>
+          <h4>Mediate &amp; Seal</h4>
+          <p>Human override gate + SHA-256 ledger to Sec 27</p>
+        </div>
+      </div>
+
+      <div class="arch-split">
+        <div class="arch-left">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">System Architecture &bull; Next.js 14 + FastAPI (67 Endpoints) + Local AI + Audit Ledger</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/scratch/settleit_fig1_arch.png" alt="System Architecture &bull; Next.js 14 + FastAPI (67 Endpoints) + Local AI + Audit Ledger">
+      </div>
+    </div>
+    
+        </div>
+        <div class="arch-right">
+          <h4>Architecture Overview</h4>
+          <ul class="clean-ul compact">
+            <li><strong>Next.js 14 Frontend:</strong> Role-based portal, wizard, docket cockpit &amp; analytics.</li>
+            <li><strong>FastAPI Backend:</strong> 67 REST/WS endpoints across 17 routers &amp; 11 SQL tables.</li>
+            <li><strong>Zero-Cloud AI:</strong> Runs entirely locally on CPU without third-party LLMs.</li>
+            <li><strong>Privacy &amp; Audit:</strong> Sequential SHA-256 ledger + masked public verify.</li>
+          </ul>
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-7">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item ">Solution</span><span class="nav-item active">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">07 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Implementation of the Solution Design (1/2)</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="demo-three">
+        <div class="demo-card3">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / wizard</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/stage2_case_file_verified.png" alt="settleit.in / wizard">
+      </div>
+    </div>
+    
+          <h4>Guided Filing Wizard</h4>
+          <p>Collects claim details, respondent contact &amp; shows a live Dossier Summary Preview before signing.</p>
+        </div>
+        <div class="demo-card3">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / evidence-score</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/live_case_docket_verified.png" alt="settleit.in / evidence-score">
+      </div>
+    </div>
+    
+          <h4>90% AI Evidence Assessment</h4>
+          <p>Scores document completeness (100%), SHA-256 hashes (100%) &amp; numbered exhibits C-1 to R-1.</p>
+        </div>
+        <div class="demo-card3">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / audit-sealed</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/stage2_respondent_portal_verified.png" alt="settleit.in / audit-sealed">
+      </div>
+    </div>
+    
+          <h4>SHA-256 Offer Sealing</h4>
+          <p>Confirms each respondent counter-offer is sealed into the tamper-evident ledger (#SET-2026-5148).</p>
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-8">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item ">Solution</span><span class="nav-item active">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">08 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Implementation of the Solution Design (2/2)</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="demo-three">
+        <div class="demo-card3">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / mediator</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/stage3_final_mediator_audit_verified.png" alt="settleit.in / mediator">
+      </div>
+    </div>
+    
+          <h4>Mediator Workbench</h4>
+          <p>Empowered under Mediation Act 2023 with private caucus tools and mandatory AI override logging.</p>
+        </div>
+        <div class="demo-card3">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / legal-rag</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/stage5_legal_rag_verified.png" alt="settleit.in / legal-rag">
+      </div>
+    </div>
+    
+          <h4>Grounded Legal Search</h4>
+          <p>Displays verified Consumer Protection &amp; E-Commerce Rules excerpts with citation audit reporting.</p>
+        </div>
+        <div class="demo-card3">
+          
+    <div class="browser-win ">
+      <div class="bw-bar">
+        <div class="bw-dots">
+          <span class="d-red"></span><span class="d-amber"></span><span class="d-green"></span>
+        </div>
+        <div class="bw-url">settleit.in / analytics</div>
+      </div>
+      <div class="bw-body">
+        <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/stage4_analytics_verified.png" alt="settleit.in / analytics">
+      </div>
+    </div>
+    
+          <h4>Live System Analytics</h4>
+          <p>Tracks live SQL performance: 9.7-day median turnaround, 33.3% acceptance &amp; &#8377;17.45L claimed.</p>
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-9">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item ">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">09 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Work Distribution &amp; Project Plan (Progress Till Completion)</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="section-mini-label">FIVE-PHASE EXECUTION ROADMAP &mdash; ALL PHASES 100% COMPLETED</div>
+      <div class="timeline-track">
+        <div class="tl-line"></div>
+        <div class="tl-node">
+          <div class="tl-dot">&check;</div>
+          <h5>Phase 1 &bull; Foundation</h5>
+          <p>11 SQL tables, RBAC login &amp; 30 SQLite disputes</p>
+        </div>
+        <div class="tl-node">
+          <div class="tl-dot bronze">&check;</div>
+          <h5>Phase 2 &bull; AI &amp; Fairness</h5>
+          <p>TF-IDF classifier, NER &amp; 3 Nash offers</p>
+        </div>
+        <div class="tl-node">
+          <div class="tl-dot">&check;</div>
+          <h5>Phase 3 &bull; Legal RAG</h5>
+          <p>20 India Code sections &amp; citation guard</p>
+        </div>
+        <div class="tl-node">
+          <div class="tl-dot bronze">&check;</div>
+          <h5>Phase 4 &bull; Audit &amp; PDFs</h5>
+          <p>SHA-256 ledger &amp; court PDF ingestion</p>
+        </div>
+        <div class="tl-node">
+          <div class="tl-dot">&check;</div>
+          <h5>Phase 5 &bull; QA &amp; Docs</h5>
+          <p>Mediator desk, benchmarks, Report &amp; Paper</p>
+        </div>
+      </div>
+
+      <div class="section-mini-label" style="margin-top: 12px;">WORK DISTRIBUTION AMONG TEAM MEMBERS</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar slate">AA</div>
+          <div class="t-meta">
+            <h4>Ahaan Arora</h4>
+            <span>2K24CSUN01220 &bull; School of Engineering</span>
+          </div>
+          <p>Built 11-table database schema, FastAPI backend (67 endpoints), SHA-256 tamper ledger, DPDPA public verify API &amp; end-to-end integration.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar bronze">SG</div>
+          <div class="t-meta">
+            <h4>Shorya Gupta</h4>
+            <span>2K24CSUN01252 &bull; School of Engineering</span>
+          </div>
+          <p>Developed regex NER, TF-IDF + Logistic Regression claim classifier, evidence strength scorer, Nash offer engine &amp; simulation benchmarks.</p>
+        </div>
+        <div class="team-card">
+          <div class="avatar slate">US</div>
+          <div class="t-meta">
+            <h4>Ujjwal Sejwal</h4>
+            <span>2K24CSUN01255 &bull; School of Engineering</span>
+          </div>
+          <p>Indexed India Code corpus &amp; YAML playbooks, built BM25 search + citation guard, PDF petition parser &amp; automated verification tests.</p>
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-10">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item ">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item ">Impact</span></div>
+      <div class="slide-pill">10 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Evaluation &amp; Results</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-val slate">92.0%</div>
+          <div class="kpi-lbl">Unseen Claim Accuracy</div>
+          <div class="kpi-sub">23 / 25 paraphrased (vs. 76% Random Forest)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val bronze">74.5%</div>
+          <div class="kpi-lbl">Simulated Settlements</div>
+          <div class="kpi-sub">149 / 200 disputes settled pre-arbitration</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val slate">~7.3 Days</div>
+          <div class="kpi-lbl">Mean Resolution Time</div>
+          <div class="kpi-sub">89.8 / 100 average Nash fairness score</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val bronze">&lt; 3.3 ms</div>
+          <div class="kpi-lbl">Standard CPU Speed</div>
+          <div class="kpi-sub">NLP (1.5 ms), Ledger (0.9 ms), RAG (1.3 ms)</div>
+        </div>
+      </div>
+
+      <div class="charts-row3">
+        <div class="chart-box">
+          <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/scratch/dsa_figs/fig3_model_comp.png" alt="Classifier Model Comparison">
+        </div>
+        <div class="chart-box">
+          <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/scratch/dsa_figs/fig4_confusion.png" alt="Confusion Matrices">
+        </div>
+        <div class="chart-box">
+          <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/scratch/dsa_figs/fig5_outcomes_latency.png" alt="Simulation Outcomes & CPU Latency">
+        </div>
+      </div>
+      <div class="honest-note">
+        Honest QA Summary: 15 of 17 automated pytest checks passed; 2 flagged out-of-vocabulary wording ('double charged') &amp; SQL analytics schema keys; 19/20 statutes await admin verification.
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-11">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item ">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item active">Impact</span></div>
+      <div class="slide-pill">11 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>Benefits of the Project &amp; Completed Outcomes</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="split-content">
+        <div class="col-left">
+          <div class="section-mini-label">BENEFITS OF THE PROJECT (REAL WORLD)</div>
+          <div class="benefit-list">
+            <div class="b-item">
+              <div class="b-dot"></div>
+              <div><strong>Saves Time &amp; Legal Fees:</strong> Helps citizens &amp; MSMEs settle &#8377;10K&ndash;&#8377;5L disputes without costly court visits.</div>
+            </div>
+            <div class="b-item">
+              <div class="b-dot bronze"></div>
+              <div><strong>Clear &amp; Bilingual UI:</strong> Plain-English and Hindi reasoning replaces secret helpdesk rejections.</div>
+            </div>
+            <div class="b-item">
+              <div class="b-dot"></div>
+              <div><strong>Privacy-Safe Proof:</strong> SHA-256 locks verify receipts stayed untouched while hiding public party names.</div>
+            </div>
+          </div>
+
+          <div class="section-mini-label" style="margin-top: 16px;">EXPECTED OUTCOMES STATUS (RUBRIC e &amp; f)</div>
+          <div class="outcome-pills">
+            <div class="out-row">
+              <span class="out-badge">&check; Working Web Application</span>
+              <span class="out-desc">Full Next.js 14 + FastAPI platform with PDF upload</span>
+            </div>
+            <div class="out-row">
+              <span class="out-badge bronze">&check; Research Paper Manuscript</span>
+              <span class="out-desc">Empirical benchmarks, fairness &amp; classifier evaluation</span>
+            </div>
+            <div class="out-row">
+              <span class="out-badge">&check; 22-Page Project Report</span>
+              <span class="out-desc">MRU formatted PDF &amp; Word report with diagrams</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-right-art">
+          <img src="file:///C:/Users/HP/.gemini/antigravity/brain/5b7831f4-31fc-4676-a923-3f3b7636e51e/impact_editorial_1797860073704.jpg" alt="Fair Agreement Illustration">
+        </div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+
+    <section class="slide s-light" id="slide-12">
+      
+    <div class="slide-topbar">
+      <div class="brand-lockup">SettleIt</div>
+      <div class="nav-pills"><span class="nav-item ">Context</span><span class="nav-item ">Solution</span><span class="nav-item ">Live Demo</span><span class="nav-item ">Plan & Results</span><span class="nav-item active">Impact</span></div>
+      <div class="slide-pill">12 / 12</div>
+    </div>
+    <div class="slide-title-row">
+      <h2>SDG Impact Statement and Assessment</h2>
+    </div>
+    <div class="title-rule"></div>
+    
+      <div class="sdg-grid">
+        <div class="sdg-card">
+          <div class="sdg-top">
+            <span class="sdg-pill slate">SDG 16 &bull; Target 16.3</span>
+            <h4>Peace, Justice &amp; Strong Institutions</h4>
+          </div>
+          <p>Makes fast, statute-grounded dispute resolution accessible for everyday citizens without heavy court expenses or multi-month delays.</p>
+        </div>
+        <div class="sdg-card sand">
+          <div class="sdg-top">
+            <span class="sdg-pill bronze">SDG 8 &bull; Target 8.3</span>
+            <h4>Decent Work &amp; Economic Growth</h4>
+          </div>
+          <p>Supports MSME overdue invoice recovery and optional +15% store credit settlements to protect small-enterprise cashflow.</p>
+        </div>
+        <div class="sdg-card sand">
+          <div class="sdg-top">
+            <span class="sdg-pill bronze">SDG 9 &bull; Target 9.c</span>
+            <h4>Industry, Innovation &amp; Infrastructure</h4>
+          </div>
+          <p>Delivers sub-4 ms offline AI triage, Nash calculation &amp; ledger auditing on standard laptops without expensive GPU infrastructure.</p>
+        </div>
+        <div class="sdg-card">
+          <div class="sdg-top">
+            <span class="sdg-pill slate">SDG 10 &bull; Target 10.2</span>
+            <h4>Reduced Inequalities</h4>
+          </div>
+          <p>Balances bargaining power between individual buyers and large corporations via objective evidence weights and bilingual Hindi access.</p>
+        </div>
+      </div>
+
+      <div class="closing-sand">
+        <div>
+          <h3>Thank You!</h3>
+          <p>SettleIt Live Application Ready for End-Term Demonstration &amp; Jury Q&amp;A</p>
+        </div>
+        <div class="closing-badge">MRU FINAL REVIEW &bull; DEC 2026</div>
+      </div>
+      
+    <div class="slide-footer">
+      <span>Manav Rachna University, Faridabad &nbsp;&bull;&nbsp; End-Term Project Evaluation (Rubric #R3)</span>
+      <span>SettleIt &bull; Explainable Indian ODR</span>
+    </div>
+    
+    </section>
+    
+  <div class="deck-controls">
+    <span id="deck-counter">12 Slides &bull; SettleIt Final Review</span>
+    <button onclick="scrollSlide(-1)">&larr; Prev</button>
+    <button onclick="scrollSlide(1)">Next &rarr;</button>
+  </div>
+  <script>
+    let cur = 1;
+    function scrollSlide(delta) {
+      cur = Math.max(1, Math.min(12, cur + delta));
+      const el = document.getElementById('slide-' + cur);
+      if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); scrollSlide(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); scrollSlide(-1); }
+    });
+  </script>
+</body>
+</html>

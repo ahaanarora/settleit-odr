@@ -1,0 +1,29 @@
+# Dependencies & Build Outputs
+node_modules/
+apps/web/.next/
+apps/web/out/
+.netlify/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Local Database & Uploaded Evidence
+*.db
+*.sqlite
+*.sqlite3
+storage/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,36 @@
+# OFFICIAL INDIA CODE RAW FORMAT - PLACEHOLDER SAMPLE
+# Source: India Code Legislative Repository (https://www.indiacode.nic.in)
+# Act: Consumer Protection Act, 2019 (Act No. 35 of 2019)
+# Enactment Date: 9th August 2019
+
+[METADATA]
+ACT_NAME: Consumer Protection Act
+ACT_YEAR: 2019
+SOURCE_URL: https://www.indiacode.nic.in/handle/123456789/15256
+STATUS: PENDING_OFFICIAL_VERIFICATION
+
+SECTION 2(7) - Definition of "consumer"
+"consumer" means any person who—
+(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any user of such goods other than the person who buys such goods for consideration paid or promised... but does not include a person who obtains such goods for resale or for any commercial purpose; or
+(ii) hires or avails of any service for a consideration which has been paid or promised or partly paid and partly promised...
+
+SECTION 2(11) - Definition of "deficiency"
+"deficiency" means any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance which is required to be maintained by or under any law for the time being in force or has been undertaken to be performed by a person in pursuance of a contract or otherwise in relation to any service and includes—
+(i) any act of negligence or omission or commission by such person to the consumer;
+(ii) deliberate withholding of relevant information by such person to the consumer.
+
+SECTION 2(47) - Definition of "unfair trade practice"
+"unfair trade practice" means a trade practice which, for the purpose of promoting the sale, use or supply of any goods or for the provision of any service, adopts any unfair method or unfair or deceptive practice including refusing after selling goods or providing services to take back or withdraw defective goods or to refund the consideration contemplated.
+
+SECTION 35 - Manner in which complaint shall be made
+(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by—
+(a) the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided;
+(b) any recognised consumer association, whether the consumer to whom the goods sold or delivered or service provided is a member of such association or not...
+
+SECTION 84 - Liability of product manufacturer
+A product manufacturer shall be liable in a product liability action, if—
+(a) the product contains a manufacturing defect; or
+(b) the product is defective in design; or
+(c) there is a deviation from manufacturing specifications; or
+(d) the product does not conform to the express warranty; or
+(e) the product fails to contain adequate instructions of correct usage to prevent any harm or any warning regarding improper or incorrect usage.

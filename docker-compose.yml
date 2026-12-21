@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    container_name: settleit-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./settleit.db
+      - SECRET_KEY=settleit-secure-secret-key-super-random-2026-university-odr
+      - OFFLINE_AI_ONLY=true
+      - USE_EXTERNAL_LLM=false
+      - STORAGE_DIR=/app/storage/evidence
+      - TRADITIONAL_AVG_DAYS=180
+      - TRADITIONAL_AVG_COST_INR=25000
+      - TRADITIONAL_ACCEPTANCE_RATE=0.42
+    volumes:
+      - settleit-db-data:/app/data
+      - settleit-evidence-data:/app/storage/evidence
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: settleit-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - api
+
+volumes:
+  settleit-db-data:
+  settleit-evidence-data:

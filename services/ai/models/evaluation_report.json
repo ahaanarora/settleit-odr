@@ -1,0 +1,86 @@
+{
+  "benchmark_meta": {
+    "title": "SettleIt ODR Simulation & Model Benchmark Report",
+    "evaluated_at": "2026-11-19T03:51:16.562702+00:00",
+    "sample_size": 200,
+    "nature_of_data": "Synthetic Simulation (Academic Benchmarking)",
+    "disclaimer": "All figures in this report are generated through controlled synthetic conflict simulations and algorithmic tests. They do not constitute empirically verified court records or real-world litigation statistics."
+  },
+  "classifier_metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_category_report": {
+      "b2b_invoice": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "defective_product": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "non_delivery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "refund": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "service_quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 200.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 200.0
+      }
+    }
+  },
+  "dispute_resolution_metrics": {
+    "total_simulated": 200,
+    "settlements_accepted": 149,
+    "settlement_acceptance_rate_pct": 74.5,
+    "average_resolution_time_days": 7.28,
+    "median_resolution_time_days": 4.4,
+    "average_fairness_score": 89.82,
+    "fairness_score_std_dev": 0.71,
+    "option_selection_distribution": {
+      "Option 1": 71,
+      "Option 2": 56,
+      "Option 3": 22,
+      "Rejected/Escalated": 51
+    },
+    "tier_resolution_breakdown": {
+      "negotiation": 103,
+      "mediation": 46,
+      "arbitration": 51
+    }
+  },
+  "comparative_analysis": {
+    "traditional_baseline_days": 180.0,
+    "settleit_simulated_days": 7.28,
+    "resolution_velocity_multiplier": "24.7x faster",
+    "traditional_acceptance_baseline_pct": 42.0,
+    "settleit_acceptance_pct": 74.5,
+    "baseline_caveat": "Traditional baseline is a configurable parameter based on commercial litigation estimates."
+  }
+}

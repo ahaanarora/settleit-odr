@@ -1,0 +1,79 @@
+{
+  "rules": {
+    "refund": {
+      "principle_name": "Merchant Duty of Restitution and Prompt Cancellation",
+      "core_tenet": "Where consideration has been paid for goods/services that are timely cancelled or returned under merchant policy, withholding funds constitutes unjust retention.",
+      "dispute_factors": {
+        "timely_cancellation": 0.35,
+        "receipt_or_return_proof": 0.40,
+        "unopened_merchandise": 0.25
+      },
+      "default_settlement_distribution": {
+        "option_a_ratio": 1.00,
+        "option_b_ratio": 0.75,
+        "option_c_ratio": 0.85
+      },
+      "standard_guideline": "Full monetary reimbursement is standard when return or cancellation occurs within stated time limits. For partial usage or restocking overheads, a 15-25% administrative deduction or equivalent store voucher bonus is customary."
+    },
+    "non_delivery": {
+      "principle_name": "Risk of Loss in Commercial Logistics and Carrier Verification",
+      "core_tenet": "The merchant bears the risk of loss in transit until physical delivery is verified at the buyer's designated delivery address by objective courier documentation.",
+      "dispute_factors": {
+        "courier_loss_confirmation": 0.45,
+        "cctv_or_residence_denial": 0.30,
+        "transit_threshold_breach": 0.25
+      },
+      "default_settlement_distribution": {
+        "option_a_ratio": 1.00,
+        "option_b_ratio": 0.60,
+        "option_c_ratio": 1.00
+      },
+      "standard_guideline": "Non-delivered items mandate complete financial restitution or prioritized express replacement at merchant expense. In cases of contested neighborhood handoff, temporary 50-70% escrow releases pending courier investigation are standard."
+    },
+    "defective_product": {
+      "principle_name": "Implied Warranty of Merchantability and Latent Defect Remediation",
+      "core_tenet": "Goods sold must conform to reasonable commercial standards and be fit for their ordinary purpose. Latent defects present upon delivery trigger statutory remedies of repair, replacement, or price abatement.",
+      "dispute_factors": {
+        "technician_diagnostic_report": 0.40,
+        "unboxing_photo_or_video": 0.35,
+        "prompt_defect_notification": 0.25
+      },
+      "default_settlement_distribution": {
+        "option_a_ratio": 1.00,
+        "option_b_ratio": 0.50,
+        "option_c_ratio": 0.75
+      },
+      "standard_guideline": "For severe non-functional defects, full replacement or complete refund is justified. For minor cosmetic or repairable flaws, a proportional price concession (30-50%) or certified technician repair with extended warranty satisfies commercial fairness."
+    },
+    "service_quality": {
+      "principle_name": "Doctrine of Substantial Performance and Quantum Meruit Valuation",
+      "core_tenet": "When a service provider substantially performs a contractual obligation but departs in minor respects, the customer is entitled to a diminution in contract price reflecting the shortfall in quality or cost of completion.",
+      "dispute_factors": {
+        "contractual_kpi_metrics": 0.40,
+        "documented_shortfall_evidence": 0.35,
+        "opportunity_to_cure_provided": 0.25
+      },
+      "default_settlement_distribution": {
+        "option_a_ratio": 0.85,
+        "option_b_ratio": 0.50,
+        "option_c_ratio": 0.65
+      },
+      "standard_guideline": "Where performance is deficient but confers partial value, quantum meruit valuation awards the provider reasonable value of usable work, while crediting the claimant for remediation expenditures and missed milestones."
+    },
+    "b2b_invoice": {
+      "principle_name": "Prompt Notice of Discrepancy and Good-Faith Offset Principle",
+      "core_tenet": "In commercial transactions between business entities, failure to issue timely written objection upon receipt of invoice or delivery of goods constitutes prima facie acceptance. Disputed line items should be segregated while undisputed balances are disbursed promptly.",
+      "dispute_factors": {
+        "master_agreement_rate_schedule": 0.35,
+        "signed_timesheets_or_delivery_slips": 0.40,
+        "formal_written_discrepancy_notice": 0.25
+      },
+      "default_settlement_distribution": {
+        "option_a_ratio": 0.95,
+        "option_b_ratio": 0.70,
+        "option_c_ratio": 0.80
+      },
+      "standard_guideline": "Undisputed milestone amounts should be released immediately (typically 70-80% of invoice total), while contentious variance or service credits are negotiated under structured installment or credit memo adjustments."
+    }
+  }
+}

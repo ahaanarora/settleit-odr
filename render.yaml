@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: settleit-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DEMO_MODE
+        value: "false"
+      - key: OFFLINE_AI_ONLY
+        value: "true"
+      - key: USE_EXTERNAL_LLM
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true

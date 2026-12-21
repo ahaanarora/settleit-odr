@@ -1,0 +1,46 @@
+# OFFICIAL INDIA CODE STATUTE TEXT - PLACEHOLDER SAMPLE FOR VERIFICATION
+# Source: India Code (https://www.indiacode.nic.in/handle/123456789/15256)
+# Act No. 35 of 2019
+
+[METADATA]
+ACT_NAME: Consumer Protection Act
+ACT_YEAR: 2019
+SOURCE_URL: https://www.indiacode.nic.in/handle/123456789/15256
+STATUS: PENDING_OFFICIAL_VERIFICATION
+
+SECTION 2(7) - Definition of "consumer"
+"consumer" means any person who—
+(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any user of such goods other than the person who buys such goods for consideration paid or promised... but does not include a person who obtains such goods for resale or for any commercial purpose; or
+(ii) hires or avails of any service for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any beneficiary of such service other than the person who hires or avails of the services for consideration paid or promised...
+
+SECTION 2(11) - Definition of "deficiency"
+"deficiency" means any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance which is required to be maintained by or under any law for the time being in force or has been undertaken to be performed by a person in pursuance of a contract or otherwise in relation to any service and includes—
+(i) any act of negligence or omission or commission by such person which causes loss or injury to the consumer;
+(ii) deliberate withholding of relevant information by such person to the consumer.
+
+SECTION 2(47) - Definition of "unfair trade practice"
+"unfair trade practice" means a trade practice which, for the purpose of promoting the sale, use or supply of any goods or for the provision of any service, adopts any unfair method or unfair or deceptive practice including—
+(a) falsely representing that the goods are of a particular standard, quality, quantity, grade, composition, style or model;
+(b) refusing, after selling goods or providing services, to take back or withdraw defective goods or to withdraw or discontinue deficient services and to refund the consideration thereof within the period stipulated in the bill or cash memorandum or within thirty days.
+
+SECTION 35 - Manner in which complaint shall be made
+(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by—
+(a) the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided;
+(b) any recognised consumer association, whether the consumer to whom the goods sold or delivered or service provided is a member of such association or not;
+(c) one or more consumers, where there are numerous consumers having the same interest; or
+(d) the Central Government, the Central Authority or the State Government.
+
+SECTION 39 - Findings of District Commission and orders of relief
+(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices are proved, it shall issue an order to the opposite party directing him to do one or more of the following things, namely:—
+(a) to remove the defect pointed out by the appropriate laboratory from the goods in question;
+(b) to replace the goods with new goods of similar description which shall be free from any defect;
+(c) to return to the complainant the price, or, as the case may be, the charges paid by the complainant along with such interest on such price or charges as may be decided;
+(d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury suffered by the consumer due to the negligence of the opposite party.
+
+SECTION 84 - Liability of product manufacturer
+A product manufacturer shall be liable in a product liability action, if—
+(a) the product contains a manufacturing defect;
+(b) the product is defective in design;
+(c) there is a deviation from manufacturing specifications;
+(d) the product does not conform to the express warranty;
+(e) the product fails to contain adequate instructions of correct usage to prevent any harm or any warning regarding improper or incorrect usage.

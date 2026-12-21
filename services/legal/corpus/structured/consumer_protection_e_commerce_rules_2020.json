@@ -1,0 +1,90 @@
+[
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_4",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "4",
+    "heading": "Duties of e-commerce entities",
+    "text": "(1) An e-commerce entity shall appoint a nodal person of contact or an alternate senior designated functionary who is a resident of India, to ensure compliance with the provisions of the Act or the rules made thereunder.\n(2) Every e-commerce entity shall establish an adequate grievance redressal mechanism having regard to the number of grievances ordinarily received by such entity from India, and shall appoint a grievance officer for consumer grievance redressal...\n(3) Every e-commerce entity shall ensure that the grievance officer acknowledges the receipt of any consumer complaint within forty-eight hours and redresses the complaint within one month from the date of receipt of the complaint.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942006+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_5",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "5",
+    "heading": "Liabilities of marketplace e-commerce entities",
+    "text": "(1) A marketplace e-commerce entity shall require an undertaking from sellers on its platform that description, images, and other content pertaining to goods or services on their platform is accurate and corresponds directly with the appearance, nature, quality, purpose and other general features of such good or service.\n(2) Every marketplace e-commerce entity shall provide in a clear and accessible manner, displayed prominently to its users at the appropriate place on its platform, information relating to return, refund, exchange, warranty and guarantee, delivery and shipment, modes of payment, and grievance redressal mechanism.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942059+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_6",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "6",
+    "heading": "Duties of sellers on marketplace",
+    "text": "(1) No seller offering goods or services through a marketplace e-commerce entity shall adopt any unfair trade practice whether in the course of the offer on the marketplace e-commerce platform or otherwise.\n(2) No seller shall falsely represent itself as a consumer and post reviews about goods or services or misrepresent the quality or the features of any goods or services.\n(3) No seller shall refuse to take back goods, or withdraw or discontinue services purchased or agreed to be purchased, or refuse to refund consideration paid if such goods and services are defective, deficient or spurious, or if the characteristics or features of the goods or services do not match the representations made.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942111+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_7",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "7",
+    "heading": "Duties with respect to refund of payment",
+    "text": "(1) Every e-commerce entity shall effect all refunds requested by consumers in accordance with the prescribed terms, within a reasonable period of time, or as per the guidelines issued by the Reserve Bank of India or any other competent authority under any law for the time being in force.\n(2) An e-commerce entity shall not impose cancellation charges on consumers embarking on transactions after confirming purchase unless similar charges are also borne by the e-commerce entity if they cancel the purchase order unilaterally for any reason.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942138+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  }
+]

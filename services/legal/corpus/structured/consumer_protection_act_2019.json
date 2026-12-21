@@ -1,0 +1,112 @@
+[
+  {
+    "id": "consumer_protection_act_2019_27",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(7)",
+    "heading": "Definition of \"consumer\"",
+    "text": "\"consumer\" means any person who—\n(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any user of such goods other than the person who buys such goods for consideration paid or promised... but does not include a person who obtains such goods for resale or for any commercial purpose; or\n(ii) hires or avails of any service for a consideration which has been paid or promised or partly paid and partly promised...",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947523+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_211",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(11)",
+    "heading": "Definition of \"deficiency\"",
+    "text": "\"deficiency\" means any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance which is required to be maintained by or under any law for the time being in force or has been undertaken to be performed by a person in pursuance of a contract or otherwise in relation to any service and includes—\n(i) any act of negligence or omission or commission by such person to the consumer;\n(ii) deliberate withholding of relevant information by such person to the consumer.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947573+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_247",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(47)",
+    "heading": "Definition of \"unfair trade practice\"",
+    "text": "\"unfair trade practice\" means a trade practice which, for the purpose of promoting the sale, use or supply of any goods or for the provision of any service, adopts any unfair method or unfair or deceptive practice including refusing after selling goods or providing services to take back or withdraw defective goods or to refund the consideration contemplated.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947601+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_35",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "35",
+    "heading": "Manner in which complaint shall be made",
+    "text": "(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by—\n(a) the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided;\n(b) any recognised consumer association, whether the consumer to whom the goods sold or delivered or service provided is a member of such association or not...",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947640+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_84",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "84",
+    "heading": "Liability of product manufacturer",
+    "text": "A product manufacturer shall be liable in a product liability action, if—\n(a) the product contains a manufacturing defect; or\n(b) the product is defective in design; or\n(c) there is a deviation from manufacturing specifications; or\n(d) the product does not conform to the express warranty; or\n(e) the product fails to contain adequate instructions of correct usage to prevent any harm or any warning regarding improper or incorrect usage.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947668+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  }
+]

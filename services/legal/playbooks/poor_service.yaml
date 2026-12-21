@@ -1,0 +1,40 @@
+dispute_type: poor_service
+display_name: Deficiency in Service / Service Failure
+description: Substandard performance, unilateral cancellation, negligence, or breach of service level agreements in hospitality, travel, IT services, logistics, or professional services.
+
+statutory_provisions:
+  - act: Consumer Protection Act, 2019
+    section: "2(11)"
+    heading: Definition of deficiency
+    relevance: Any fault, shortcoming, or inadequacy in quality or manner of service undertaken by contract.
+  - act: Consumer Protection Act, 2019
+    section: "35"
+    heading: Manner in which complaint shall be made
+    relevance: Authorizes individual consumer or collective complaint for service deficiency.
+  - act: Mediation Act, 2023
+    section: "Section 5"
+    heading: Pre-litigation mediation
+    relevance: Encourages voluntary pre-litigation mediation prior to formal adjudication.
+
+limitation_and_notice_periods:
+  statutory_limitation: 2 years from date service deficiency occurred
+  statutory_notice_period: 15 days written notice detailing deficiency
+  recommended_settlement_window: 10 to 14 days
+
+key_evidence:
+  mandatory:
+    - Service contract, booking confirmation, or SLA agreement
+    - Proof of consideration paid
+    - Contemporaneous logs, screenshots, correspondence documenting service failure
+  supporting:
+    - Escalation emails with service provider support
+    - Proof of additional out-of-pocket expenses incurred due to failure
+
+typical_remedies:
+  - Partial or full refund of service fees
+  - Free re-performance or cure of service by senior personnel
+  - Service credit note with extended validity
+  - Compensation for direct out-of-pocket expenses
+
+settlement_guidelines:
+  travel_and_hospitality: Carrier/hotel initiated cancellations require 100% refund without cancellation penalties, plus reimbursement of documented alternate transit costs where applicable.

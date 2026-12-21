@@ -1,0 +1,35 @@
+# OFFICIAL INDIA CODE STATUTE TEXT - PLACEHOLDER SAMPLE FOR VERIFICATION
+# Source: India Code (https://www.indiacode.nic.in/handle/123456789/19082)
+# Act No. 32 of 2023
+
+[METADATA]
+ACT_NAME: Mediation Act
+ACT_YEAR: 2023
+SOURCE_URL: https://www.indiacode.nic.in/handle/123456789/19082
+STATUS: PENDING_OFFICIAL_VERIFICATION
+
+SECTION 5 - Pre-litigation mediation
+(1) Subject to other provisions of this Act, whether any mediation agreement exists or not, any party before filing any suit or proceeding of civil or commercial nature in any court, may take steps to settle the dispute by pre-litigation mediation in accordance with the provisions of this Act:
+Provided that nothing contained in this sub-section shall prevent any court from referring the dispute to mediation at any stage of the proceeding with the consent of the parties.
+
+SECTION 19 - Role and conduct of mediator
+(1) The mediator shall assist the parties in an independent, neutral and impartial manner in their attempt to reach an amicable settlement of their dispute.
+(2) The mediator shall be guided by principles of objectivity and fairness and shall give consideration to, among other things, the rights and obligations of the parties, the usages of the trade concerned and the circumstances surrounding the dispute, including any previous business practices between the parties.
+(3) The mediator may conduct the mediation proceedings in such a manner as he considers appropriate, taking into account the circumstances of the case, any wishes that the parties may express and the need for a speedy settlement.
+
+SECTION 20 - Mediated settlement agreement
+(1) A mediated settlement agreement means and includes an agreement or contract between some or all of the parties resulting from mediation, settling some or all of the disputes between such parties, and authenticated by the mediator.
+(2) The terms of the mediated settlement agreement shall be reduced into writing and signed by the parties and authenticated by the mediator who shall provide a copy thereof to the parties.
+(3) The agreement may arrive in electronic form and authenticated through electronic signatures as defined under the Information Technology Act, 2000.
+
+SECTION 27 - Enforcement of mediated settlement agreement
+(1) A mediated settlement agreement resulting from a mediation signed by the parties and authenticated by the mediator shall be final and binding on the parties and persons claiming under them respectively and enforceable in accordance with the provisions of the Code of Civil Procedure, 1908, in the same manner as if it were a judgment or decree passed by a court.
+(2) The mediated settlement agreement may be relied upon by any of the parties by way of defence, set off or otherwise in any legal proceedings.
+
+SECTION 28 - Challenge to mediated settlement agreement
+(1) Notwithstanding anything contained in any other law for the time being in force, where a mediated settlement agreement is sought to be challenged, the party may apply to the court of competent jurisdiction on any of the following grounds, namely:—
+(i) fraud;
+(ii) corruption;
+(iii) impersonation;
+(iv) where the mediation was conducted in disputes relating to matters specified in the First Schedule:
+Provided that an application for challenging the mediated settlement agreement shall be made within ninety days from the date on which the copy of the mediated settlement agreement is received.
