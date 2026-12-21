@@ -162,7 +162,8 @@ async def stream_ai_analysis(
                 data = json.dumps({"token": token + " "})
                 yield f"data: {data}\n\n"
                 await asyncio.sleep(0.04)
-            yield f"data: {json.dumps({'token': '\n'})}\n\n"
+            newline_payload = json.dumps({"token": "\n"})
+            yield f"data: {newline_payload}\n\n"
             await asyncio.sleep(0.1)
 
     return StreamingResponse(token_generator(), media_type="text/event-stream")
