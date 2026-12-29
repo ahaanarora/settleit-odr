@@ -37,7 +37,11 @@ import {
   FileCheck,
   Gavel,
   Languages,
-  BookOpen
+  BookOpen,
+  Download,
+  Sparkles,
+  Eye,
+  FolderOpen
 } from 'lucide-react';
 import AuditChainInspector from '@/components/dispute/AuditChainInspector';
 import NegotiationLadder from '@/components/dispute/NegotiationLadder';
@@ -80,9 +84,12 @@ export default function DisputeCaseRoomPage() {
   const [chatInput, setChatInput] = useState('');
   const [isSending, setIsSending] = useState(false);
 
-  // Evidence upload
+  // Evidence upload & Stored Case Files Dossier
   const [uploadingEvidence, setUploadingEvidence] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [storedFiles, setStoredFiles] = useState<any[]>([]);
+  const [dossierAnalysis, setDossierAnalysis] = useState<any | null>(null);
+  const [analyzingDossier, setAnalyzingDossier] = useState(false);
 
   const loadCaseData = async () => {
     setLoadError(null);
@@ -109,17 +116,19 @@ export default function DisputeCaseRoomPage() {
             ]
       );
 
-      const [tl, msgs, evs, audit] = await Promise.all([
+      const [tl, msgs, evs, audit, filesRes] = await Promise.all([
         api.getCaseTimeline(caseId).catch(() => []),
         api.getMessages(caseId).catch(() => []),
         api.getEvidence(caseId).catch(() => []),
         api.getAuditTrail(caseId).catch(() => []),
+        api.getCaseDossierFiles(caseId).catch(() => ({ files: [] })),
       ]);
 
       setTimeline(tl);
       setMessages(msgs);
       setEvidenceList(evs);
       setAuditChain(audit);
+      setStoredFiles(filesRes?.files || []);
     } catch (err: any) {
       console.error('Failed to load case data', err);
       setLoadError(err?.message || 'Failed to retrieve dispute docket');
@@ -161,6 +170,7 @@ export default function DisputeCaseRoomPage() {
       setEvidenceList(evs);
       setTimeline(tl);
       setAuditChain(audit);
+      api.getCaseDossierFiles(caseId).then((r) => setStoredFiles(r?.files || [])).catch(() => {});
     } catch (err: any) {
       alert(err.message || 'Evidence upload failed');
     } finally {
@@ -180,6 +190,18 @@ export default function DisputeCaseRoomPage() {
       console.error('Failed to send message', err);
     } finally {
       setIsSending(false);
+    }
+  };
+
+  const handleAnalyzeStoredDossier = async () => {
+    setAnalyzingDossier(true);
+    try {
+      const res = await api.analyzeCaseDossier(caseId);
+      setDossierAnalysis(res);
+    } catch (err: any) {
+      alert(err?.message || 'Failed to analyze stored case dossier');
+    } finally {
+      setAnalyzingDossier(false);
     }
   };
 
@@ -299,13 +321,24 @@ export default function DisputeCaseRoomPage() {
             </div>
           </div>
 
-          <div className="text-right shrink-0">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase">
-              {isHi ? 'दावा राशि' : 'Claim Value'}
-            </span>
-            <span className="text-2xl font-bold font-mono text-slate-900">
-              ₹{c.claim_amount?.toLocaleString('en-IN')}
-            </span>
+          <div className="flex flex-col sm:items-end gap-2 shrink-0">
+            <div className="sm:text-right">
+              <span className="text-[10px] font-mono text-slate-400 block uppercase">
+                {isHi ? 'दावा राशि' : 'Claim Value'}
+              </span>
+              <span className="text-2xl font-bold font-mono text-slate-900">
+                ₹{c.claim_amount?.toLocaleString('en-IN')}
+              </span>
+            </div>
+            <a
+              href={`${api.getBackendBaseUrl().replace(/\/api\/v1$/, '')}/api/v1/cases/${caseId}/dossier/pdf?inline=1`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md shadow-xs transition-colors"
+            >
+              <FolderOpen className="w-3.5 h-3.5" />
+              <span>{isHi ? 'केस फ़ाइल खोलें (.pdf)' : 'Open Case File (.pdf)'}</span>
+            </a>
           </div>
         </div>
 
@@ -673,6 +706,158 @@ export default function DisputeCaseRoomPage() {
                     <p className="text-[10px] text-slate-500 mt-1 leading-relaxed">{f.detail}</p>
                   </div>
                 ))}
+              </div>
+            )}
+          </div>
+
+          {/* Stored Real Case Files & Official Dossier Card */}
+          <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <FolderOpen className="w-4 h-4 text-[#0E6B5C]" />
+                  <h2 className="text-base font-bold text-slate-900">
+                    {isHi ? 'संग्रहीत केस फ़ाइलें एवं आधिकारिक डॉकेट' : 'Stored Case Files & Official Dossier'}
+                  </h2>
+                  <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded font-semibold">
+                    {storedFiles.length} {isHi ? 'फ़ाइलें संग्रहीत' : 'Stored Files'}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {isHi
+                    ? 'इस मामले से संबंधित सभी वास्तविक दस्तावेज़ व साक्ष्य फ़ाइलें खोलें, डाउनलोड करें और लाइव AI सत्यापन चलाएँ।'
+                    : 'Open or download the complete case dossier PDF and every stored exhibit attached to this case, or verify live AI analysis.'}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={`${api.getBackendBaseUrl().replace(/\/api\/v1$/, '')}/api/v1/cases/${caseId}/dossier/pdf?inline=1`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-medium rounded-md transition-colors"
+                >
+                  <Eye className="w-3.5 h-3.5 text-[#0E6B5C]" />
+                  <span>{isHi ? 'पूरी फ़ाइल खोलें' : 'Open Full Dossier'}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleAnalyzeStoredDossier}
+                  disabled={analyzingDossier}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md shadow-xs transition-colors disabled:opacity-50"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>
+                    {analyzingDossier
+                      ? (isHi ? 'विश्लेषण जारी...' : 'Analyzing Case File...')
+                      : (isHi ? 'फ़ाइल का AI विश्लेषण करें' : 'Analyze Stored Case File')}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {storedFiles.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                {storedFiles.map((sf: any) => {
+                  const baseOrigin = api.getBackendBaseUrl().replace(/\/api\/v1$/, '');
+                  return (
+                    <div
+                      key={sf.id}
+                      className="p-3 bg-slate-50/70 border border-slate-200 rounded-md flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[#0E6B5C]">
+                            {sf.exhibit_number || 'DOC'}
+                          </span>
+                          <span className="font-semibold text-slate-900 truncate" title={sf.file_name}>
+                            {sf.file_name}
+                          </span>
+                        </div>
+                        <div className="text-[10px] font-mono text-slate-500 mt-1 truncate">
+                          {(sf.file_size / 1024).toFixed(1)} KB • SHA-256: {sf.sha256_hash?.slice(0, 14)}...
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <a
+                          href={`${baseOrigin}${sf.open_url}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2 py-1 bg-white hover:bg-teal-50 border border-slate-200 text-[#0E6B5C] rounded font-mono text-[11px] font-semibold inline-flex items-center gap-1"
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span>{isHi ? 'खोलें' : 'Open'}</span>
+                        </a>
+                        <a
+                          href={`${baseOrigin}${sf.download_url}`}
+                          download={sf.file_name}
+                          className="px-2 py-1 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded font-mono text-[11px] inline-flex items-center gap-1"
+                        >
+                          <Download className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Live AI Verification Result on Stored Case File */}
+            {dossierAnalysis && (
+              <div className="p-4 bg-teal-50/50 border border-teal-200 rounded-lg space-y-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-200/60 pb-2">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-[#0E6B5C]" />
+                    <span className="font-bold text-slate-900">
+                      {isHi ? 'संग्रहीत केस फ़ाइल पर AI सत्यापन परिणाम' : 'AI Verification Output on Stored Case File'}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-[#0E6B5C] font-semibold">
+                    {dossierAnalysis.analysis_ms} ms • {translateCategory(dossierAnalysis.docket?.dispute_type, language)}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
+                  <div className="p-2 bg-white rounded border border-teal-100">
+                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'साक्ष्य बल' : 'Evidence Score'}</span>
+                    <strong className="text-sm text-[#0E6B5C]">{dossierAnalysis.ai_scores?.overall_evidence_score}%</strong>
+                  </div>
+                  <div className="p-2 bg-white rounded border border-teal-100">
+                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'वैधानिक मिलान' : 'Statutory Match'}</span>
+                    <strong className="text-sm text-slate-900">{dossierAnalysis.ai_scores?.statutory_grounding_score}%</strong>
+                  </div>
+                  <div className="p-2 bg-white rounded border border-teal-100">
+                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'समझौता सीमा' : 'Fair Range'}</span>
+                    <strong className="text-sm text-slate-900">
+                      ₹{dossierAnalysis.reference_range?.min_amount?.toLocaleString('en-IN')}–₹{dossierAnalysis.reference_range?.max_amount?.toLocaleString('en-IN')}
+                    </strong>
+                  </div>
+                  <div className="p-2 bg-white rounded border border-teal-100">
+                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'सुलह संभावना' : 'Settlement Score'}</span>
+                    <strong className="text-sm text-emerald-700">{dossierAnalysis.ai_scores?.settlement_likelihood}%</strong>
+                  </div>
+                </div>
+
+                {dossierAnalysis.legal_reasoning?.decision_summary && (
+                  <p className="text-slate-700 leading-relaxed font-sans">
+                    <strong className="text-slate-900">{isHi ? 'विधिक तर्क:' : 'Reasoning:'}</strong>{' '}
+                    {dossierAnalysis.legal_reasoning.decision_summary}
+                  </p>
+                )}
+
+                {dossierAnalysis.legal_reasoning?.applied_laws && dossierAnalysis.legal_reasoning.applied_laws.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {dossierAnalysis.legal_reasoning.applied_laws.map((law: any, idx: number) => (
+                      <span
+                        key={idx}
+                        className="px-2 py-0.5 bg-white border border-teal-200 text-[#0E6B5C] rounded font-mono text-[10px] font-semibold"
+                      >
+                        {law.act} • Sec {law.section_number}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>

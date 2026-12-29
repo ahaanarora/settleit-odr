@@ -17,6 +17,7 @@ const CATEGORY_HI: Record<string, string> = {
 const STATUS_HI: Record<string, string> = {
   filed: 'दायर',
   invited: 'आमंत्रित',
+  pending_invite: 'आमंत्रण लंबित',
   viewed: 'देखा गया',
   negotiating: 'समझौता वार्ता जारी',
   mediated: 'मध्यस्थता जारी',

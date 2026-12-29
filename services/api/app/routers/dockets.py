@@ -26,6 +26,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from app.core.database import get_db
 from app.models.entities import Case, User, Narrative, Evidence, SettlementProposal, Offer, Message
 from app.services.audit_service import append_audit_block
+from app.services.case_file_service import ensure_case_dossier_pdf
 from app.services.docket_parser import PUBLIC_CASE_PRESETS, analyze_raw_case_file
 from services.legal.retriever import retriever
 from services.ai.negotiation.evidence_scorer import calculate_evidence_score
@@ -541,6 +542,10 @@ def instantiate_live_case_from_docket(
     )
 
     db.commit()
+    try:
+        ensure_case_dossier_pdf(db, new_case)
+    except Exception:
+        pass
 
     return {
         "status": "success",

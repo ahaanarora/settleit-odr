@@ -1,8 +1,11 @@
+import hashlib
+import time
 import random
 import secrets
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timezone, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 
@@ -15,6 +18,21 @@ from app.routers.auth import get_current_user
 from app.services.audit_service import append_audit_block
 from app.services.notification_service import send_notification
 from app.services.connection_manager import ws_manager
+from app.services.case_file_service import (
+    CATEGORY_MAP,
+    ensure_case_dossier_pdf,
+    extract_case_dossier_text,
+    list_case_stored_files,
+)
+from app.services.docket_parser import analyze_raw_case_file
+from app.routers.dockets import (
+    DISPUTE_TO_CATEGORY,
+    build_docket_legal_reasoning,
+    calculate_reference_range,
+    compute_ai_case_scores,
+)
+from services.legal.retriever import retriever
+from services.ai.nlp.hindi_normalizer import build_bilingual_nlp_text
 
 import sys
 from pathlib import Path
@@ -450,15 +468,27 @@ def get_case_detail(
     is_respondent = (current_user.id == case.respondent_id or current_user.email == case.respondent_email) or (is_public_or_eval and current_user.role == "business")
     is_mediator = current_user.role in ["mediator", "admin"]
 
+    # Canonicalize dispute_type if a richer legal_category was saved
+    if case.legal_category in CATEGORY_MAP:
+        mapped_dt = CATEGORY_MAP[case.legal_category]
+        if not case.dispute_type or (case.dispute_type == "refund_refusal" and case.legal_category not in ("refund", "refund_refusal")):
+            case.dispute_type = mapped_dt
+
     # Serialize case with related objects
     proposals = db.query(SettlementProposal).filter(SettlementProposal.case_id == id).all()
     narratives = db.query(Narrative).filter(Narrative.case_id == id).all()
     evidence_items = db.query(Evidence).filter(Evidence.case_id == id).all()
     evidence_count = len(evidence_items)
 
+    combined_narrative_text = " ".join(
+        [case.title or "", case.description or ""] + [n.narrative_text or "" for n in narratives]
+    ).strip()
+    extracted = extract_entities(combined_narrative_text)
+
     evidence_score_data = calculate_evidence_score(
         evidence_list=[{"category": e.category, "sha256_hash": e.sha256_hash} for e in evidence_items],
-        narrative_text=case.description or ""
+        narrative_text=combined_narrative_text,
+        extracted_entities=extracted,
     )
 
     initiator_info = (
@@ -739,5 +769,109 @@ def toggle_case_pilot_mode(
     )
 
     return {"status": "success", "is_pilot": case.is_pilot}
+
+
+@router.get("/{id}/dossier/files")
+def get_case_stored_files(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """Returns all physical case files (official dossier PDF + stored exhibits) for a case."""
+    case = db.query(Case).filter(Case.id == id).first()
+    if not case:
+        raise HTTPException(status_code=404, detail="Dispute case not found")
+    return list_case_stored_files(db, case)
+
+
+@router.get("/{id}/dossier/pdf")
+def open_case_dossier_pdf(
+    id: str,
+    inline: bool = True,
+    db: Session = Depends(get_db)
+):
+    """Opens or downloads the case's official stored PDF dossier."""
+    case = db.query(Case).filter(Case.id == id).first()
+    if not case:
+        raise HTTPException(status_code=404, detail="Dispute case not found")
+    pdf_path = ensure_case_dossier_pdf(db, case)
+    return FileResponse(
+        str(pdf_path),
+        filename=pdf_path.name,
+        media_type="application/pdf",
+        content_disposition_type="inline" if inline else "attachment",
+    )
+
+
+@router.post("/{id}/dossier/analyze")
+def analyze_stored_case_dossier(
+    id: str,
+    db: Session = Depends(get_db)
+):
+    """Extracts text from the case's stored PDF dossier and runs full SettleIt AI & India Code RAG verification."""
+    t0 = time.perf_counter()
+    case = db.query(Case).filter(Case.id == id).first()
+    if not case:
+        raise HTTPException(status_code=404, detail="Dispute case not found")
+
+    dossier_pdf = ensure_case_dossier_pdf(db, case)
+    dossier_bytes = dossier_pdf.read_bytes()
+    dossier_sha = hashlib.sha256(dossier_bytes).hexdigest()
+    raw_text = extract_case_dossier_text(db, case, dossier_pdf)
+
+    docket = analyze_raw_case_file(raw_text)
+    # Reconcile authoritative DB case metadata & verified DB exhibits so analysis never drifts on seeded cases
+    canonical_dt = CATEGORY_MAP.get(case.legal_category or "", CATEGORY_MAP.get(case.dispute_type or "", docket["dispute_type"]))
+    if case.legal_category and case.legal_category in CATEGORY_MAP:
+        docket["dispute_type"] = canonical_dt
+    docket["title"] = case.title
+    docket["citation"] = case.case_number
+    docket["claim_amount"] = float(case.claim_amount or docket["claim_amount"])
+
+    db_exhibits = db.query(Evidence).filter(Evidence.case_id == case.id).all()
+    if db_exhibits:
+        docket["exhibits"] = [
+            {
+                "exhibit_number": ev.exhibit_number or f"C-{idx + 1}",
+                "file_name": ev.file_name,
+                "file_type": ev.file_type,
+                "file_size": ev.file_size,
+                "category": ev.category or "receipt",
+                "sha256_hash": ev.sha256_hash,
+            }
+            for idx, ev in enumerate(db_exhibits)
+        ]
+
+    rag_query = build_bilingual_nlp_text(f"{docket['title']} {docket['dispute_type']} {raw_text[:1400]}")
+    grounded_provisions = retriever.search(
+        query=rag_query,
+        dispute_type=docket["dispute_type"],
+        top_k=5,
+    )
+    ref_range = calculate_reference_range(docket["dispute_type"], docket["claim_amount"])
+    ai_scores = compute_ai_case_scores(docket, grounded_provisions, uploaded_file_sha256=dossier_sha)
+    legal_reasoning = build_docket_legal_reasoning(docket, grounded_provisions, ai_scores, ref_range)
+    clf_cat = DISPUTE_TO_CATEGORY.get(
+        docket["dispute_type"],
+        docket.get("ai_classification", {}).get("predicted_category", "refund"),
+    )
+    nash_proposals = compute_nash_proposal_options(
+        claim_amount=docket["claim_amount"],
+        currency=case.currency or "INR",
+        legal_category=clf_cat,
+        evidence_score=round(ai_scores["overall_evidence_score"] / 100.0, 3),
+    )
+
+    return {
+        "case_id": case.id,
+        "case_number": case.case_number,
+        "dossier_file": dossier_pdf.name,
+        "docket": docket,
+        "grounded_provisions": grounded_provisions,
+        "reference_range": ref_range,
+        "ai_scores": ai_scores,
+        "legal_reasoning": legal_reasoning,
+        "nash_proposals": nash_proposals,
+        "analysis_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
 
 

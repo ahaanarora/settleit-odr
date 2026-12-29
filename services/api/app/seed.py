@@ -333,12 +333,20 @@ def seed_database():
         
         case_created_time = datetime.now(timezone.utc) - timedelta(days=14 - d_idx, hours=4)
         
+        cat_to_dtype = {
+            "refund": "refund_refusal",
+            "defective_product": "defective_goods",
+            "non_delivery": "non_delivery",
+            "service_quality": "poor_service",
+            "b2b_invoice": "unpaid_invoices",
+        }
         case = Case(
             id=d["id"],
             case_number=d["number"],
             title=d["title"],
             description=d["narrative_init"][:200] + "...",
             legal_category=d["category"],
+            dispute_type=cat_to_dtype.get(d["category"], "refund_refusal"),
             tier=d["tier"],
             status=d["status"],
             initiator_id=d["initiator_id"],

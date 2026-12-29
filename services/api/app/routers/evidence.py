@@ -13,6 +13,7 @@ from app.schemas.dtos import EvidenceOut
 from app.routers.auth import get_current_user
 from app.services.audit_service import append_audit_block
 from app.services.connection_manager import ws_manager
+from app.services.case_file_service import ensure_exhibit_file_on_disk
 
 import sys
 from pathlib import Path
@@ -199,9 +200,21 @@ def list_evidence(
 def download_evidence(
     case_id: str,
     evidence_id: str,
+    inline: bool = False,
     db: Session = Depends(get_db)
 ):
     ev = db.query(Evidence).filter(Evidence.id == evidence_id, Evidence.case_id == case_id).first()
-    if not ev or not os.path.exists(ev.storage_path):
-        raise HTTPException(status_code=404, detail="Evidence file not found")
-    return FileResponse(ev.storage_path, filename=ev.file_name, media_type=ev.file_type)
+    if not ev:
+        raise HTTPException(status_code=404, detail="Evidence record not found")
+    case = db.query(Case).filter(Case.id == case_id).first()
+    if not case:
+        raise HTTPException(status_code=404, detail="Dispute case not found")
+    disk_path = ensure_exhibit_file_on_disk(db, case, ev)
+    media_type = "application/pdf" if disk_path.suffix.lower() == ".pdf" else (ev.file_type or "application/octet-stream")
+    disposition = "inline" if inline else "attachment"
+    return FileResponse(
+        str(disk_path),
+        filename=disk_path.name,
+        media_type=media_type,
+        content_disposition_type=disposition,
+    )

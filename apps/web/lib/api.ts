@@ -138,6 +138,16 @@ export const api = {
 
   getEvidence: (caseId: string) => apiFetch<any[]>(`/cases/${caseId}/evidence`),
 
+  getCaseDossierFiles: (caseId: string) =>
+    apiFetch<any>(`/cases/${caseId}/dossier/files`),
+
+  analyzeCaseDossier: (caseId: string) =>
+    apiFetch<any>(`/cases/${caseId}/dossier/analyze`, {
+      method: 'POST',
+    }),
+
+  getBackendBaseUrl: () => API_BASE,
+
   // Negotiation & Offers
   getMessages: (caseId: string) => apiFetch<any[]>(`/cases/${caseId}/messages`),
 
