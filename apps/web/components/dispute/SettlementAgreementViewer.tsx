@@ -26,7 +26,8 @@ export default function SettlementAgreementViewer({
   caseId,
   onSigned,
 }: SettlementAgreementViewerProps) {
-  const { user } = useAuth();
+  const { user, language } = useAuth();
+  const isHi = language === 'hi';
   const [agreement, setAgreement] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [signingRole, setSigningRole] = useState<'complainant' | 'respondent' | null>(null);
@@ -70,7 +71,7 @@ export default function SettlementAgreementViewer({
     return (
       <div className="p-8 text-center text-slate-500 font-mono text-xs flex items-center justify-center gap-2">
         <div className="w-4 h-4 border-2 border-[#0E6B5C] border-t-transparent rounded-full animate-spin" />
-        <span>Loading settlement agreement docket...</span>
+        <span>{isHi ? 'समझौता अनुबंध लोड हो रहा है...' : 'Loading settlement agreement docket...'}</span>
       </div>
     );
   }
@@ -79,10 +80,12 @@ export default function SettlementAgreementViewer({
     return (
       <div className="bg-white p-6 rounded-lg border border-slate-200 text-center space-y-2">
         <p className="text-xs text-slate-500 font-mono">
-          No settlement agreement has been generated yet for this dispute.
+          {isHi ? 'इस विवाद के लिए अभी तक कोई समझौता अनुबंध तैयार नहीं हुआ है।' : 'No settlement agreement has been generated yet for this dispute.'}
         </p>
         <p className="text-xs text-slate-400">
-          An agreement is automatically generated once an offer is mutually accepted in the Negotiation Ladder.
+          {isHi
+            ? 'समझौता सीढ़ी (Negotiation Ladder) में प्रस्ताव स्वीकार होते ही अनुबंध स्वतः तैयार हो जाता है।'
+            : 'An agreement is automatically generated once an offer is mutually accepted in the Negotiation Ladder.'}
         </p>
       </div>
     );
@@ -107,17 +110,21 @@ export default function SettlementAgreementViewer({
                   : 'bg-amber-100 text-amber-900'
               }`}
             >
-              {isFullySigned ? 'Fully Signed & Executed' : 'Awaiting E-Signatures'}
+              {isFullySigned
+                ? (isHi ? 'पूर्णतः हस्ताक्षरित एवं निष्पादित' : 'Fully Signed & Executed')
+                : (isHi ? 'ई-हस्ताक्षर की प्रतीक्षा' : 'Awaiting E-Signatures')}
             </span>
             <span className="text-xs font-mono text-slate-400">
-              Code: <strong className="text-slate-800">{agreement.verification_code}</strong>
+              {isHi ? 'कोड:' : 'Code:'} <strong className="text-slate-800">{agreement.verification_code}</strong>
             </span>
           </div>
           <h2 className="text-base font-bold text-slate-900 mt-1">
-            Settlement Agreement under Mediation Act, 2023
+            {isHi ? 'मध्यस्थता अधिनियम, 2023 के अंतर्गत समझौता अनुबंध' : 'Settlement Agreement under Mediation Act, 2023'}
           </h2>
           <p className="text-xs text-slate-500">
-            Binding statutory settlement certificate with cryptographic SHA-256 audit ledger seal.
+            {isHi
+              ? 'SHA-256 ऑडिट लेजर सील सहित बाध्यकारी वैधानिक समझौता प्रमाणपत्र।'
+              : 'Binding statutory settlement certificate with cryptographic SHA-256 audit ledger seal.'}
           </p>
         </div>
 
@@ -129,7 +136,7 @@ export default function SettlementAgreementViewer({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md shadow-sm transition-colors"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Download Official PDF</span>
+            <span>{isHi ? 'आधिकारिक PDF डाउनलोड करें' : 'Download Official PDF'}</span>
           </a>
           <Link
             href={`/verify?code=${agreement.verification_code}`}
@@ -137,7 +144,7 @@ export default function SettlementAgreementViewer({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-md transition-colors"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-[#0E6B5C]" />
-            <span>Public Verify</span>
+            <span>{isHi ? 'सार्वजनिक सत्यापन' : 'Public Verify'}</span>
           </Link>
         </div>
       </div>

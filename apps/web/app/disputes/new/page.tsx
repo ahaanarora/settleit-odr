@@ -71,7 +71,8 @@ async function computeSha256(file: File): Promise<string> {
 
 export default function GuidedDisputeFilingPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, language } = useAuth();
+  const isHi = language === 'hi';
 
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -209,27 +210,28 @@ export default function GuidedDisputeFilingPage() {
       <div className="mb-8 border-b border-slate-200 pb-5">
         <div className="flex items-center gap-2 text-xs font-mono text-slate-500 uppercase tracking-wider mb-1">
           <Shield className="w-3.5 h-3.5 text-[#0E6B5C]" />
-          <span>Stage 01 / Intake</span>
+          <span>{isHi ? 'चरण 01 / विवाद दर्ज करें' : 'Stage 01 / Intake'}</span>
           <span>•</span>
-          <span>SettleIt Indian ODR System</span>
+          <span>{isHi ? 'SettleIt भारतीय ODR प्रणाली' : 'SettleIt Indian ODR System'}</span>
         </div>
         <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-          File a Structured Dispute Complaint
+          {isHi ? 'संरचित विवाद शिकायत दर्ज करें' : 'File a Structured Dispute Complaint'}
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Answer guided statutory questions to initiate an enforceable, time-stamped dispute docket.
-          All claims are audited against the SHA-256 hash ledger.
+          {isHi
+            ? 'वैधानिक प्रश्नों के उत्तर देकर प्रवर्तनीय विवाद डॉकेट प्रारंभ करें। सभी दावे SHA-256 ऑडिट लेजर में दर्ज होते हैं।'
+            : 'Answer guided statutory questions to initiate an enforceable, time-stamped dispute docket. All claims are audited against the SHA-256 hash ledger.'}
         </p>
 
         {/* Step Indicator */}
         {step < 6 && (
           <div className="flex items-center gap-2 mt-6 overflow-x-auto pb-2 text-xs font-medium">
             {[
-              { num: 1, label: 'Dispute Type' },
-              { num: 2, label: 'Facts & Transaction' },
-              { num: 3, label: 'Relief & Bounds' },
-              { num: 4, label: 'Evidence & AI Verification' },
-              { num: 5, label: 'Respondent & Review' },
+              { num: 1, label: isHi ? 'विवाद श्रेणी' : 'Dispute Type' },
+              { num: 2, label: isHi ? 'तथ्य व लेनदेन' : 'Facts & Transaction' },
+              { num: 3, label: isHi ? 'राहत व सीमा' : 'Relief & Bounds' },
+              { num: 4, label: isHi ? 'साक्ष्य व AI जाँच' : 'Evidence & AI Verification' },
+              { num: 5, label: isHi ? 'प्रतिवादी व समीक्षा' : 'Respondent & Review' },
             ].map((s) => (
               <div
                 key={s.num}
@@ -260,9 +262,13 @@ export default function GuidedDisputeFilingPage() {
       {step === 1 && (
         <div className="space-y-6">
           <div>
-            <h2 className="text-base font-semibold text-slate-900 mb-1">Select Dispute Category</h2>
+            <h2 className="text-base font-semibold text-slate-900 mb-1">
+              {isHi ? 'विवाद श्रेणी चुनें' : 'Select Dispute Category'}
+            </h2>
             <p className="text-xs text-slate-500">
-              Pick the statutory category that best reflects the core violation. This configures the dispute ruleset.
+              {isHi
+                ? 'मुख्य वैधानिक उल्लंघन के अनुसार उपयुक्त विवाद श्रेणी का चयन करें।'
+                : 'Pick the statutory category that best reflects the core violation. This configures the dispute ruleset.'}
             </p>
           </div>
 

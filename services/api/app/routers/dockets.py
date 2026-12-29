@@ -149,12 +149,33 @@ def build_docket_legal_reasoning(
     ref_range: Dict[str, Any]
 ) -> Dict[str, Any]:
     dtype = docket.get("dispute_type", "refund_refusal")
+    is_hi = docket.get("detected_language") == "hi"
     domain_reasons = {
-        "refund_refusal": "Withholding paid funds or forcing expiring vouchers instead of direct refund breaches mandatory consumer refund obligations.",
-        "defective_goods": "Delivering defective, damaged, or wrong/obsolete items entitles the buyer to replacement or full monetary refund under statutory product liability and unfair trade practice rules.",
-        "non_delivery": "Failing to deliver prepaid goods or losing transit consignments constitutes statutory deficiency in service.",
-        "poor_service": "Substantial shortcomings against promised service quality support proportionate restitution and compensation.",
-        "unpaid_invoices": "Withholding payment beyond 45 days on accepted commercial deliverables breaches MSME statutory payment protections and e-contract enforceability."
+        "refund_refusal": (
+            "भुगतान की गई राशि रोकना या नकद रिफंड के स्थान पर वाउचर बाध्य करना अनिवार्य उपभोक्ता रिफंड नियमों का उल्लंघन है।"
+            if is_hi else
+            "Withholding paid funds or forcing expiring vouchers instead of direct refund breaches mandatory consumer refund obligations."
+        ),
+        "defective_goods": (
+            "दोषपूर्ण, क्षतिग्रस्त या गलत उत्पाद की डिलीवरी उपभोक्ता संरक्षण अधिनियम की धारा 84 के अंतर्गत प्रतिस्थापन या पूर्ण धनवापसी का अधिकार देती है।"
+            if is_hi else
+            "Delivering defective, damaged, or wrong/obsolete items entitles the buyer to replacement or full monetary refund under statutory product liability and unfair trade practice rules."
+        ),
+        "non_delivery": (
+            "पूर्व-भुगतान किए गए सामान की डिलीवरी न करना सेवा में वैधानिक कमी (Deficiency in Service) है।"
+            if is_hi else
+            "Failing to deliver prepaid goods or losing transit consignments constitutes statutory deficiency in service."
+        ),
+        "poor_service": (
+            "अनुबंधित सेवा गुणवत्ता में गंभीर कमी आनुपातिक धनवापसी और क्षतिपूर्ति का आधार बनती है।"
+            if is_hi else
+            "Substantial shortcomings against promised service quality support proportionate restitution and compensation."
+        ),
+        "unpaid_invoices": (
+            "स्वीकृत व्यावसायिक बिल का 45 दिनों से अधिक समय तक भुगतान रोकना MSMED अधिनियम और IT अधिनियम की धारा 10A का उल्लंघन है।"
+            if is_hi else
+            "Withholding payment beyond 45 days on accepted commercial deliverables breaches MSME statutory payment protections and e-contract enforceability."
+        ),
     }
     why_applied = domain_reasons.get(dtype, ref_range.get("rationale", ""))
     if grounded_provisions:
@@ -166,12 +187,19 @@ def build_docket_legal_reasoning(
     else:
         law_summary = "No applicable provision found."
 
-    summary_text = (
-        f"Based on the petition for ₹{docket.get('claim_amount', 0):,.0f} ({docket.get('dispute_type', '').replace('_', ' ')}), "
-        f"{why_applied} Verified documentary strength is {ai_scores.get('overall_evidence_score', 0)}% "
-        f"(Statutory Match: {ai_scores.get('statutory_grounding_score', 0)}%), supporting a balanced mediation zone of "
-        f"₹{ref_range.get('min_amount', 0):,.0f}–₹{ref_range.get('max_amount', 0):,.0f}."
-    )
+    if is_hi:
+        summary_text = (
+            f"₹{docket.get('claim_amount', 0):,.0f} की दावा याचिका ({docket.get('dispute_type', '').replace('_', ' ')}) के विश्लेषण के अनुसार: "
+            f"{why_applied} सत्यापित साक्ष्य बल {ai_scores.get('overall_evidence_score', 0)}% "
+            f"(वैधानिक मिलान: {ai_scores.get('statutory_grounding_score', 0)}%) है, जो ₹{ref_range.get('min_amount', 0):,.0f}–₹{ref_range.get('max_amount', 0):,.0f} के न्यायसंगत समझौता क्षेत्र का समर्थन करता है।"
+        )
+    else:
+        summary_text = (
+            f"Based on the petition for ₹{docket.get('claim_amount', 0):,.0f} ({docket.get('dispute_type', '').replace('_', ' ')}), "
+            f"{why_applied} Verified documentary strength is {ai_scores.get('overall_evidence_score', 0)}% "
+            f"(Statutory Match: {ai_scores.get('statutory_grounding_score', 0)}%), supporting a balanced mediation zone of "
+            f"₹{ref_range.get('min_amount', 0):,.0f}–₹{ref_range.get('max_amount', 0):,.0f}."
+        )
     return {
         "applied_laws": [
             {

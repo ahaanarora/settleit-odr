@@ -10,6 +10,8 @@ import math
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
+from services.ai.nlp.hindi_normalizer import build_bilingual_nlp_text
+
 LEGAL_DIR = Path(__file__).resolve().parent
 CORPUS_DIR = LEGAL_DIR / "corpus"
 PROVISIONS_FILE = CORPUS_DIR / "provisions.json"
@@ -112,7 +114,8 @@ class LegalRetriever:
         if not self.provisions:
             return []
 
-        base_tokens = tokenize(query)
+        normalized_query = build_bilingual_nlp_text(query)
+        base_tokens = tokenize(normalized_query)
         query_tokens = expand_query_tokens(base_tokens)
         if not query_tokens and not dispute_type:
             return []

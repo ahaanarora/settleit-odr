@@ -1,13 +1,16 @@
 'use client';
 
 import React from 'react';
-import { BookOpen, ShieldAlert, ExternalLink, HelpCircle } from 'lucide-react';
+import { BookOpen, ShieldAlert } from 'lucide-react';
+import { useAuth } from '@/lib/auth-context';
 
 interface KnowYourRightsPanelProps {
   disputeType: string;
 }
 
 export default function KnowYourRightsPanel({ disputeType }: KnowYourRightsPanelProps) {
+  const { language } = useAuth();
+  const isHi = language === 'hi';
   const getRelevantLaws = (type: string) => {
     switch (type) {
       case 'refund_refusal':
@@ -99,10 +102,12 @@ export default function KnowYourRightsPanel({ disputeType }: KnowYourRightsPanel
         <div className="flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-[#0E6B5C]" />
           <h3 className="font-bold text-slate-900 uppercase tracking-wide">
-            Know Your Rights (Indian Legal Framework)
+            {isHi ? 'अपने अधिकार जानें (भारतीय विधिक ढांचा)' : 'Know Your Rights (Indian Legal Framework)'}
           </h3>
         </div>
-        <span className="text-[10px] font-mono text-slate-400">Statutory Citations</span>
+        <span className="text-[10px] font-mono text-slate-400">
+          {isHi ? 'वैधानिक संदर्भ' : 'Statutory Citations'}
+        </span>
       </div>
 
       <div className="space-y-2.5">
@@ -119,10 +124,12 @@ export default function KnowYourRightsPanel({ disputeType }: KnowYourRightsPanel
 
         <div className="p-2.5 bg-slate-50 border border-slate-200/80 rounded space-y-0.5">
           <span className="font-bold text-slate-900 block font-serif text-[12px]">
-            Digital Personal Data Protection Act, 2023
+            {isHi ? 'डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 (DPDPA)' : 'Digital Personal Data Protection Act, 2023'}
           </span>
           <p className="text-slate-600 text-[11px] leading-relaxed">
-            Ensures lawful handling and purpose-limited processing of dispute evidence and party personal data.
+            {isHi
+              ? 'विवाद साक्ष्यों और पक्षकारों के व्यक्तिगत डेटा के सुरक्षित व सीमित उपयोग को सुनिश्चित करता है।'
+              : 'Ensures lawful handling and purpose-limited processing of dispute evidence and party personal data.'}
           </p>
         </div>
       </div>
@@ -131,10 +138,12 @@ export default function KnowYourRightsPanel({ disputeType }: KnowYourRightsPanel
       <div className="p-3 bg-amber-50/80 border border-amber-200 text-amber-900 rounded space-y-1">
         <div className="flex items-center gap-1.5 font-bold text-[11px]">
           <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
-          <span>Statutory Notice & Disclaimer</span>
+          <span>{isHi ? 'वैधानिक सूचना एवं अस्वीकरण' : 'Statutory Notice & Disclaimer'}</span>
         </div>
         <p className="text-[10px] leading-relaxed">
-          Citations represent statutory naming conventions under Indian law. Platform guidance provides dispute resolution decision support, not legal advice. Always verify case specifics with a certified legal professional.
+          {isHi
+            ? 'यह प्लेटफ़ॉर्म विवाद समाधान में निर्णय सहायता प्रदान करता है, औपचारिक विधिक सलाह नहीं।'
+            : 'Citations represent statutory naming conventions under Indian law. Platform guidance provides dispute resolution decision support, not legal advice. Always verify case specifics with a certified legal professional.'}
         </p>
       </div>
     </div>

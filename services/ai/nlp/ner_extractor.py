@@ -1,6 +1,8 @@
 import re
 from typing import Dict, List, Any
 
+from services.ai.nlp.hindi_normalizer import build_bilingual_nlp_text
+
 # Currency and amount regex patterns (INR & USD)
 AMOUNT_PATTERNS = [
     r'(?:₹|rs\.?|inr|rupees?)\s*([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)',
@@ -54,6 +56,9 @@ def extract_entities(text: str) -> Dict[str, Any]:
             "order_ids": [],
             "key_terms": []
         }
+
+    # Normalize Devanagari numerals, Hindi currency words, and legal keywords
+    text = build_bilingual_nlp_text(text)
 
     # 1. Amounts
     found_amounts = []

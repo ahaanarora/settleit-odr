@@ -273,24 +273,60 @@ PRAYER:
                   <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                     Upload Case Document
                   </span>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <a
                       href="/sample_case_documents/Real_Case_Harjas_Singh_Sodhi_vs_Amazon_DCDRC_CC74_2024.pdf"
                       download="Real_Case_Harjas_Singh_Sodhi_vs_Amazon_DCDRC_CC74_2024.pdf"
                       className="text-[11px] font-mono text-emerald-700 hover:underline inline-flex items-center gap-1 font-semibold"
-                      title="Download real published DCDRC East Delhi Amazon Laptop Case PDF (CC/74/2024)"
+                      title="DCDRC East Delhi Amazon Laptop Case PDF (CC/74/2024)"
                     >
                       <Download className="w-3 h-3" />
-                      <span>Real Court Case (.pdf)</span>
+                      <span>Amazon (.pdf)</span>
+                    </a>
+                    <a
+                      href="/sample_case_documents/Real_Case_Amit_Kumar_vs_Flipkart_DCDRC_CC114_2025.pdf"
+                      download="Real_Case_Amit_Kumar_vs_Flipkart_DCDRC_CC114_2025.pdf"
+                      className="text-[11px] font-mono text-emerald-700 hover:underline inline-flex items-center gap-1 font-semibold"
+                      title="DCDRC Charkhi Dadri Flipkart Order Cancellation Case PDF (CC/114/2025)"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>Flipkart (.pdf)</span>
+                    </a>
+                    <a
+                      href="/sample_case_documents/Real_Case_J_Srinivas_vs_Sony_India_DCDRC_CC114_2024.pdf"
+                      download="Real_Case_J_Srinivas_vs_Sony_India_DCDRC_CC114_2024.pdf"
+                      className="text-[11px] font-mono text-emerald-700 hover:underline inline-flex items-center gap-1 font-semibold"
+                      title="DCDRC-II Hyderabad Sony TV Defect Case PDF (CC/114/2024)"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>Sony TV (.pdf)</span>
+                    </a>
+                    <a
+                      href="/sample_case_documents/Real_Case_Rakesh_Kumar_vs_IndiGo_DCDRC_CC74_2025.pdf"
+                      download="Real_Case_Rakesh_Kumar_vs_IndiGo_DCDRC_CC74_2025.pdf"
+                      className="text-[11px] font-mono text-emerald-700 hover:underline inline-flex items-center gap-1 font-semibold"
+                      title="DCDRC Shimla IndiGo Refund Case PDF (CC/74/2025)"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>IndiGo (.pdf)</span>
+                    </a>
+                    <a
+                      href="/sample_case_documents/Real_Case_Utkarsh_Srivastava_vs_Flipkart_HINDI_CC49_2024.pdf"
+                      download="Real_Case_Utkarsh_Srivastava_vs_Flipkart_HINDI_CC49_2024.pdf"
+                      className="text-[11px] font-mono text-amber-800 hover:underline inline-flex items-center gap-1 font-semibold"
+                      title="DCDRC-II South Delhi Hindi Petition PDF (CC/49/2024)"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>हिंदी याचिका (.pdf)</span>
                     </a>
                     <button
                       type="button"
                       onClick={handleDownloadSampleFile}
                       className="text-[11px] font-mono text-[#0E6B5C] hover:underline inline-flex items-center gap-1"
-                      title="Download IndiGo Consumer Forum complaint petition file"
+                      title="Download IndiGo Consumer Forum complaint petition (.txt)"
                     >
                       <Download className="w-3 h-3" />
-                      <span>IndiGo Petition (.txt)</span>
+                      <span>IndiGo (.txt)</span>
                     </button>
                   </div>
                 </div>

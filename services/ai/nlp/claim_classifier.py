@@ -9,6 +9,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, accuracy_score, f1_score
 
 from services.ai.data.generate_dataset import generate_dataset
+from services.ai.nlp.hindi_normalizer import build_bilingual_nlp_text
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "claim_classifier.joblib"
 
@@ -94,8 +95,8 @@ class ClaimClassifier:
         if not self.pipeline:
             self._load_or_train()
 
-        # Clean text
-        cleaned_text = text.strip()
+        # Clean and bridge Hindi/Devanagari terms if present
+        cleaned_text = build_bilingual_nlp_text(text.strip())
         if not cleaned_text:
             return {
                 "category": "refund",

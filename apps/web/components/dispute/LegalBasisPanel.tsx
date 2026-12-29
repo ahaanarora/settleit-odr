@@ -14,6 +14,7 @@ import {
   FileCheck
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth-context';
 
 interface LegalBasisPanelProps {
   caseId: string;
@@ -28,6 +29,8 @@ export default function LegalBasisPanel({
   claimAmount,
   initialQuery = 'refund delay deficiency'
 }: LegalBasisPanelProps) {
+  const { language } = useAuth();
+  const isHi = language === 'hi';
   const [provisions, setProvisions] = useState<any[]>([]);
   const [playbook, setPlaybook] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
@@ -85,13 +88,15 @@ export default function LegalBasisPanel({
           </div>
           <div>
             <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-              <span>Legal Basis & Grounded Statutory Citations</span>
+              <span>{isHi ? 'विधिक आधार एवं प्रमाणित वैधानिक धाराएँ' : 'Legal Basis & Grounded Statutory Citations'}</span>
               <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">
-                Grounded RAG
+                {isHi ? 'प्रमाणित RAG' : 'Grounded RAG'}
               </span>
             </h3>
             <p className="text-xs text-slate-500">
-              AI outputs are strictly constrained to cite only retrieved provisions from the official legislative corpus.
+              {isHi
+                ? 'AI उत्तर केवल आधिकारिक भारतीय विधिक संहिता (India Code) से प्राप्त सत्यापित धाराओं तक सीमित हैं।'
+                : 'AI outputs are strictly constrained to cite only retrieved provisions from the official legislative corpus.'}
             </p>
           </div>
         </div>
@@ -101,10 +106,11 @@ export default function LegalBasisPanel({
       <div className="p-3 bg-amber-50/70 border border-amber-200 rounded text-xs text-amber-900 flex items-start gap-2.5">
         <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
         <div className="space-y-0.5">
-          <span className="font-semibold block">Decision support, not legal advice.</span>
+          <span className="font-semibold block">{isHi ? 'निर्णय सहायता, विधिक सलाह नहीं।' : 'Decision support, not legal advice.'}</span>
           <p className="text-amber-800 text-[11px] leading-relaxed">
-            Statutory provisions and playbook parameters are retrieved to assist neutral evaluation and mutual settlement.
-            Parties should consult an independent legal professional before waiving rights or formal adjudication.
+            {isHi
+              ? 'तटस्थ मूल्यांकन और आपसी समझौते में सहायता हेतु वैधानिक धाराएँ व प्लेबुक मानदंड प्रस्तुत किए गए हैं।'
+              : 'Statutory provisions and playbook parameters are retrieved to assist neutral evaluation and mutual settlement. Parties should consult an independent legal professional before waiving rights or formal adjudication.'}
           </p>
         </div>
       </div>
@@ -166,13 +172,13 @@ export default function LegalBasisPanel({
           {/* Retrieved Grounded Provisions */}
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-              <span>Cited Statutory Provisions ({provisions.length})</span>
-              <span className="text-[11px] text-slate-400 font-normal">Ranked by factual relevance</span>
+              <span>{isHi ? `उद्धृत वैधानिक प्रावधान (${provisions.length})` : `Cited Statutory Provisions (${provisions.length})`}</span>
+              <span className="text-[11px] text-slate-400 font-normal">{isHi ? 'तथ्य प्रासंगिकता के अनुसार क्रमबद्ध' : 'Ranked by factual relevance'}</span>
             </div>
 
             {provisions.length === 0 ? (
               <div className="p-4 bg-slate-50 border border-dashed border-slate-200 rounded text-center text-xs text-slate-500">
-                No applicable provision found in the retrieved statutory index for this specific query.
+                {isHi ? 'इस क्वेरी के लिए कोई लागू वैधानिक प्रावधान नहीं मिला।' : 'No applicable provision found in the retrieved statutory index for this specific query.'}
               </div>
             ) : (
               provisions.map((prov) => (

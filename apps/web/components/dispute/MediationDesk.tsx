@@ -32,7 +32,8 @@ export default function MediationDesk({
   currency = 'INR',
   onActionComplete,
 }: MediationDeskProps) {
-  const { user } = useAuth();
+  const { user, language } = useAuth();
+  const isHi = language === 'hi';
 
   // Private Notes State
   const [privateNotes, setPrivateNotes] = useState('');
@@ -177,17 +178,19 @@ export default function MediationDesk({
         <div>
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs px-2.5 py-0.5 rounded font-semibold uppercase bg-teal-100 text-teal-800 border border-teal-200">
-              Mediator Workbench
+              {isHi ? 'मध्यस्थ कार्यक्षेत्र' : 'Mediator Workbench'}
             </span>
             <span className="text-xs font-mono text-slate-400">
-              Empowered under Mediation Act, 2023
+              {isHi ? 'मध्यस्थता अधिनियम, 2023 के तहत सशक्त' : 'Empowered under Mediation Act, 2023'}
             </span>
           </div>
           <h2 className="text-base font-bold text-slate-900 mt-1">
-            Certified Mediator Conciliation Controls
+            {isHi ? 'प्रमाणित मध्यस्थ सुलह नियंत्रण' : 'Certified Mediator Conciliation Controls'}
           </h2>
           <p className="text-xs text-slate-500">
-            Independent mediator intervention tools: confidential caucuses, joint video sessions, mediator proposals, and auditable AI overrides.
+            {isHi
+              ? 'स्वतंत्र मध्यस्थ उपकरण: गोपनीय कॉकस नोट्स, संयुक्त वीडियो सत्र, मध्यस्थ प्रस्ताव और ऑडिट योग्य AI ओवरराइड।'
+              : 'Independent mediator intervention tools: confidential caucuses, joint video sessions, mediator proposals, and auditable AI overrides.'}
           </p>
         </div>
 
@@ -198,7 +201,7 @@ export default function MediationDesk({
             className="px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md shadow-sm transition-colors flex items-center gap-1.5"
           >
             <Gavel className="w-3.5 h-3.5" />
-            <span>Issue Mediator's Proposal</span>
+            <span>{isHi ? 'मध्यस्थ प्रस्ताव जारी करें' : "Issue Mediator's Proposal"}</span>
           </button>
           <button
             type="button"
@@ -206,7 +209,7 @@ export default function MediationDesk({
             className="px-3 py-1.5 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-md transition-colors flex items-center gap-1.5"
           >
             <Scale className="w-3.5 h-3.5 text-[#0E6B5C]" />
-            <span>Override AI Suggestion</span>
+            <span>{isHi ? 'AI सुझाव ओवरराइड करें' : 'Override AI Suggestion'}</span>
           </button>
         </div>
       </div>
@@ -218,23 +221,25 @@ export default function MediationDesk({
             <div className="flex items-center gap-2">
               <Lock className="w-4 h-4 text-amber-600" />
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                Confidential Mediator Notes (Caucus)
+                {isHi ? 'गोपनीय मध्यस्थ नोट्स (कॉकस)' : 'Confidential Mediator Notes (Caucus)'}
               </h3>
             </div>
             <span className="text-[10px] font-mono px-2 py-0.5 bg-amber-50 text-amber-800 rounded border border-amber-200">
-              Hidden from both parties
+              {isHi ? 'दोनों पक्षों से गुप्त' : 'Hidden from both parties'}
             </span>
           </div>
 
           <p className="text-xs text-slate-500">
-            Record observations from private caucus discussions. These notes are encrypted and accessible exclusively to appointed mediators and the case administrator.
+            {isHi
+              ? 'निजी चर्चाओं के अवलोकन दर्ज करें। ये नोट्स केवल नियुक्त मध्यस्थ और प्रशासक के लिए हैं।'
+              : 'Record observations from private caucus discussions. These notes are encrypted and accessible exclusively to appointed mediators and the case administrator.'}
           </p>
 
           <div className="space-y-3">
             <textarea
               value={privateNotes}
               onChange={(e) => setPrivateNotes(e.target.value)}
-              placeholder="e.g. Complainant is primarily frustrated with delay rather than financial loss. Respondent is willing to offer ₹35,000 if complainant agrees to delete negative public review..."
+              placeholder={isHi ? 'उदा. शिकायतकर्ता देरी से अधिक नाराज़ है...' : 'e.g. Complainant is primarily frustrated with delay rather than financial loss. Respondent is willing to offer ₹35,000 if complainant agrees to delete negative public review...'}
               rows={6}
               className="w-full p-3 border border-slate-200 rounded-md text-xs font-mono focus:ring-1 focus:ring-[#0E6B5C] bg-slate-50/50"
             />
@@ -242,11 +247,11 @@ export default function MediationDesk({
             <div className="flex items-center justify-between">
               {notesSavedNotice ? (
                 <span className="text-xs text-green-700 font-mono flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Saved Privately
+                  <CheckCircle2 className="w-3.5 h-3.5" /> {isHi ? 'गोपनीय रूप से सहेजा गया' : 'Saved Privately'}
                 </span>
               ) : (
                 <span className="text-[11px] font-mono text-slate-400">
-                  Last updated by mediator
+                  {isHi ? 'मध्यस्थ द्वारा अंतिम अपडेट' : 'Last updated by mediator'}
                 </span>
               )}
 
@@ -257,7 +262,7 @@ export default function MediationDesk({
                 className="px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md shadow-xs transition-colors flex items-center gap-1.5"
               >
                 <Save className="w-3.5 h-3.5" />
-                <span>{savingNotes ? 'Saving...' : 'Save Private Notes'}</span>
+                <span>{savingNotes ? (isHi ? 'सहेजा जा रहा है...' : 'Saving...') : (isHi ? 'निजी नोट्स सहेजें' : 'Save Private Notes')}</span>
               </button>
             </div>
           </div>
@@ -269,11 +274,11 @@ export default function MediationDesk({
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-[#0E6B5C]" />
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                Schedule Joint Virtual Session
+                {isHi ? 'संयुक्त वर्चुअल सत्र निर्धारित करें' : 'Schedule Joint Virtual Session'}
               </h3>
             </div>
             <span className="text-[10px] font-mono text-slate-400">
-              Notifies both parties via Outbox
+              {isHi ? 'आउटबॉक्स द्वारा दोनों पक्षों को सूचना' : 'Notifies both parties via Outbox'}
             </span>
           </div>
 

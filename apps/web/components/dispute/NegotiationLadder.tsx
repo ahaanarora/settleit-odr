@@ -33,7 +33,8 @@ export default function NegotiationLadder({
   onOfferAccepted,
   onOffersUpdated,
 }: NegotiationLadderProps) {
-  const { user } = useAuth();
+  const { user, language } = useAuth();
+  const isHi = language === 'hi';
   const [offers, setOffers] = useState<any[]>([]);
   const [refRange, setRefRange] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
@@ -179,7 +180,7 @@ export default function NegotiationLadder({
     return (
       <div className="p-8 text-center text-slate-500 font-mono text-xs flex items-center justify-center gap-2">
         <div className="w-4 h-4 border-2 border-[#0E6B5C] border-t-transparent rounded-full animate-spin" />
-        <span>Loading negotiation ladder...</span>
+        <span>{isHi ? 'समझौता सीढ़ी लोड हो रही है...' : 'Loading negotiation ladder...'}</span>
       </div>
     );
   }
@@ -192,10 +193,12 @@ export default function NegotiationLadder({
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Scale className="w-4 h-4 text-[#0E6B5C]" />
-              Structured Negotiation Ladder
+              {isHi ? 'संरचित समझौता वार्ता सीढ़ी (Negotiation Ladder)' : 'Structured Negotiation Ladder'}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Structured terms and mutual counter-proposals narrowing the dispute gap.
+              {isHi
+                ? 'विवाद अंतर को कम करने के लिए संरचित शर्तें और आपसी प्रति-प्रस्ताव।'
+                : 'Structured terms and mutual counter-proposals narrowing the dispute gap.'}
             </p>
           </div>
 
@@ -210,7 +213,7 @@ export default function NegotiationLadder({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md shadow-sm transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Make Structured Offer</span>
+            <span>{isHi ? 'नया प्रस्ताव भेजें' : 'Make Structured Offer'}</span>
           </button>
         </div>
 
@@ -218,7 +221,9 @@ export default function NegotiationLadder({
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
           <div className="flex items-center justify-between text-xs">
             <div>
-              <span className="text-[10px] uppercase font-mono text-slate-500 block">Complainant Demand</span>
+              <span className="text-[10px] uppercase font-mono text-slate-500 block">
+                {isHi ? 'शिकायतकर्ता की माँग' : 'Complainant Demand'}
+              </span>
               <span className="text-sm font-bold font-mono text-slate-900">
                 ₹{latestComplainantAmount.toLocaleString('en-IN')}
               </span>
@@ -226,7 +231,7 @@ export default function NegotiationLadder({
 
             <div className="text-center">
               <span className="text-[10px] uppercase font-mono text-amber-700 block font-semibold">
-                Current Gap
+                {isHi ? 'वर्तमान अंतर' : 'Current Gap'}
               </span>
               <span className="text-sm font-bold font-mono text-amber-800">
                 ₹{currentGap.toLocaleString('en-IN')}
@@ -234,7 +239,9 @@ export default function NegotiationLadder({
             </div>
 
             <div className="text-right">
-              <span className="text-[10px] uppercase font-mono text-slate-500 block">Respondent Stand</span>
+              <span className="text-[10px] uppercase font-mono text-slate-500 block">
+                {isHi ? 'प्रतिवादी का प्रस्ताव' : 'Respondent Stand'}
+              </span>
               <span className="text-sm font-bold font-mono text-slate-900">
                 ₹{latestRespondentAmount.toLocaleString('en-IN')}
               </span>
@@ -264,29 +271,35 @@ export default function NegotiationLadder({
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#0E6B5C] shrink-0" />
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                Statutory Reference Range
+                {isHi ? 'वैधानिक संदर्भ सीमा (Nash Reference)' : 'Statutory Reference Range'}
               </h3>
             </div>
             <span className="px-2 py-0.5 bg-amber-100 text-amber-900 text-[10px] font-mono rounded font-semibold border border-amber-200">
-              Decision support, not legal advice
+              {isHi ? 'निर्णय सहायता, विधिक सलाह नहीं' : 'Decision support, not legal advice'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
             <div className="bg-white p-3 rounded border border-teal-200/60">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Min Fair Benchmark</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase block">
+                {isHi ? 'न्यूनतम उचित मानक' : 'Min Fair Benchmark'}
+              </span>
               <span className="text-base font-bold font-mono text-slate-800">
                 ₹{refRange.min_amount?.toLocaleString('en-IN')}
               </span>
             </div>
             <div className="bg-white p-3 rounded border border-[#0E6B5C]/30 shadow-xs">
-              <span className="text-[10px] font-mono text-[#0E6B5C] uppercase block font-semibold">Recommended Median</span>
+              <span className="text-[10px] font-mono text-[#0E6B5C] uppercase block font-semibold">
+                {isHi ? 'अनुशंसित माध्यिका (Nash)' : 'Recommended Median'}
+              </span>
               <span className="text-lg font-bold font-mono text-[#0E6B5C]">
                 ₹{refRange.recommended_amount?.toLocaleString('en-IN')}
               </span>
             </div>
             <div className="bg-white p-3 rounded border border-teal-200/60">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Max Statutory Cap</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase block">
+                {isHi ? 'अधिकतम वैधानिक सीमा' : 'Max Statutory Cap'}
+              </span>
               <span className="text-base font-bold font-mono text-slate-800">
                 ₹{refRange.max_amount?.toLocaleString('en-IN')}
               </span>
@@ -409,7 +422,7 @@ export default function NegotiationLadder({
       {/* 4. CHRONOLOGICAL OFFERS LIST */}
       <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
         <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-          Offer History ({offers.length} entries)
+          {isHi ? `प्रस्ताव इतिहास (${offers.length} प्रविष्टियाँ)` : `Offer History (${offers.length} entries)`}
         </h3>
 
         {offers.length === 0 ? (

@@ -18,7 +18,8 @@ import {
 } from 'lucide-react';
 
 export default function MediatorConsolePage() {
-  const { user, t, switchDemoRole } = useAuth();
+  const { user, t, language, switchDemoRole } = useAuth();
+  const isHi = language === 'hi';
   const [flaggedCases, setFlaggedCases] = useState<any[]>([]);
   const [selectedCase, setSelectedCase] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -110,7 +111,9 @@ export default function MediatorConsolePage() {
             </span>
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            Supervise algorithmic proposals, review contested disputes, and issue legally binding mediated determinations with mandatory written justifications.
+            {isHi
+              ? 'AI प्रस्तावों की निगरानी करें, विवादित मामलों की समीक्षा करें और अनिवार्य लिखित कारण के साथ विधिक रूप से बाध्यकारी मध्यस्थता निर्णय जारी करें।'
+              : 'Supervise algorithmic proposals, review contested disputes, and issue legally binding mediated determinations with mandatory written justifications.'}
           </p>
         </div>
 

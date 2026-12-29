@@ -26,7 +26,8 @@ export default function ObligationsTracker({
   caseId,
   onObligationUpdated,
 }: ObligationsTrackerProps) {
-  const { user } = useAuth();
+  const { user, language } = useAuth();
+  const isHi = language === 'hi';
   const [obligations, setObligations] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -105,7 +106,7 @@ export default function ObligationsTracker({
     return (
       <div className="p-8 text-center text-slate-500 font-mono text-xs flex items-center justify-center gap-2">
         <div className="w-4 h-4 border-2 border-[#0E6B5C] border-t-transparent rounded-full animate-spin" />
-        <span>Loading performance obligations...</span>
+        <span>{isHi ? 'अनुपालन दायित्व लोड हो रहे हैं...' : 'Loading performance obligations...'}</span>
       </div>
     );
   }
@@ -114,10 +115,12 @@ export default function ObligationsTracker({
     return (
       <div className="bg-white p-6 rounded-lg border border-slate-200 text-center space-y-2">
         <p className="text-xs text-slate-500 font-mono">
-          No actionable obligations currently pending performance.
+          {isHi ? 'वर्तमान में कोई लंबित अनुपालन दायित्व नहीं है।' : 'No actionable obligations currently pending performance.'}
         </p>
         <p className="text-xs text-slate-400">
-          Once the settlement agreement is signed by both parties, contractual obligations (e.g., payment, return of goods) will appear here.
+          {isHi
+            ? 'दोनों पक्षों द्वारा समझौता अनुबंध पर हस्ताक्षर करने के बाद भुगतान या डिलीवरी दायित्व यहाँ दिखाई देंगे।'
+            : 'Once the settlement agreement is signed by both parties, contractual obligations (e.g., payment, return of goods) will appear here.'}
         </p>
       </div>
     );
@@ -134,10 +137,12 @@ export default function ObligationsTracker({
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <FileCheck className="w-4 h-4 text-[#0E6B5C]" />
-              Trackable Settlement Obligations
+              {isHi ? 'ट्रैक करने योग्य समझौता दायित्व' : 'Trackable Settlement Obligations'}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Live tracking of post-settlement compliance, proof of payment/delivery, and mutual confirmation.
+              {isHi
+                ? 'समझौते के बाद भुगतान/डिलीवरी प्रमाण और आपसी पुष्टि की लाइव ट्रैकिंग।'
+                : 'Live tracking of post-settlement compliance, proof of payment/delivery, and mutual confirmation.'}
             </p>
           </div>
 

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth-context';
 import {
   Mail,
   MessageSquare,
@@ -40,6 +41,8 @@ interface OutboxItem {
 }
 
 export default function DevOutboxPage() {
+  const { language } = useAuth();
+  const isHi = language === 'hi';
   const [messages, setMessages] = useState<OutboxItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -109,13 +112,15 @@ export default function DevOutboxPage() {
               DEV / SIMULATOR
             </span>
             <span>•</span>
-            <span>External Communications Outbox</span>
+            <span>{isHi ? 'बाह्य संचार आउटबॉक्स' : 'External Communications Outbox'}</span>
           </div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Notification Outbox & Notice Audit
+            {isHi ? 'सूचना आउटबॉक्स एवं नोटिस ऑडिट' : 'Notification Outbox & Notice Audit'}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Inspect all simulated legal notices, SMS dispatches, expiring respondent tokens, and mock OTPs in real-time.
+            {isHi
+              ? 'सभी विधिक नोटिस, SMS प्रेषण, प्रतिवादी पोर्टल टोकन और OTP की वास्तविक समय में जाँच करें।'
+              : 'Inspect all simulated legal notices, SMS dispatches, expiring respondent tokens, and mock OTPs in real-time.'}
           </p>
         </div>
 

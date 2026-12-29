@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
+import { translateCategory, translateTier } from '@/lib/bilingual';
 import {
   BarChart3,
   TrendingUp,
@@ -20,7 +21,8 @@ import {
 } from 'lucide-react';
 
 export default function AnalyticsPage() {
-  const { user } = useAuth();
+  const { user, language } = useAuth();
+  const isHi = language === 'hi';
   const [data, setData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [pilotFilter, setPilotFilter] = useState<'all' | 'pilot' | 'demo'>('all');
@@ -81,17 +83,19 @@ Demo Sandbox Count,${data.demo_count},cases
         <div>
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] px-2.5 py-0.5 rounded font-semibold uppercase bg-teal-50 text-[#0E6B5C] border border-teal-200">
-              Live Database Telemetry
+              {isHi ? 'लाइव डेटाबेस टेलीमेट्री' : 'Live Database Telemetry'}
             </span>
             <span className="text-xs font-mono text-slate-400">
-              Zero synthetic statistics • Real SQLite records
+              {isHi ? 'शून्य काल्पनिक आँकड़े • वास्तविक SQLite रिकॉर्ड' : 'Zero synthetic statistics • Real SQLite records'}
             </span>
           </div>
           <h1 className="text-xl font-bold text-slate-900 mt-1">
-            Platform Performance & Resolution Analytics
+            {isHi ? 'प्लेटफ़ॉर्म प्रदर्शन एवं समाधान विश्लेषण' : 'Platform Performance & Resolution Analytics'}
           </h1>
           <p className="text-xs text-slate-500">
-            Real measured results across dispute categories, resolution speed, and structured offer consensus.
+            {isHi
+              ? 'विवाद श्रेणियों, समाधान गति और संरचित प्रस्ताव सहमति के वास्तविक मापे गए परिणाम।'
+              : 'Real measured results across dispute categories, resolution speed, and structured offer consensus.'}
           </p>
         </div>
 
@@ -107,7 +111,7 @@ Demo Sandbox Count,${data.demo_count},cases
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
-              All Records
+              {isHi ? 'सभी रिकॉर्ड' : 'All Records'}
             </button>
             <button
               type="button"
@@ -118,7 +122,7 @@ Demo Sandbox Count,${data.demo_count},cases
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
-              Classroom Pilot
+              {isHi ? 'क्लासरूम पायलट' : 'Classroom Pilot'}
             </button>
             <button
               type="button"
@@ -129,7 +133,7 @@ Demo Sandbox Count,${data.demo_count},cases
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
-              Demo Fixtures
+              {isHi ? 'डेमो प्रकरण' : 'Demo Fixtures'}
             </button>
           </div>
 
@@ -140,7 +144,7 @@ Demo Sandbox Count,${data.demo_count},cases
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white rounded text-xs font-medium shadow-xs transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Export CSV</span>
+            <span>{isHi ? 'CSV निर्यात करें' : 'Export CSV'}</span>
           </button>
         </div>
       </div>
@@ -155,50 +159,50 @@ Demo Sandbox Count,${data.demo_count},cases
           {/* 1. TOP METRIC TILES */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white p-5 rounded-lg border border-slate-200 shadow-sm space-y-1">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Total Disputes</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase block">{isHi ? 'कुल विवाद' : 'Total Disputes'}</span>
               <div className="flex items-baseline justify-between">
                 <span className="text-2xl font-bold font-mono text-slate-900">{data.total_disputes}</span>
                 <span className="text-[11px] font-mono text-slate-500">
-                  {data.active_disputes} active
+                  {data.active_disputes} {isHi ? 'सक्रिय' : 'active'}
                 </span>
               </div>
               <p className="text-[10px] font-mono text-slate-400 pt-1">
-                {data.pilot_count} pilot • {data.demo_count} demo
+                {data.pilot_count} {isHi ? 'पायलट' : 'pilot'} • {data.demo_count} {isHi ? 'डेमो' : 'demo'}
               </p>
             </div>
 
             <div className="bg-white p-5 rounded-lg border border-slate-200 shadow-sm space-y-1">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Resolution Rate</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase block">{isHi ? 'समाधान दर' : 'Resolution Rate'}</span>
               <div className="flex items-baseline justify-between">
                 <span className="text-2xl font-bold font-mono text-green-700">
                   {data.resolution_rate_percent}%
                 </span>
                 <span className="text-[11px] font-mono text-slate-500">
-                  {data.resolved_disputes} resolved
+                  {data.resolved_disputes} {isHi ? 'निस्तारित' : 'resolved'}
                 </span>
               </div>
               <p className="text-[10px] font-mono text-slate-400 pt-1">
-                Settled or mutually agreed
+                {isHi ? 'समझौता या आपसी सहमति से हल' : 'Settled or mutually agreed'}
               </p>
             </div>
 
             <div className="bg-white p-5 rounded-lg border border-slate-200 shadow-sm space-y-1">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Median Resolution Time</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase block">{isHi ? 'माध्यिका समाधान समय' : 'Median Resolution Time'}</span>
               <div className="flex items-baseline justify-between">
                 <span className="text-2xl font-bold font-mono text-[#0E6B5C]">
-                  {data.median_resolution_days} Days
+                  {data.median_resolution_days} {isHi ? 'दिन' : 'Days'}
                 </span>
                 <span className="text-[11px] font-mono text-slate-500">
-                  Avg: {data.average_resolution_days}d
+                  {isHi ? 'औसत:' : 'Avg:'} {data.average_resolution_days}d
                 </span>
               </div>
               <p className="text-[10px] font-mono text-slate-400 pt-1">
-                Filing to signed settlement
+                {isHi ? 'दायर करने से हस्ताक्षरित समझौते तक' : 'Filing to signed settlement'}
               </p>
             </div>
 
             <div className="bg-white p-5 rounded-lg border border-slate-200 shadow-sm space-y-1">
-              <span className="text-[10px] font-mono text-slate-400 uppercase block">Offer Acceptance Rate</span>
+              <span className="text-[10px] font-mono text-slate-400 uppercase block">{isHi ? 'प्रस्ताव स्वीकृति दर' : 'Offer Acceptance Rate'}</span>
               <div className="flex items-baseline justify-between">
                 <span className="text-2xl font-bold font-mono text-slate-900">
                   {data.offer_acceptance_rate_percent}%
@@ -208,7 +212,7 @@ Demo Sandbox Count,${data.demo_count},cases
                 </span>
               </div>
               <p className="text-[10px] font-mono text-slate-400 pt-1">
-                Ladder consensus efficiency
+                {isHi ? 'वार्ता सीढ़ी सहमति दक्षता' : 'Ladder consensus efficiency'}
               </p>
             </div>
           </div>
@@ -216,32 +220,32 @@ Demo Sandbox Count,${data.demo_count},cases
           {/* 2. FINANCIAL DISPUTE CONSIDERATION CARD */}
           <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-              Financial Dispute Valuation & Resolution Quantum
+              {isHi ? 'वित्तीय विवाद मूल्यांकन एवं समाधान राशि' : 'Financial Dispute Valuation & Resolution Quantum'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
               <div className="p-3 bg-slate-50 rounded border border-slate-200">
-                <span className="text-[10px] text-slate-400 uppercase block">Total Claimed Value</span>
+                <span className="text-[10px] text-slate-400 uppercase block">{isHi ? 'कुल दावा राशि' : 'Total Claimed Value'}</span>
                 <strong className="text-base text-slate-900">
                   ₹{data.total_claim_value?.toLocaleString('en-IN')}
                 </strong>
               </div>
 
               <div className="p-3 bg-slate-50 rounded border border-slate-200">
-                <span className="text-[10px] text-slate-400 uppercase block">Average Claim Value</span>
+                <span className="text-[10px] text-slate-400 uppercase block">{isHi ? 'औसत दावा राशि' : 'Average Claim Value'}</span>
                 <strong className="text-base text-slate-900">
                   ₹{data.average_claim_value?.toLocaleString('en-IN')}
                 </strong>
               </div>
 
               <div className="p-3 bg-teal-50/60 rounded border border-teal-200">
-                <span className="text-[10px] text-teal-800 uppercase block font-semibold">Total Settled Quantum</span>
+                <span className="text-[10px] text-teal-800 uppercase block font-semibold">{isHi ? 'कुल समझौता राशि' : 'Total Settled Quantum'}</span>
                 <strong className="text-base text-[#0E6B5C]">
                   ₹{data.total_settled_value?.toLocaleString('en-IN')}
                 </strong>
               </div>
 
               <div className="p-3 bg-teal-50/60 rounded border border-teal-200">
-                <span className="text-[10px] text-teal-800 uppercase block font-semibold">Average Settlement Value</span>
+                <span className="text-[10px] text-teal-800 uppercase block font-semibold">{isHi ? 'औसत समझौता मूल्य' : 'Average Settlement Value'}</span>
                 <strong className="text-base text-[#0E6B5C]">
                   ₹{data.average_settled_value?.toLocaleString('en-IN')}
                 </strong>
@@ -254,7 +258,7 @@ Demo Sandbox Count,${data.demo_count},cases
             {/* Category Breakdown */}
             <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-3">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                Dispute Distribution by Legal Category
+                {isHi ? 'विधिक श्रेणी के अनुसार विवाद वितरण' : 'Dispute Distribution by Legal Category'}
               </h3>
               <div className="divide-y divide-slate-100 text-xs">
                 {Object.entries(data.category_distribution || {}).map(([cat, count]: [string, any]) => {
@@ -262,12 +266,12 @@ Demo Sandbox Count,${data.demo_count},cases
                   return (
                     <div key={cat} className="py-2.5 flex items-center justify-between">
                       <span className="font-medium text-slate-800 capitalize font-sans">
-                        {cat.replace('_', ' ')}
+                        {translateCategory(cat, language)}
                       </span>
                       <div className="flex items-center gap-3 font-mono text-[11px]">
                         <span className="text-slate-400">{pct}%</span>
                         <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
-                          {count} {count === 1 ? 'case' : 'cases'}
+                          {count} {isHi ? 'प्रकरण' : (count === 1 ? 'case' : 'cases')}
                         </span>
                       </div>
                     </div>
@@ -279,7 +283,7 @@ Demo Sandbox Count,${data.demo_count},cases
             {/* Resolution Tier Distribution */}
             <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-3">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
-                Resolution Stage Progression (Tiers)
+                {isHi ? 'समाधान चरण प्रगति (Tiers)' : 'Resolution Stage Progression (Tiers)'}
               </h3>
               <div className="divide-y divide-slate-100 text-xs">
                 {Object.entries(data.tier_distribution || {}).map(([tier, count]: [string, any]) => {
@@ -287,12 +291,12 @@ Demo Sandbox Count,${data.demo_count},cases
                   return (
                     <div key={tier} className="py-2.5 flex items-center justify-between">
                       <span className="font-medium text-slate-800 capitalize font-sans">
-                        {tier} Stage
+                        {translateTier(tier, language)} {isHi ? 'चरण' : 'Stage'}
                       </span>
                       <div className="flex items-center gap-3 font-mono text-[11px]">
                         <span className="text-slate-400">{pct}%</span>
                         <span className="font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">
-                          {count} {count === 1 ? 'case' : 'cases'}
+                          {count} {isHi ? 'प्रकरण' : (count === 1 ? 'case' : 'cases')}
                         </span>
                       </div>
                     </div>

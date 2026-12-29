@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ShieldCheck, CheckCircle2, AlertCircle, RefreshCw, Hash, ArrowDown } from 'lucide-react';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth-context';
 
 interface AuditBlockItem {
   id?: string;
@@ -28,6 +29,8 @@ export default function AuditChainInspector({
   blocks,
   onVerify,
 }: AuditChainInspectorProps) {
+  const { language } = useAuth();
+  const isHi = language === 'hi';
   const [isVerifying, setIsVerifying] = useState(false);
   const [verifyResult, setVerifyResult] = useState<any | null>(null);
 
@@ -55,11 +58,11 @@ export default function AuditChainInspector({
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <h3 className="text-sm font-semibold text-white">
-              SHA-256 Cryptographic Audit Ledger
+              {isHi ? 'SHA-256 क्रिप्टोग्राफिक ऑडिट लेजर' : 'SHA-256 Cryptographic Audit Ledger'}
             </h3>
           </div>
           <p className="text-xs font-mono text-slate-400 mt-0.5">
-            Tamper-evident sequential hash chain • Total Blocks: {blocks.length}
+            {isHi ? `छेड़छाड़-रोधी क्रमिक हैश श्रृंखला • कुल ब्लॉक: ${blocks.length}` : `Tamper-evident sequential hash chain • Total Blocks: ${blocks.length}`}
           </p>
         </div>
 
@@ -69,7 +72,9 @@ export default function AuditChainInspector({
           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-mono rounded font-medium disabled:opacity-50 transition-colors shrink-0"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isVerifying ? 'animate-spin' : ''}`} />
-          {isVerifying ? 'Computing Hashes...' : 'Verify Ledger Integrity'}
+          {isVerifying
+            ? (isHi ? 'हैश की गणना हो रही है...' : 'Computing Hashes...')
+            : (isHi ? 'लेजर अखंडता सत्यापित करें' : 'Verify Ledger Integrity')}
         </button>
       </div>
 

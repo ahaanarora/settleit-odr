@@ -6,6 +6,15 @@ import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
 import { api } from '@/lib/api';
 import {
+  translateCategory,
+  translateStatus,
+  translateTier,
+  translateMerit,
+  translateReliability,
+  translateFactorName,
+  translateFactText,
+} from '@/lib/bilingual';
+import {
   Scale,
   ShieldCheck,
   CheckCircle2,
@@ -42,7 +51,8 @@ export default function DisputeCaseRoomPage() {
   const params = useParams();
   const caseId = (params?.id as string) || 'case-01';
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, language, setLanguage } = useAuth();
+  const isHi = language === 'hi';
 
   const [loading, setLoading] = useState(true);
   const [caseDetail, setCaseDetail] = useState<any | null>(null);
@@ -56,8 +66,7 @@ export default function DisputeCaseRoomPage() {
     'casefile' | 'negotiation' | 'legal_basis' | 'agreement' | 'obligations' | 'mediation' | 'audit'
   >('casefile');
 
-  // Bilingual translation toggle
-  const [readInHindi, setReadInHindi] = useState(false);
+  // Bilingual translation mode is synced globally via useAuth().language
 
   // Agreed & Disputed Facts Editor
   const [agreedFacts, setAgreedFacts] = useState<string[]>([]);
@@ -178,7 +187,7 @@ export default function DisputeCaseRoomPage() {
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center gap-2 text-slate-500 font-mono text-xs">
         <div className="w-5 h-5 border-2 border-[#0E6B5C] border-t-transparent rounded-full animate-spin" />
-        <span>Loading case file docket #{caseId}...</span>
+        <span>{isHi ? `केस फ़ाइल #${caseId} लोड हो रही है...` : `Loading case file docket #${caseId}...`}</span>
       </div>
     );
   }
@@ -190,9 +199,13 @@ export default function DisputeCaseRoomPage() {
           <AlertTriangle className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="font-semibold text-slate-900">Unable to load case docket</h3>
+          <h3 className="font-semibold text-slate-900">
+            {isHi ? 'केस डॉकेट लोड करने में असमर्थ' : 'Unable to load case docket'}
+          </h3>
           <p className="text-xs text-slate-500 mt-1">
-            {loadError || `Case docket #${caseId} could not be retrieved. Please check permissions or switch demo persona.`}
+            {loadError || (isHi
+              ? `केस डॉकेट #${caseId} प्राप्त नहीं हो सका। कृपया अनुमतियाँ जांचें या डेमो भूमिका बदलें।`
+              : `Case docket #${caseId} could not be retrieved. Please check permissions or switch demo persona.`)}
           </p>
         </div>
         <div className="flex justify-center gap-2 pt-2">
@@ -200,13 +213,13 @@ export default function DisputeCaseRoomPage() {
             onClick={() => { setLoading(true); setLoadError(null); loadCaseData(); }}
             className="px-3 py-1.5 bg-[#0E6B5C] text-white rounded text-xs font-medium hover:bg-[#0c594c]"
           >
-            Retry Loading
+            {isHi ? 'पुनः प्रयास करें' : 'Retry Loading'}
           </button>
           <Link
             href="/dashboard"
             className="px-3 py-1.5 bg-slate-100 text-slate-700 rounded text-xs font-medium hover:bg-slate-200"
           >
-            Back to Dashboard
+            {isHi ? 'डैशबोर्ड पर लौटें' : 'Back to Dashboard'}
           </Link>
         </div>
       </div>
@@ -223,13 +236,13 @@ export default function DisputeCaseRoomPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 font-mono text-slate-500">
             <Link href="/dashboard" className="hover:text-slate-900">
-              Disputes
+              {isHi ? 'विवाद' : 'Disputes'}
             </Link>
             <ChevronRight className="w-3 h-3" />
             <span className="font-bold text-slate-900">{c.case_number}</span>
             <span className="text-slate-300">•</span>
             <span className="uppercase text-[11px] px-2 py-0.5 bg-slate-100 rounded text-slate-700 font-semibold">
-              {c.dispute_type?.replace('_', ' ') || c.legal_category}
+              {translateCategory(c.dispute_type || c.legal_category, language)}
             </span>
           </div>
 
@@ -245,10 +258,10 @@ export default function DisputeCaseRoomPage() {
                   : 'bg-amber-100 text-amber-900'
               }`}
             >
-              Status: {c.status.replace('_', ' ')}
+              {isHi ? 'स्थिति' : 'Status'}: {translateStatus(c.status, language)}
             </span>
             <span className="font-mono text-xs px-2.5 py-1 bg-teal-50 text-[#0E6B5C] rounded font-semibold border border-teal-200 uppercase">
-              Tier: {c.tier}
+              {isHi ? 'स्तर' : 'Tier'}: {translateTier(c.tier, language)}
             </span>
           </div>
         </div>
@@ -257,37 +270,39 @@ export default function DisputeCaseRoomPage() {
           <div>
             <div className="flex items-center gap-3">
               <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-                {readInHindi ? 'कैरियर ग्राउंडिंग के बाद रोकी गई रिफंड राशि' : c.title}
+                {c.title}
               </h1>
               <button
                 type="button"
-                onClick={() => setReadInHindi(!readInHindi)}
+                onClick={() => setLanguage(isHi ? 'en' : 'hi')}
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-xs font-mono transition-colors"
                 title="Toggle English / Hindi reading mode"
               >
                 <Languages className="w-3.5 h-3.5 text-[#0E6B5C]" />
-                <span>{readInHindi ? 'English' : 'हिंदी में पढ़ें'}</span>
+                <span>{isHi ? 'English' : 'हिंदी में पढ़ें'}</span>
               </button>
             </div>
             <div className="flex items-center gap-4 text-xs text-slate-500 mt-1">
               <span>
-                Complainant:{' '}
+                {isHi ? 'शिकायतकर्ता:' : 'Complainant:'}{' '}
                 <strong className="text-slate-800">
-                  {caseDetail.initiator?.name || 'Complainant'}
+                  {caseDetail.initiator?.name || (isHi ? 'शिकायतकर्ता' : 'Complainant')}
                 </strong>
               </span>
-              <span>vs</span>
+              <span>{isHi ? 'बनाम' : 'vs'}</span>
               <span>
-                Respondent:{' '}
+                {isHi ? 'प्रतिवादी:' : 'Respondent:'}{' '}
                 <strong className="text-slate-800">
-                  {c.respondent_name || 'Respondent'}
+                  {c.respondent_name || (isHi ? 'प्रतिवादी' : 'Respondent')}
                 </strong>
               </span>
             </div>
           </div>
 
           <div className="text-right shrink-0">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase">Claim Value</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase">
+              {isHi ? 'दावा राशि' : 'Claim Value'}
+            </span>
             <span className="text-2xl font-bold font-mono text-slate-900">
               ₹{c.claim_amount?.toLocaleString('en-IN')}
             </span>
@@ -299,11 +314,12 @@ export default function DisputeCaseRoomPage() {
           <div className="flex items-center gap-2 text-slate-700">
             <Clock className="w-4 h-4 text-amber-600 shrink-0" />
             <span>
-              <strong>Respondent Status:</strong> {c.respondent_status?.replace('_', ' ').toUpperCase() || 'INVITED'}
+              <strong>{isHi ? 'प्रतिवादी स्थिति:' : 'Respondent Status:'}</strong>{' '}
+              {translateStatus(c.respondent_status || 'invited', language)}
             </span>
             {c.response_deadline && (
               <span className="text-slate-500 font-mono">
-                • 7-day deadline: {new Date(c.response_deadline).toLocaleDateString('en-IN')}
+                • {isHi ? '7-दिवसीय समयसीमा:' : '7-day deadline:'} {new Date(c.response_deadline).toLocaleDateString('en-IN')}
               </span>
             )}
           </div>
@@ -315,14 +331,14 @@ export default function DisputeCaseRoomPage() {
                 target="_blank"
                 className="text-[11px] font-mono text-[#0E6B5C] hover:underline flex items-center gap-1"
               >
-                Respondent Portal Link <ExternalLink className="w-3 h-3" />
+                {isHi ? 'प्रतिवादी पोर्टल लिंक' : 'Respondent Portal Link'} <ExternalLink className="w-3 h-3" />
               </Link>
               <span className="text-slate-300">•</span>
               <Link
                 href="/dev/outbox"
                 className="text-[11px] font-mono text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 hover:bg-amber-100"
               >
-                View Outbox Notice
+                {isHi ? 'आउटबॉक्स नोटिस देखें' : 'View Outbox Notice'}
               </Link>
             </div>
           )}
@@ -339,7 +355,7 @@ export default function DisputeCaseRoomPage() {
             }`}
           >
             <FileText className="w-4 h-4" />
-            Case File & Facts
+            {isHi ? 'केस फ़ाइल व तथ्य' : 'Case File & Facts'}
           </button>
 
           <button
@@ -351,7 +367,7 @@ export default function DisputeCaseRoomPage() {
             }`}
           >
             <Scale className="w-4 h-4" />
-            Negotiation Ladder
+            {isHi ? 'समझौता सीढ़ी (Negotiation)' : 'Negotiation Ladder'}
           </button>
 
           <button
@@ -363,7 +379,7 @@ export default function DisputeCaseRoomPage() {
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
-            Settlement Agreement
+            {isHi ? 'समझौता अनुबंध' : 'Settlement Agreement'}
             {isSettled && (
               <span className="w-2 h-2 rounded-full bg-green-500 inline-block ml-0.5" />
             )}
@@ -378,7 +394,7 @@ export default function DisputeCaseRoomPage() {
             }`}
           >
             <FileCheck className="w-4 h-4" />
-            Performance & Obligations
+            {isHi ? 'अनुपालन व दायित्व' : 'Performance & Obligations'}
           </button>
 
           <button
@@ -390,7 +406,7 @@ export default function DisputeCaseRoomPage() {
             }`}
           >
             <Gavel className="w-4 h-4" />
-            Mediator Workbench
+            {isHi ? 'मध्यस्थ डेस्क' : 'Mediator Workbench'}
           </button>
 
           <button
@@ -402,7 +418,7 @@ export default function DisputeCaseRoomPage() {
             }`}
           >
             <Layers className="w-4 h-4" />
-            Audit Chain ({auditChain.length})
+            {isHi ? `ऑडिट श्रृंखला (${auditChain.length})` : `Audit Chain (${auditChain.length})`}
           </button>
 
           <button
@@ -414,7 +430,7 @@ export default function DisputeCaseRoomPage() {
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            Legal Basis (RAG)
+            {isHi ? 'विधिक आधार (RAG)' : 'Legal Basis (RAG)'}
           </button>
         </div>
       </div>
@@ -423,17 +439,17 @@ export default function DisputeCaseRoomPage() {
       {activeTab === 'casefile' && (
         <div className="space-y-6">
           {/* Bilingual Reading Mode Notice */}
-          {readInHindi && (
+          {isHi && (
             <div className="p-3 bg-teal-50 border border-teal-200 rounded-md text-xs text-teal-900 font-sans flex items-center justify-between">
               <span>
-                <strong>हिंदी अनुवाद सक्रिय:</strong> शिकायतकर्ता का विवरण, साक्ष्य सूचकांक और विवादित तथ्यों का हिंदी संस्करण प्रस्तुत है।
+                <strong>हिंदी मोड सक्रिय:</strong> केस डॉकेट, तथ्य तालिका, AI साक्ष्य मूल्यांकन, साक्ष्य सूचकांक और वैधानिक विवरण हिंदी में प्रदर्शित हैं।
               </span>
               <button
                 type="button"
-                onClick={() => setReadInHindi(false)}
+                onClick={() => setLanguage('en')}
                 className="underline text-[11px] font-mono text-[#0E6B5C]"
               >
-                English में पढ़ें
+                English में देखें
               </button>
             </div>
           )}
@@ -443,18 +459,19 @@ export default function DisputeCaseRoomPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  Agreed Facts vs. Disputed Facts
+                  {isHi ? 'सहमत तथ्य बनाम विवादित तथ्य' : 'Agreed Facts vs. Disputed Facts'}
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Proposed by AI from both accounts; editable by human parties and the mediator.
-                  Saving logs a tamper-evident audit block.
+                  {isHi
+                    ? 'दोनों पक्षों के विवरण के आधार पर AI द्वारा प्रस्तावित; पक्षकारों व मध्यस्थ द्वारा संपादनीय। सहेजने पर SHA-256 ऑडिट ब्लॉक दर्ज होता है।'
+                    : 'Proposed by AI from both accounts; editable by human parties and the mediator. Saving logs a tamper-evident audit block.'}
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
                 {factsSavedNotice && (
                   <span className="text-xs text-green-700 font-mono flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" /> Saved to Ledger
+                    <Check className="w-3.5 h-3.5" /> {isHi ? 'लेजर में सहेजा गया' : 'Saved to Ledger'}
                   </span>
                 )}
                 <button
@@ -463,7 +480,9 @@ export default function DisputeCaseRoomPage() {
                   disabled={savingFacts}
                   className="px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md shadow-sm transition-colors"
                 >
-                  {savingFacts ? 'Recording to Ledger...' : 'Save Facts to Ledger'}
+                  {savingFacts
+                    ? (isHi ? 'लेजर में दर्ज हो रहा है...' : 'Recording to Ledger...')
+                    : (isHi ? 'तथ्य लेजर में सहेजें' : 'Save Facts to Ledger')}
                 </button>
               </div>
             </div>
@@ -474,9 +493,11 @@ export default function DisputeCaseRoomPage() {
                 <div className="flex items-center justify-between border-b border-green-200 pb-1.5">
                   <span className="font-bold text-green-900 uppercase font-mono text-[11px] flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-green-600" />
-                    Agreed Facts ({agreedFacts.length})
+                    {isHi ? `सहमत तथ्य (${agreedFacts.length})` : `Agreed Facts (${agreedFacts.length})`}
                   </span>
-                  <span className="text-[10px] text-green-700 font-mono">Affirmed by both</span>
+                  <span className="text-[10px] text-green-700 font-mono">
+                    {isHi ? 'दोनों पक्षों द्वारा स्वीकृत' : 'Affirmed by both'}
+                  </span>
                 </div>
 
                 <div className="space-y-2">
@@ -485,7 +506,7 @@ export default function DisputeCaseRoomPage() {
                       key={idx}
                       className="p-2.5 bg-green-50/50 border border-green-200/80 rounded flex items-start justify-between gap-2 text-slate-800"
                     >
-                      <span className="leading-relaxed">{fact}</span>
+                      <span className="leading-relaxed">{translateFactText(fact, language)}</span>
                       <button
                         onClick={() => setAgreedFacts(agreedFacts.filter((_, i) => i !== idx))}
                         className="text-slate-400 hover:text-red-600 shrink-0 mt-0.5"
@@ -500,7 +521,7 @@ export default function DisputeCaseRoomPage() {
                       type="text"
                       value={newAgreedInput}
                       onChange={(e) => setNewAgreedInput(e.target.value)}
-                      placeholder="Add an undisputed factual point..."
+                      placeholder={isHi ? 'नया निर्विवाद तथ्य जोड़ें...' : 'Add an undisputed factual point...'}
                       className="w-full px-2.5 py-1.5 border border-slate-200 rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#0E6B5C]"
                     />
                     <button
@@ -523,9 +544,11 @@ export default function DisputeCaseRoomPage() {
                 <div className="flex items-center justify-between border-b border-amber-200 pb-1.5">
                   <span className="font-bold text-amber-900 uppercase font-mono text-[11px] flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                    Disputed Facts ({disputedFacts.length})
+                    {isHi ? `विवादित तथ्य (${disputedFacts.length})` : `Disputed Facts (${disputedFacts.length})`}
                   </span>
-                  <span className="text-[10px] text-amber-700 font-mono">Points of conflict</span>
+                  <span className="text-[10px] text-amber-700 font-mono">
+                    {isHi ? 'मतभेद के बिंदु' : 'Points of conflict'}
+                  </span>
                 </div>
 
                 <div className="space-y-2">
@@ -534,7 +557,7 @@ export default function DisputeCaseRoomPage() {
                       key={idx}
                       className="p-2.5 bg-amber-50/50 border border-amber-200/80 rounded flex items-start justify-between gap-2 text-slate-800"
                     >
-                      <span className="leading-relaxed">{fact}</span>
+                      <span className="leading-relaxed">{translateFactText(fact, language)}</span>
                       <button
                         onClick={() => setDisputedFacts(disputedFacts.filter((_, i) => i !== idx))}
                         className="text-slate-400 hover:text-red-600 shrink-0 mt-0.5"
@@ -549,7 +572,7 @@ export default function DisputeCaseRoomPage() {
                       type="text"
                       value={newDisputedInput}
                       onChange={(e) => setNewDisputedInput(e.target.value)}
-                      placeholder="Add a contested claim or discrepancy..."
+                      placeholder={isHi ? 'विवादित दावा या असहमति जोड़ें...' : 'Add a contested claim or discrepancy...'}
                       className="w-full px-2.5 py-1.5 border border-slate-200 rounded text-xs focus:outline-none focus:ring-1 focus:ring-amber-600"
                     />
                     <button
@@ -576,16 +599,18 @@ export default function DisputeCaseRoomPage() {
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#0E6B5C]" />
                   <h2 className="text-base font-bold text-slate-900">
-                    AI Evidence Strength & Claim Assessment Score
+                    {isHi ? 'AI साक्ष्य बल एवं दावा मूल्यांकन स्कोर' : 'AI Evidence Strength & Claim Assessment Score'}
                   </h2>
                 </div>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Calculated automatically from uploaded document typology, SHA-256 hash audit seals, and narrative entity corroboration.
+                  {isHi
+                    ? 'अपलोड किए गए दस्तावेज़ प्रकार, SHA-256 हैश सील और तथ्य-मिलान के आधार पर स्वचालित रूप से परिकलित।'
+                    : 'Calculated automatically from uploaded document typology, SHA-256 hash audit seals, and narrative entity corroboration.'}
                 </p>
               </div>
 
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-[#0E6B5C] border border-teal-200 font-semibold uppercase">
-                {caseDetail.evidence_score?.level || 'High'} Evidentiary Merit
+                {translateMerit(caseDetail.evidence_score?.level, language)}
               </span>
             </div>
 
@@ -595,30 +620,38 @@ export default function DisputeCaseRoomPage() {
                   <span className="text-xl font-bold font-mono leading-none">
                     {caseDetail.evidence_score?.score_percentage || 85}%
                   </span>
-                  <span className="text-[9px] uppercase tracking-wider text-teal-100 mt-0.5">Score</span>
+                  <span className="text-[9px] uppercase tracking-wider text-teal-100 mt-0.5">
+                    {isHi ? 'स्कोर' : 'Score'}
+                  </span>
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-slate-900 text-sm">
-                      {caseDetail.evidence_score?.level || 'High'} Reliability Standard
+                      {translateReliability(caseDetail.evidence_score?.level, language)}
                     </span>
                     <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-semibold">
-                      Sec 65B Certified
+                      {isHi ? 'धारा 65B प्रमाणित' : 'Sec 65B Certified'}
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                     {caseDetail.evidence_score?.recommendation ||
-                      'Strong documentary foundation established with verifiable invoices and notice proof.'}
+                      (isHi
+                        ? 'सत्यापित चालान और नोटिस प्रमाण के साथ सुदृढ़ दस्तावेज़ी आधार स्थापित है।'
+                        : 'Strong documentary foundation established with verifiable invoices and notice proof.')}
                   </p>
                 </div>
               </div>
 
               <div className="border-t sm:border-t-0 sm:border-l border-teal-200/60 pt-3 sm:pt-0 sm:pl-4 text-xs font-mono shrink-0 space-y-1">
-                <div className="text-[10px] text-slate-400 uppercase">Documents Attached</div>
-                <div className="text-lg font-bold text-[#0E6B5C]">
-                  {evidenceList.length} Exhibits
+                <div className="text-[10px] text-slate-400 uppercase">
+                  {isHi ? 'संलग्न दस्तावेज़' : 'Documents Attached'}
                 </div>
-                <div className="text-[10px] text-slate-500">100% SHA-256 Verified</div>
+                <div className="text-lg font-bold text-[#0E6B5C]">
+                  {evidenceList.length} {isHi ? 'साक्ष्य (Exhibits)' : 'Exhibits'}
+                </div>
+                <div className="text-[10px] text-slate-500">
+                  {isHi ? '100% SHA-256 सत्यापित' : '100% SHA-256 Verified'}
+                </div>
               </div>
             </div>
 
@@ -628,7 +661,7 @@ export default function DisputeCaseRoomPage() {
                 {caseDetail.evidence_score.factors.map((f: any, i: number) => (
                   <div key={i} className="p-3 bg-slate-50 rounded border border-slate-200 space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800 text-[11px]">{f.name}</span>
+                      <span className="font-semibold text-slate-800 text-[11px]">{translateFactorName(f.name, language)}</span>
                       <span className="font-mono text-[#0E6B5C] font-bold text-[11px]">{f.score || 85}%</span>
                     </div>
                     <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
@@ -649,16 +682,18 @@ export default function DisputeCaseRoomPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  Numbered Exhibits Index (C-1, C-2, R-1, R-2)
+                  {isHi ? 'क्रमांकित साक्ष्य सूचकांक (C-1, C-2, R-1, R-2)' : 'Numbered Exhibits Index (C-1, C-2, R-1, R-2)'}
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  All documents are indexed with exhibit identifiers, file sizes, and tamper-proof SHA-256 digests.
+                  {isHi
+                    ? 'सभी दस्तावेज़ साक्ष्य क्रमांक, फ़ाइल आकार और छेड़छाड़-रोधी SHA-256 डाइजेस्ट के साथ सूचीबद्ध हैं।'
+                    : 'All documents are indexed with exhibit identifiers, file sizes, and tamper-proof SHA-256 digests.'}
                 </p>
               </div>
 
               <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0E6B5C] hover:bg-[#0A5246] text-white text-xs font-medium rounded-md cursor-pointer transition-colors shrink-0">
                 <Upload className="w-3.5 h-3.5" />
-                <span>{uploadingEvidence ? 'Hashing...' : 'Upload Exhibit'}</span>
+                <span>{uploadingEvidence ? (isHi ? 'हैशिंग जारी...' : 'Hashing...') : (isHi ? 'साक्ष्य अपलोड करें' : 'Upload Exhibit')}</span>
                 <input
                   type="file"
                   onChange={handleFileUpload}
@@ -670,7 +705,9 @@ export default function DisputeCaseRoomPage() {
 
             {evidenceList.length === 0 ? (
               <p className="text-xs text-slate-500 italic p-4 text-center">
-                No exhibits uploaded yet. Use the upload button above to submit documentation.
+                {isHi
+                  ? 'अभी तक कोई साक्ष्य अपलोड नहीं किया गया है। दस्तावेज़ जमा करने के लिए ऊपर अपलोड बटन का उपयोग करें।'
+                  : 'No exhibits uploaded yet. Use the upload button above to submit documentation.'}
               </p>
             ) : (
               <div className="divide-y divide-slate-100 border border-slate-200 rounded-md text-xs font-mono">
@@ -683,13 +720,15 @@ export default function DisputeCaseRoomPage() {
                       <div>
                         <span className="font-medium text-slate-900 font-sans block">{ev.file_name}</span>
                         <span className="text-[10px] text-slate-400">
-                          Category: {ev.category} • Size: {(ev.file_size / 1024).toFixed(0)} KB
+                          {isHi ? 'श्रेणी:' : 'Category:'} {ev.category} • {isHi ? 'आकार:' : 'Size:'} {(ev.file_size / 1024).toFixed(0)} KB
                         </span>
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block">SHA-256 Fingerprint</span>
+                      <span className="text-[10px] text-slate-400 block">
+                        {isHi ? 'SHA-256 फ़िंगरप्रिंट' : 'SHA-256 Fingerprint'}
+                      </span>
                       <span className="text-[11px] text-slate-700 select-all font-semibold">
                         {ev.sha256_hash?.slice(0, 24)}...{ev.sha256_hash?.slice(-8)}
                       </span>
@@ -704,10 +743,12 @@ export default function DisputeCaseRoomPage() {
           <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
             <div className="border-b border-slate-100 pb-3">
               <h2 className="text-base font-bold text-slate-900">
-                Unified Chronological Timeline
+                {isHi ? 'एकीकृत कालानुक्रमिक घटनाक्रम' : 'Unified Chronological Timeline'}
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Merged timeline of contractual events, claims, notices, respondent actions, and exhibits.
+                {isHi
+                  ? 'संविदात्मक घटनाओं, दावों, नोटिस, प्रतिवादी कार्रवाइयों और साक्ष्यों का एकीकृत समयक्रम।'
+                  : 'Merged timeline of contractual events, claims, notices, respondent actions, and exhibits.'}
               </p>
             </div>
 
@@ -724,7 +765,7 @@ export default function DisputeCaseRoomPage() {
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">{evt.description}</p>
                     <span className="text-[10px] font-mono text-slate-400 block pt-0.5">
-                      {new Date(evt.timestamp).toLocaleString('en-IN', { timeZone: 'UTC' })} UTC • By {evt.actor}
+                      {new Date(evt.timestamp).toLocaleString('en-IN', { timeZone: 'UTC' })} UTC • {isHi ? 'द्वारा' : 'By'} {evt.actor}
                     </span>
                   </div>
                 </div>
@@ -778,10 +819,10 @@ export default function DisputeCaseRoomPage() {
               <div className="border-b border-slate-100 pb-2">
                 <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
                   <MessageSquare className="w-3.5 h-3.5 text-[#0E6B5C]" />
-                  Secure Dispute Thread
+                  {isHi ? 'सुरक्षित विवाद संवाद' : 'Secure Dispute Thread'}
                 </h3>
                 <p className="text-[10px] text-slate-400 font-mono mt-0.5">
-                  End-to-end recorded in audit trail
+                  {isHi ? 'ऑडिट श्रृंखला में एंड-टू-एंड दर्ज' : 'End-to-end recorded in audit trail'}
                 </p>
               </div>
 
@@ -811,7 +852,7 @@ export default function DisputeCaseRoomPage() {
                   type="text"
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  placeholder="Type a secure message..."
+                  placeholder={isHi ? 'सुरक्षित संदेश लिखें...' : 'Type a secure message...'}
                   className="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded focus:outline-none focus:ring-1 focus:ring-[#0E6B5C]"
                 />
                 <button

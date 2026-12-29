@@ -20,8 +20,11 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth-context';
 
 export default function AdminLegalKnowledgePage() {
+  const { language } = useAuth();
+  const isHi = language === 'hi';
   const [provisions, setProvisions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
@@ -133,10 +136,10 @@ export default function AdminLegalKnowledgePage() {
           className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 font-mono transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to Dashboard</span>
+          <span>{isHi ? 'डैशबोर्ड पर लौटें' : 'Return to Dashboard'}</span>
         </Link>
         <span className="text-xs font-mono text-slate-400">
-          Admin Portal • Legal Governance Cell
+          {isHi ? 'प्रशासनिक पोर्टल • विधिक शासन प्रकोष्ठ' : 'Admin Portal • Legal Governance Cell'}
         </span>
       </div>
 
@@ -148,12 +151,13 @@ export default function AdminLegalKnowledgePage() {
               <Scale className="w-4.5 h-4.5" />
             </div>
             <h1 className="text-xl font-bold text-slate-900">
-              Statutory Knowledge Base & Verification Registry
+              {isHi ? 'वैधानिक ज्ञान आधार एवं सत्यापन रजिस्ट्री' : 'Statutory Knowledge Base & Verification Registry'}
             </h1>
           </div>
           <p className="text-xs text-slate-500 max-w-2xl">
-            Admin oversight for the legal RAG retriever. Provisions ingested from India Code raw statutes are verified
-            by licensed legal professionals with version auditing before AI decision support can cite them.
+            {isHi
+              ? 'विधिक RAG रिट्रीवर हेतु प्रशासनिक निरीक्षण। India Code से लिए गए प्रावधानों को प्रमाणित अधिवक्ताओं द्वारा सत्यापित किया जाता है।'
+              : 'Admin oversight for the legal RAG retriever. Provisions ingested from India Code raw statutes are verified by licensed legal professionals with version auditing before AI decision support can cite them.'}
           </p>
         </div>
 
@@ -162,34 +166,34 @@ export default function AdminLegalKnowledgePage() {
           className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0E6B5C] hover:bg-[#0A5246] text-white rounded text-xs font-medium transition-colors shrink-0 shadow-xs"
         >
           <Plus className="w-4 h-4" />
-          <span>Add Statutory Provision</span>
+          <span>{isHi ? 'नया वैधानिक प्रावधान जोड़ें' : 'Add Statutory Provision'}</span>
         </button>
       </div>
 
       {/* Stat Tiles */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-xs">
-          <span className="text-[11px] font-mono uppercase text-slate-400 block">Total Provisions</span>
+          <span className="text-[11px] font-mono uppercase text-slate-400 block">{isHi ? 'कुल प्रावधान' : 'Total Provisions'}</span>
           <span className="text-2xl font-bold text-slate-900 mt-1 block">{provisions.length}</span>
-          <span className="text-[10px] text-slate-500 mt-0.5 block">Structured sections in index</span>
+          <span className="text-[10px] text-slate-500 mt-0.5 block">{isHi ? 'सूचकांक में संरचित धाराएँ' : 'Structured sections in index'}</span>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-xs">
-          <span className="text-[11px] font-mono uppercase text-emerald-600 block">Officially Verified</span>
+          <span className="text-[11px] font-mono uppercase text-emerald-600 block">{isHi ? 'आधिकारिक रूप से सत्यापित' : 'Officially Verified'}</span>
           <span className="text-2xl font-bold text-emerald-700 mt-1 block">{verifiedCount}</span>
-          <span className="text-[10px] text-emerald-600/80 mt-0.5 block">Signed off by legal counsel</span>
+          <span className="text-[10px] text-emerald-600/80 mt-0.5 block">{isHi ? 'विधिक परामर्शदाता द्वारा अनुमोदित' : 'Signed off by legal counsel'}</span>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-xs">
-          <span className="text-[11px] font-mono uppercase text-amber-600 block">Pending Verification</span>
+          <span className="text-[11px] font-mono uppercase text-amber-600 block">{isHi ? 'सत्यापन लंबित' : 'Pending Verification'}</span>
           <span className="text-2xl font-bold text-amber-700 mt-1 block">{pendingCount}</span>
-          <span className="text-[10px] text-amber-600/80 mt-0.5 block">Awaiting advocate review</span>
+          <span className="text-[10px] text-amber-600/80 mt-0.5 block">{isHi ? 'अधिवक्ता समीक्षा प्रतीक्षारत' : 'Awaiting advocate review'}</span>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-lg p-4 shadow-xs">
-          <span className="text-[11px] font-mono uppercase text-slate-400 block">Dispute Playbooks</span>
+          <span className="text-[11px] font-mono uppercase text-slate-400 block">{isHi ? 'विवाद प्लेबुक' : 'Dispute Playbooks'}</span>
           <span className="text-2xl font-bold text-slate-900 mt-1 block">5</span>
-          <span className="text-[10px] text-slate-500 mt-0.5 block">Active statutory guidance sheets</span>
+          <span className="text-[10px] text-slate-500 mt-0.5 block">{isHi ? 'सक्रिय वैधानिक मार्गदर्शन शीट' : 'Active statutory guidance sheets'}</span>
         </div>
       </div>
 
