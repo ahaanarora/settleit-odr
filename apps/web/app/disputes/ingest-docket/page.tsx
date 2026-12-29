@@ -50,8 +50,6 @@ export default function IngestDocketPage() {
       setPresets(data);
       if (data.length > 0) {
         setSelectedPresetId(data[0].id);
-        // Automatically run initial analysis on the first preset for immediate preview
-        runAnalysis(data[0].id, '');
       }
     } catch (err) {
       console.error('Failed to load presets:', err);

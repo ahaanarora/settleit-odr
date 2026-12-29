@@ -70,7 +70,7 @@ export default function AppTopBar({ onOpenCommandPalette }: AppTopBarProps) {
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
           {breadcrumbs.map((crumb, idx) => (
-            <React.Fragment key={crumb.href}>
+            <React.Fragment key={`${crumb.href}-${idx}`}>
               {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600" />}
               {idx === breadcrumbs.length - 1 ? (
                 <span className="font-semibold text-slate-900 dark:text-slate-100 font-mono">

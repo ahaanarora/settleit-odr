@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
   const [cases, setCases] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
@@ -51,8 +51,9 @@ export default function DashboardPage() {
   };
 
   useEffect(() => {
+    if (authLoading) return;
     fetchCases();
-  }, [statusFilter, categoryFilter, user]);
+  }, [statusFilter, categoryFilter, user?.id, authLoading]);
 
   const handleTogglePilot = async (caseId: string, currentPilot: boolean) => {
     try {
