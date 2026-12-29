@@ -319,6 +319,15 @@ PRAYER:
                       <Download className="w-3 h-3" />
                       <span>हिंदी याचिका (.pdf)</span>
                     </a>
+                    <a
+                      href="/sample_case_documents/Original_SCI_Supertech_vs_Rajni_Goyal_Judgment.pdf"
+                      download="Original_SCI_Supertech_vs_Rajni_Goyal_Judgment.pdf"
+                      className="text-[11px] font-mono text-purple-800 hover:underline inline-flex items-center gap-1 font-semibold"
+                      title="Actual 8-page Supreme Court Judgment PDF (sci.gov.in)"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>SC 8-Pg Real (.pdf)</span>
+                    </a>
                     <button
                       type="button"
                       onClick={handleDownloadSampleFile}
@@ -515,6 +524,11 @@ PRAYER:
                       {typeof analysisResult.analysis_ms === 'number' && (
                         <span className="text-[10px] font-mono text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 inline-block">
                           CPU Time: {analysisResult.analysis_ms} ms
+                        </span>
+                      )}
+                      {analysisResult.docket?.document_metrics?.pages && (
+                        <span className="text-[10px] font-mono text-indigo-800 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200 inline-block">
+                          {analysisResult.docket.document_metrics.pages} {isHi ? 'पृष्ठ' : (analysisResult.docket.document_metrics.pages === 1 ? 'page' : 'pages')} • {analysisResult.docket.document_metrics.words?.toLocaleString('en-IN')} {isHi ? 'शब्द' : 'words'}
                         </span>
                       )}
                     </div>

@@ -256,12 +256,13 @@ def analyze_legal_docket(req: AnalyzeDocketRequest):
     if not text_to_analyze.strip():
         raise HTTPException(status_code=400, detail="Please provide raw case file text or select a public case preset.")
 
-    # 2. Extract structured docket
+    # 2. Extract structured docket across full text
     docket = analyze_raw_case_file(text_to_analyze)
 
-    # 3. Query Grounded Legal Retriever for statutory provisions using rich case context
+    # 3. Query Grounded Legal Retriever using high-signal core across entire document
+    rag_query = f"{docket['title']} {docket['dispute_type']} {docket.get('high_signal_summary') or text_to_analyze[:3200]}"
     grounded_provisions = retriever.search(
-        query=f"{docket['title']} {docket['dispute_type']} {text_to_analyze[:1400]}",
+        query=rag_query,
         dispute_type=docket["dispute_type"],
         top_k=5
     )
@@ -306,9 +307,11 @@ async def upload_and_analyze_case_file(
     filename = file.filename or "uploaded_case.txt"
     text_content = ""
 
+    page_count = 1
     if filename.lower().endswith(".pdf"):
         try:
             pdf_reader = pypdf.PdfReader(io.BytesIO(content_bytes))
+            page_count = len(pdf_reader.pages) or 1
             extracted_pages = []
             for page in pdf_reader.pages:
                 page_text = page.extract_text()
@@ -326,14 +329,15 @@ async def upload_and_analyze_case_file(
     if not text_content.strip():
         raise HTTPException(status_code=400, detail="Uploaded document contains no readable text.")
 
-    # Decompose case petition
-    docket = analyze_raw_case_file(text_content)
+    # Decompose full multi-page petition across all pages
+    docket = analyze_raw_case_file(text_content, page_count=page_count)
     docket["source_filename"] = filename
     docket["raw_text"] = text_content
 
-    # Ground against India Code statutes via RAG retriever using rich petition text
+    # Ground against India Code statutes via RAG using high-signal sentences from ALL pages
+    rag_query = f"{docket['title']} {docket['dispute_type']} {docket.get('high_signal_summary') or text_content[:3200]}"
     grounded_provisions = retriever.search(
-        query=f"{docket['title']} {docket['dispute_type']} {text_content[:1400]}",
+        query=rag_query,
         dispute_type=docket["dispute_type"],
         top_k=5
     )

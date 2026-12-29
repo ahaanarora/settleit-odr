@@ -160,13 +160,24 @@ class LegalRetriever:
                 result["playbook_match"] = is_playbook_match
                 scored_results.append(result)
 
-        # Sort descending by score, tiebreak on verified status
+        # Sort descending by score, tiebreak on verified status, and deduplicate by (act, section_number)
         scored_results.sort(
             key=lambda x: (x["score"], 1 if x.get("verification_status") == "verified" else 0),
             reverse=True
         )
 
-        return scored_results[:top_k]
+        deduped_results: List[Dict[str, Any]] = []
+        seen_sec = set()
+        for res in scored_results:
+            key = (str(res.get("act", "")).lower(), str(res.get("section_number", "")).lower())
+            if key in seen_sec:
+                continue
+            seen_sec.add(key)
+            deduped_results.append(res)
+            if len(deduped_results) >= top_k:
+                break
+
+        return deduped_results
 
 # Global singleton
 retriever = LegalRetriever()

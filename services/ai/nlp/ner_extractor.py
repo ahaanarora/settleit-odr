@@ -3,12 +3,12 @@ from typing import Dict, List, Any
 
 from services.ai.nlp.hindi_normalizer import build_bilingual_nlp_text
 
-# Currency and amount regex patterns (INR & USD)
+# Currency and amount regex patterns (INR & USD, including Indian lakh/crore units)
 AMOUNT_PATTERNS = [
-    r'(?:₹|rs\.?|inr|rupees?)\s*([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)',
-    r'([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)\s*(?:₹|inr|rs\.?|rupees?)',
-    r'(?:\$|usd|dollars?)\s*([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)',
-    r'([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)\s*(?:usd|dollars?)',
+    r'(?:₹|\b(?:rs\.?|inr|rupees?))\s*([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)(?:\s*(lakhs?|lacs?|crores?|cr\b))?',
+    r'([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)\s*(?:(lakhs?|lacs?|crores?|cr\b)\s*)?(?:₹|\b(?:inr|rs\.?|rupees?)\b)',
+    r'(?:\$|\b(?:usd|dollars?))\s*([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)',
+    r'([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{1,2})?)\s*\b(?:usd|dollars?)\b',
 ]
 
 ORDER_ID_PATTERNS = [
@@ -68,6 +68,11 @@ def extract_entities(text: str) -> Dict[str, Any]:
             val_str = m.group(1).replace(',', '')
             try:
                 val = float(val_str)
+                unit = (m.group(2) or '').lower() if m.lastindex and m.lastindex >= 2 else ''
+                if unit.startswith(('lakh', 'lac')):
+                    val *= 100000.0
+                elif unit.startswith(('crore', 'cr')):
+                    val *= 10000000.0
                 curr = "USD" if ("$" in m.group(0).lower() or "usd" in m.group(0).lower() or "dollar" in m.group(0).lower()) else "INR"
                 found_amounts.append({"raw": m.group(0).strip(), "value": val, "currency": curr})
             except ValueError:

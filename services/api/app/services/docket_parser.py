@@ -378,7 +378,71 @@ def _extract_real_exhibits(text: str) -> List[Dict[str, Any]]:
     return exhibits[:8]
 
 
-def analyze_raw_case_file(text: str) -> Dict[str, Any]:
+_DOMAIN_SIGNAL_WORDS = [
+    "refund", "cancelled", "cancellation", "defective", "defect", "damaged", "broken",
+    "wrong", "obsolete", "replacement", "repair", "warranty", "non-delivery", "delivered",
+    "possession", "delay", "interest", "compensation", "unfair trade practice",
+    "deficiency", "consumer protection", "invoice", "payment", "overpaid", "msme",
+    "directed", "ordered", "entitled", "dispute", "claim", "lakh", "crore", "rs.",
+]
+
+
+def _extract_high_signal_core(text: str, max_chars: int = 3200) -> str:
+    """Distills long multi-page legal PDFs into high-signal fact/relief sentences across all pages."""
+    if len(text) <= max_chars:
+        return text
+    sentences = [re.sub(r"\s+", " ", s).strip() for s in re.split(r"(?<=[.!?।])\s+|\n+", text) if len(s.strip()) > 28]
+    scored = []
+    for idx, sent in enumerate(sentences):
+        sl = sent.lower()
+        # Skip boilerplate legal citation footnotes and cause-list lines
+        if re.match(r"^(?:1\s+)?section\s+\d+\.\s+appeal\s+[–\-]", sl) or sl.startswith("arising out of slp"):
+            continue
+        score = sum(2 for w in _DOMAIN_SIGNAL_WORDS if w in sl)
+        if re.search(r"(?:₹|\b(?:rs\.?|inr))\s*[\d,]+", sl):
+            score += 3
+        if idx < 4:
+            score += 1  # Keep introductory parties/filing context
+        if score > 0:
+            scored.append((score, idx, sent))
+    if not scored:
+        return text[:max_chars]
+    # Keep chronological order of top-scoring sentences within budget
+    scored.sort(key=lambda x: x[0], reverse=True)
+    chosen = sorted(scored[:28], key=lambda x: x[1])
+    out = []
+    total = 0
+    for _, _, s in chosen:
+        if total + len(s) + 1 > max_chars:
+            continue
+        out.append(s)
+        total += len(s) + 1
+    return " ".join(out) or text[:max_chars]
+
+
+def _extract_indian_amounts(text: str) -> List[float]:
+    """Extracts INR values including Indian lakh/crore notation while ignoring word-internal 'rs'."""
+    parsed: List[float] = []
+    pattern = re.compile(
+        r"(?:₹|\b(?:rs\.?|inr|rupees?))\s*([\d,]+(?:\.\d{1,2})?)(?:\s*(lakhs?|lacs?|crores?|cr\b))?",
+        re.IGNORECASE,
+    )
+    for m in pattern.finditer(text):
+        try:
+            val = float(m.group(1).replace(",", ""))
+            unit = (m.group(2) or "").lower()
+            if unit.startswith(("lakh", "lac")):
+                val *= 100000.0
+            elif unit.startswith(("crore", "cr")):
+                val *= 10000000.0
+            if 250.0 <= val <= 50000000.0:
+                parsed.append(val)
+        except ValueError:
+            continue
+    return parsed
+
+
+def analyze_raw_case_file(text: str, page_count: Optional[int] = None) -> Dict[str, Any]:
     """
     Parses and extracts structured dispute data from any raw legal petition or docket.
     Uses regex NER, ML claim classification, real date timeline extraction, and exhibit detection.
@@ -403,7 +467,10 @@ def analyze_raw_case_file(text: str) -> Dict[str, Any]:
     nlp_text = build_bilingual_nlp_text(text)
 
     entities = extract_entities(text)
-    clf = classifier.predict(text)
+    core_signal_text = _extract_high_signal_core(nlp_text, max_chars=3200)
+    clf_full = classifier.predict(nlp_text)
+    clf_core = classifier.predict(core_signal_text) if len(nlp_text) > 1500 else clf_full
+    clf = clf_core if clf_core["confidence"] >= clf_full["confidence"] else clf_full
     dispute_type = CATEGORY_TO_DISPUTE_TYPE.get(clf["category"], "refund_refusal")
 
     # Override keyword guard for clear legal domains (English + bridged Hindi keywords)
@@ -495,38 +562,35 @@ def analyze_raw_case_file(text: str) -> Dict[str, Any]:
         title_match = re.search(r"(?:IN THE MATTER OF|मामले में):?\s*([^\n\r]+)", ascii_text, re.IGNORECASE)
         case_title = title_match.group(1).strip() if title_match else ("उपभोक्ता विवाद केस डॉकेट" if detected_language == "hi" else "Consumer Dispute Case Docket")
 
-    # Extract claim amount prioritizing primary consideration/refund amounts
-    amount_matches = re.findall(r"(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)", ascii_text, re.IGNORECASE)
-    parsed_amounts: List[float] = []
-    for raw_amt in amount_matches:
-        try:
-            val = float(raw_amt.replace(",", ""))
-            if 100.0 <= val <= 5000000.0:
-                parsed_amounts.append(val)
-        except ValueError:
-            continue
+    # Extract claim amount prioritizing primary consideration/refund amounts & Indian lakh/crore notation
+    parsed_amounts = _extract_indian_amounts(nlp_text)
     claim_amount = parsed_amounts[0] if parsed_amounts else 25000.0
+    amount_detected = bool(parsed_amounts)
 
-    # Real timeline & exhibits from normalized text
+    # Real timeline & exhibits from full document (allowing up to 8 events across multi-page dockets)
     timeline = _extract_real_timeline(nlp_text, claim_amount)
     exhibits = _extract_real_exhibits(ascii_text)
 
-    # Extract sentence-level agreed & contested facts (supports Hindi '।' delimiter too)
-    sentences = [re.sub(r"\s+", " ", s).strip() for s in re.split(r"(?<=[.!?।])\s+|\n+", ascii_text) if len(s.strip()) > 30]
+    # Extract clean sentence-level agreed & contested facts (skipping procedural footnotes & boilerplate)
+    sentences = [re.sub(r"\s+", " ", s).strip() for s in re.split(r"(?<=[.!?।])\s+|\n+", ascii_text) if len(s.strip()) > 35]
+    factual_sentences = [
+        s for s in sentences
+        if not re.match(r"^(?:1\s+)?section\s+\d+\.\s+appeal\s+[–\-]|^arising out of slp|^civil appeal", s.lower())
+    ]
     agreed_facts = [
         f"शिकायतकर्ता {complainant_name.split(',')[0]} और प्रतिवादी {respondent_name.split(',')[0]} के मध्य INR {claim_amount:,.2f} का लेनदेन/दावा।"
         if detected_language == "hi"
         else f"Transaction / claim consideration of INR {claim_amount:,.2f} between {complainant_name.split(',')[0]} and {respondent_name.split(',')[0]}."
     ]
-    for s in sentences:
+    for s in factual_sentences:
         sl = s.lower()
-        if any(w in sl for w in ["purchased", "ordered", "booked", "paid", "delivered", "invoice", "खरीदा", "ऑर्डर", "भुगतान", "बुक", "डिलीवर", "चालान"]) and len(agreed_facts) < 3:
+        if any(w in sl for w in ["purchased", "ordered", "booked", "paid", "delivered", "invoice", "deposited", "entered into", "allotted", "खरीदा", "ऑर्डर", "भुगतान", "बुक", "डिलीवर", "चालान"]) and len(agreed_facts) < 3:
             agreed_facts.append(s[:190] + ("..." if len(s) > 190 else ""))
 
     disputed_facts = []
-    for s in sentences:
+    for s in factual_sentences:
         sl = s.lower()
-        if any(w in sl for w in ["refused", "rejected", "violates", "unfair", "deficiency", "failed", "obsolete", "withheld", "prayer", "direct opposite", "अस्वीकार", "रद्द", "खराब", "दोषपूर्ण", "कमी", "अनुचित", "मुआवजा", "वापस"]) and len(disputed_facts) < 3:
+        if any(w in sl for w in ["refused", "rejected", "violates", "unfair", "deficiency", "failed", "obsolete", "withheld", "prayer", "direct opposite", "delay", "possession", "interest", "refund", "अस्वीकार", "रद्द", "खराब", "दोषपूर्ण", "कमी", "अनुचित", "मुआवजा", "वापस"]) and len(disputed_facts) < 3:
             disputed_facts.append(s[:190] + ("..." if len(s) > 190 else ""))
     if not disputed_facts:
         if detected_language == "hi":
@@ -549,6 +613,13 @@ def analyze_raw_case_file(text: str) -> Dict[str, Any]:
         "claim_amount": claim_amount,
         "currency": "INR",
         "detected_language": detected_language,
+        "high_signal_summary": core_signal_text,
+        "document_metrics": {
+            "pages": page_count or max(1, (len(text) + 1799) // 1800),
+            "characters": len(text),
+            "words": len(text.split()),
+            "amount_detected": amount_detected,
+        },
         "complainant": {
             "name": complainant_name,
             "email": "complainant@publicdocket.in",
