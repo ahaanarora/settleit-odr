@@ -267,19 +267,30 @@ PRAYER:
             {/* MODE 1: FILE UPLOAD DROPZONE */}
             {inputMode === 'upload' && (
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                     Upload Case Document
                   </span>
-                  <button
-                    type="button"
-                    onClick={handleDownloadSampleFile}
-                    className="text-[11px] font-mono text-[#0E6B5C] hover:underline inline-flex items-center gap-1"
-                    title="Download real New Delhi Consumer Forum complaint petition file"
-                  >
-                    <Download className="w-3 h-3" />
-                    <span>Download Sample File (.txt)</span>
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href="/sample_case_documents/Real_Case_Harjas_Singh_Sodhi_vs_Amazon_DCDRC_CC74_2024.pdf"
+                      download="Real_Case_Harjas_Singh_Sodhi_vs_Amazon_DCDRC_CC74_2024.pdf"
+                      className="text-[11px] font-mono text-emerald-700 hover:underline inline-flex items-center gap-1 font-semibold"
+                      title="Download real published DCDRC East Delhi Amazon Laptop Case PDF (CC/74/2024)"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>Real Court Case (.pdf)</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleDownloadSampleFile}
+                      className="text-[11px] font-mono text-[#0E6B5C] hover:underline inline-flex items-center gap-1"
+                      title="Download IndiGo Consumer Forum complaint petition file"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>IndiGo Petition (.txt)</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div
@@ -450,11 +461,23 @@ PRAYER:
                     <h2 className="text-base font-bold text-slate-900 mt-0.5">
                       {analysisResult.docket?.title}
                     </h2>
-                    {analysisResult.filename && (
-                      <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 mt-1 inline-block">
-                        Source Document: {analysisResult.filename} ({(analysisResult.file_size / 1024).toFixed(1)} KB)
-                      </span>
-                    )}
+                    <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                      {analysisResult.filename && (
+                        <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 inline-block">
+                          Source: {analysisResult.filename} ({(analysisResult.file_size / 1024).toFixed(1)} KB)
+                        </span>
+                      )}
+                      {analysisResult.docket?.ai_classification?.category_label && (
+                        <span className="text-[10px] font-mono text-teal-800 bg-teal-50 px-1.5 py-0.5 rounded border border-teal-200 inline-block">
+                          AI Class: {analysisResult.docket.ai_classification.category_label}
+                        </span>
+                      )}
+                      {typeof analysisResult.analysis_ms === 'number' && (
+                        <span className="text-[10px] font-mono text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 inline-block">
+                          CPU Time: {analysisResult.analysis_ms} ms
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] font-mono text-slate-400 block uppercase">Claim Value</span>
@@ -465,16 +488,16 @@ PRAYER:
                 </div>
 
                 {/* Parties Details */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded border border-slate-100">
-                  <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-slate-50 p-3 rounded border border-slate-100">
+                  <div className="min-w-0">
                     <span className="text-[10px] font-mono uppercase text-slate-400 block">Complainant / Petitioner</span>
-                    <span className="font-semibold text-slate-800">{analysisResult.docket?.complainant?.name}</span>
-                    <span className="text-[11px] font-mono text-slate-500 block">{analysisResult.docket?.complainant?.email}</span>
+                    <span className="font-semibold text-slate-800 block break-words">{analysisResult.docket?.complainant?.name}</span>
+                    <span className="text-[11px] font-mono text-slate-500 block break-all">{analysisResult.docket?.complainant?.email}</span>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] font-mono uppercase text-slate-400 block">Opposite Party / Respondent</span>
-                    <span className="font-semibold text-slate-800">{analysisResult.docket?.respondent?.name}</span>
-                    <span className="text-[11px] font-mono text-slate-500 block">{analysisResult.docket?.respondent?.email}</span>
+                    <span className="font-semibold text-slate-800 block break-words">{analysisResult.docket?.respondent?.name}</span>
+                    <span className="text-[11px] font-mono text-slate-500 block break-all">{analysisResult.docket?.respondent?.email}</span>
                   </div>
                 </div>
               </div>
@@ -639,7 +662,60 @@ PRAYER:
                     </p>
                   </div>
                 )}
+
+                {/* 3 Synthesized Nash Bargaining Settlement Proposals */}
+                {Array.isArray(analysisResult.nash_proposals) && analysisResult.nash_proposals.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    <div className="text-[11px] font-bold text-slate-800 uppercase tracking-wider">
+                      AI-Synthesized Nash Bargaining Settlement Options
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                      {analysisResult.nash_proposals.map((prop: any, idx: number) => (
+                        <div key={idx} className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-1.5">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-[11px] font-bold text-slate-900 leading-tight">{prop.title}</span>
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold shrink-0">
+                              {prop.fairness_score}/100
+                            </span>
+                          </div>
+                          <div className="text-base font-bold text-[#0E6B5C] font-mono">
+                            ₹{Number(prop.amount || 0).toLocaleString('en-IN')}
+                          </div>
+                          <p className="text-[10px] text-slate-600 leading-snug line-clamp-3">
+                            {prop.summary || prop.legal_basis}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
+
+              {/* Card 3B: Extracted Chronological Timeline */}
+              {Array.isArray(analysisResult.docket?.timeline) && analysisResult.docket.timeline.length > 0 && (
+                <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-[#0E6B5C]" />
+                      <span>Reconstructed Case Timeline ({analysisResult.docket.timeline.length} Events)</span>
+                    </h3>
+                    <span className="text-[10px] font-mono text-slate-400">Extracted from Petition Dates</span>
+                  </div>
+                  <div className="space-y-2">
+                    {analysisResult.docket.timeline.map((ev: any, idx: number) => (
+                      <div key={idx} className="p-2.5 rounded border border-slate-200 bg-slate-50/50 flex items-start gap-3 text-xs">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-teal-50 text-[#0E6B5C] border border-teal-200 shrink-0 mt-0.5">
+                          {ev.date}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-semibold text-slate-900">{ev.title}</div>
+                          <div className="text-[11px] text-slate-600 leading-relaxed">{ev.description}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Card 3: Agreed Facts vs Disputed Facts */}
               <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-3">

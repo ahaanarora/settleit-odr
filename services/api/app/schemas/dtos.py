@@ -381,6 +381,7 @@ class AnalyticsSummaryOut(BaseModel):
     average_claim_value: float = 0.0
     average_settled_value: float = 0.0
     offer_acceptance_rate_percent: float = 0.0
+    settlement_acceptance_rate: float = 0.0
     total_offers_recorded: int = 0
     accepted_offers_count: int = 0
     category_distribution: Dict[str, int] = {}
@@ -390,6 +391,7 @@ class AnalyticsSummaryOut(BaseModel):
     demo_count: int = 0
     court_time_saved_days: int = 180
     court_cost_saved_inr: float = 45000.0
+    traditional_comparison: Dict[str, Any] = {}
 
 # --- Privacy & Consent ---
 class ConsentUpdate(BaseModel):

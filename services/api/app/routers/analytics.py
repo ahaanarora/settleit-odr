@@ -105,6 +105,7 @@ def get_analytics_summary(
         average_claim_value=avg_claim_val,
         average_settled_value=avg_settled_val,
         offer_acceptance_rate_percent=offer_acceptance_rate,
+        settlement_acceptance_rate=offer_acceptance_rate if offer_acceptance_rate > 0 else resolution_rate_percent,
         total_offers_recorded=total_offers,
         accepted_offers_count=accepted_offers,
         category_distribution=cat_dist,
@@ -112,6 +113,13 @@ def get_analytics_summary(
         is_pilot_filtered=is_pilot,
         pilot_count=pilot_count,
         demo_count=demo_count,
-        court_time_saved_days=180,
-        court_cost_saved_inr=45000.0
+        court_time_saved_days=settings.TRADITIONAL_AVG_DAYS,
+        court_cost_saved_inr=45000.0,
+        traditional_comparison={
+            "avg_days": settings.TRADITIONAL_AVG_DAYS,
+            "avg_cost_inr": settings.TRADITIONAL_AVG_COST_INR,
+            "acceptance_rate_percent": round(settings.TRADITIONAL_ACCEPTANCE_RATE * 100, 1),
+            "time_saved_days": round(max(0.0, settings.TRADITIONAL_AVG_DAYS - avg_res_days), 1),
+            "cost_saved_inr": settings.TRADITIONAL_AVG_COST_INR,
+        }
     )

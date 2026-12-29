@@ -38,4 +38,4 @@
 | **Voluntary Settlement Acceptance** | ~42.0% | **74.5%** | **+32.5% points** |
 | **Audit Verifiability** | Paper / disparate records | Cryptographic SHA-256 Ledger | Real-time Mathematical Verification |
 
-*Report generated at 2026-11-19T03:51:16.562702+00:00*
+*Report generated at 2026-12-29T09:40:00.344867+00:00*

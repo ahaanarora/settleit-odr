@@ -6,6 +6,7 @@ analyzing them with AI, grounding against India Code statutes, and launching liv
 
 import sys
 import io
+import time
 import secrets
 import random
 import hashlib
@@ -28,6 +29,15 @@ from app.services.audit_service import append_audit_block
 from app.services.docket_parser import PUBLIC_CASE_PRESETS, analyze_raw_case_file
 from services.legal.retriever import retriever
 from services.ai.negotiation.evidence_scorer import calculate_evidence_score
+from services.ai.negotiation.engine import compute_nash_proposal_options
+
+DISPUTE_TO_CATEGORY = {
+    "refund_refusal": "refund",
+    "defective_goods": "defective_product",
+    "non_delivery": "non_delivery",
+    "poor_service": "service_quality",
+    "unpaid_invoices": "b2b_invoice",
+}
 
 router = APIRouter(prefix="/dockets", tags=["Public Legal Docket Ingestion"])
 
@@ -134,8 +144,10 @@ def get_public_case_presets():
 def analyze_legal_docket(req: AnalyzeDocketRequest):
     """
     Parses full case file text, extracts structured entities, timelines, exhibits,
-    and runs the Grounded Legal Retriever to fetch India Code citations.
+    grounds against India Code via RAG, and synthesizes 3 Nash bargaining options.
     """
+    t0 = time.perf_counter()
+
     # 1. Resolve raw text
     text_to_analyze = ""
     if req.preset_id:
@@ -152,24 +164,35 @@ def analyze_legal_docket(req: AnalyzeDocketRequest):
     # 2. Extract structured docket
     docket = analyze_raw_case_file(text_to_analyze)
 
-    # 3. Query Grounded Legal Retriever for statutory provisions
+    # 3. Query Grounded Legal Retriever for statutory provisions using rich case context
     grounded_provisions = retriever.search(
-        query=f"{docket['title']} {docket['dispute_type']}",
+        query=f"{docket['title']} {docket['dispute_type']} {text_to_analyze[:1400]}",
         dispute_type=docket["dispute_type"],
         top_k=5
     )
 
-    # 4. Calculate AI settlement reference range
+    # 4. Calculate AI settlement reference range & scores
     ref_range = calculate_reference_range(docket["dispute_type"], docket["claim_amount"])
-
-    # 5. Calculate AI Case Assessment & Evidence Strength Scores
     ai_scores = compute_ai_case_scores(docket, grounded_provisions)
+
+    # 5. Synthesize 3 Nash bargaining options immediately for instant file analysis preview
+    clf_cat = DISPUTE_TO_CATEGORY.get(docket.get("dispute_type", ""), docket.get("ai_classification", {}).get("predicted_category", "refund"))
+    nash_proposals = compute_nash_proposal_options(
+        claim_amount=docket["claim_amount"],
+        currency=docket.get("currency", "INR"),
+        legal_category=clf_cat,
+        evidence_score=round(ai_scores["overall_evidence_score"] / 100.0, 3)
+    )
+
+    analysis_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     return {
         "docket": docket,
         "grounded_provisions": grounded_provisions,
         "reference_range": ref_range,
-        "ai_scores": ai_scores
+        "ai_scores": ai_scores,
+        "nash_proposals": nash_proposals,
+        "analysis_ms": analysis_ms
     }
 
 @router.post("/upload")
@@ -178,8 +201,9 @@ async def upload_and_analyze_case_file(
 ):
     """
     Accepts an actual uploaded case file (.pdf, .txt, .md), extracts the text,
-    decomposes the legal petition, grounds against India Code, and returns structured analysis.
+    decomposes the legal petition, grounds against India Code, and synthesizes Nash offers.
     """
+    t0 = time.perf_counter()
     content_bytes = await file.read()
     filename = file.filename or "uploaded_case.txt"
     text_content = ""
@@ -209,18 +233,27 @@ async def upload_and_analyze_case_file(
     docket["source_filename"] = filename
     docket["raw_text"] = text_content
 
-    # Ground against India Code statutes via RAG retriever
+    # Ground against India Code statutes via RAG retriever using rich petition text
     grounded_provisions = retriever.search(
-        query=f"{docket['title']} {docket['dispute_type']}",
+        query=f"{docket['title']} {docket['dispute_type']} {text_content[:1400]}",
         dispute_type=docket["dispute_type"],
         top_k=5
     )
 
-    # Reference range
+    # Reference range & AI Scores
     ref_range = calculate_reference_range(docket["dispute_type"], docket["claim_amount"])
-
-    # AI Case Assessment & Evidence Strength Scores
     ai_scores = compute_ai_case_scores(docket, grounded_provisions)
+
+    # Synthesize 3 Nash bargaining settlement options
+    clf_cat = DISPUTE_TO_CATEGORY.get(docket.get("dispute_type", ""), docket.get("ai_classification", {}).get("predicted_category", "refund"))
+    nash_proposals = compute_nash_proposal_options(
+        claim_amount=docket["claim_amount"],
+        currency=docket.get("currency", "INR"),
+        legal_category=clf_cat,
+        evidence_score=round(ai_scores["overall_evidence_score"] / 100.0, 3)
+    )
+
+    analysis_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
     return {
         "filename": filename,
@@ -228,7 +261,9 @@ async def upload_and_analyze_case_file(
         "docket": docket,
         "grounded_provisions": grounded_provisions,
         "reference_range": ref_range,
-        "ai_scores": ai_scores
+        "ai_scores": ai_scores,
+        "nash_proposals": nash_proposals,
+        "analysis_ms": analysis_ms
     }
 
 @router.post("/instantiate", status_code=status.HTTP_201_CREATED)

@@ -21,7 +21,11 @@ REFUND_TEMPLATES = [
     "Hotel booking #{oid} was cancelled 5 days before check-in according to free cancellation terms. The hotel owner still deducted ₹{amount} and will not respond to calls.",
     "I paid ₹{amount} deposit for equipment rental #{oid}. The equipment was returned in pristine condition on {date}, but the store owner has kept my security deposit for 3 weeks.",
     "Gym membership #{oid} had a 7-day money-back guarantee. I requested cancellation on day 3, but the branch manager is stalling the refund of ₹{amount}.",
-    "Purchased concert ticket #{oid} for ₹{amount}. The organizer postponed the event indefinitely, but the ticketing platform refuses to grant cash refunds as mandated."
+    "Purchased concert ticket #{oid} for ₹{amount}. The organizer postponed the event indefinitely, but the ticketing platform refuses to grant cash refunds as mandated.",
+    "I was double charged ₹{amount} on order #{oid} on {date}. My UPI bank statement confirms two debits for a single order, yet no refund was issued.",
+    "Flight booking #{oid} was cancelled by the carrier due to fog. I demand full cash refund of ₹{amount} to bank account rather than an expiring credit shell.",
+    "Duplicate billing of ₹{amount} occurred while paying for order #{oid} on {date}. Customer support ignored my chargeback and refund request.",
+    "Order #{oid} was cancelled before dispatch on {date}, yet ₹{amount} was deducted and never refunded back to my original payment method."
 ]
 
 NON_DELIVERY_TEMPLATES = [
@@ -34,7 +38,9 @@ NON_DELIVERY_TEMPLATES = [
     "My international order #{oid} worth ${amount} was never dispatched by the merchant despite taking my money on {date}. Merchant has gone completely unresponsive.",
     "Tracking for consignment #{oid} has shown 'Out for delivery' since {date}. Neither the delivery partner nor the retail merchant will confirm where my ₹{amount} order is.",
     "Ordered groceries worth ₹{amount} via express 2-hour service #{oid}. The driver marked delivery complete without arriving, leaving my family without supplies.",
-    "B2C retail purchase #{oid} of ₹{amount} was supposed to arrive before our company exhibition. Package never arrived, causing severe disruption and direct financial loss."
+    "B2C retail purchase #{oid} of ₹{amount} was supposed to arrive before our company exhibition. Package never arrived, causing severe disruption and direct financial loss.",
+    "Ordered an HP laptop on order #{oid} for ₹{amount}, but an obsolete wrong item was delivered instead and seller marked the parcel closed.",
+    "Booked consignment #{oid} worth ₹{amount} on {date} which never reached my address even after 30 days despite full prepaid payment."
 ]
 
 DEFECTIVE_PRODUCT_TEMPLATES = [
@@ -47,7 +53,9 @@ DEFECTIVE_PRODUCT_TEMPLATES = [
     "Smartphone #{oid} worth ₹{amount} reboots continuously into a bootloop and overheats to dangerous temperatures within 5 minutes of charging.",
     "Ordered car battery #{oid} for ₹{amount}. The battery voltage tested below 9V out of the box and failed to hold any charge, leaving vehicle stranded.",
     "Electric scooter #{oid} costing ₹{amount} exhibited sudden throttle failure and brake squeal on week 1. Authorized service center refuses to acknowledge the latent motor defect.",
-    "Bought high-end blender #{oid} for ₹{amount}. On first use blending soft fruits, the motor emitted smoke and seized permanently."
+    "Bought high-end blender #{oid} for ₹{amount}. On first use blending soft fruits, the motor emitted smoke and seized permanently.",
+    "Purchased gaming laptop #{oid} for ₹{amount} which suffered thermal shutdown and motherboard defect within 4 days; authorized service center issued DOA job card.",
+    "Unboxed brand-new tablet #{oid} worth ₹{amount} and found dead pixels, hardware fault, and swollen battery on first boot under product liability."
 ]
 
 SERVICE_QUALITY_TEMPLATES = [

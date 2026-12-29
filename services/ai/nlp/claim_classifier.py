@@ -58,7 +58,7 @@ class ClaimClassifier:
 
     def train_and_save(self) -> Dict[str, Any]:
         """Trains TF-IDF + Logistic Regression on synthetic dataset and saves artifact."""
-        dataset = generate_dataset(n_per_category=80)
+        dataset = generate_dataset(n_per_category=140)
         texts = [x[0] for x in dataset]
         labels = [x[1] for x in dataset]
 
@@ -67,8 +67,8 @@ class ClaimClassifier:
         )
 
         pipeline = Pipeline([
-            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=4000)),
-            ("clf", LogisticRegression(max_iter=1000, C=2.5, random_state=42))
+            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=6000, sublinear_tf=True)),
+            ("clf", LogisticRegression(max_iter=1000, C=8.0, random_state=42))
         ])
 
         pipeline.fit(X_train, y_train)

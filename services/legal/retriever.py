@@ -36,6 +36,34 @@ def tokenize(text: str) -> List[str]:
     tokens = re.findall(r"\b[a-zA-Z0-9_\(\)\.\-]{2,}\b", text.lower())
     return [t for t in tokens if t not in STOPWORDS]
 
+LEGAL_SYNONYMS = {
+    "flight": ["service", "cancellation", "refund", "deficiency", "unfair", "rule"],
+    "airline": ["service", "cancellation", "refund", "deficiency", "e-commerce"],
+    "credit": ["refund", "cancellation", "unfair", "thirty", "days"],
+    "shell": ["refund", "cancellation", "unfair"],
+    "laptop": ["goods", "defective", "defect", "replacement", "liability", "manufacturer"],
+    "motherboard": ["goods", "defective", "defect", "replacement", "product"],
+    "hardware": ["goods", "defective", "defect", "product", "liability"],
+    "amazon": ["e-commerce", "marketplace", "seller", "entity", "rule"],
+    "flipkart": ["e-commerce", "marketplace", "seller", "entity", "rule"],
+    "makemytrip": ["e-commerce", "entity", "cancellation", "refund", "rule"],
+    "invoice": ["commercial", "mediation", "settlement", "agreement", "msme"],
+    "msme": ["commercial", "mediation", "settlement", "agreement"],
+    "unpaid": ["refund", "payment", "settlement", "compensation"],
+    "wrong": ["defective", "goods", "delivery", "unfair", "refund"],
+    "obsolete": ["defective", "goods", "unfair", "replacement", "refund"],
+}
+
+def expand_query_tokens(tokens: List[str]) -> List[str]:
+    expanded = list(tokens)
+    seen = set(tokens)
+    for tok in tokens:
+        for syn in LEGAL_SYNONYMS.get(tok, []):
+            if syn not in seen:
+                expanded.append(syn)
+                seen.add(syn)
+    return expanded
+
 class LegalRetriever:
     def __init__(self, provisions_file: Path = PROVISIONS_FILE):
         self.provisions_file = provisions_file
@@ -84,7 +112,8 @@ class LegalRetriever:
         if not self.provisions:
             return []
 
-        query_tokens = tokenize(query)
+        base_tokens = tokenize(query)
+        query_tokens = expand_query_tokens(base_tokens)
         if not query_tokens and not dispute_type:
             return []
 
@@ -103,9 +132,10 @@ class LegalRetriever:
             prov_tokens = tokenize(text_to_match)
             prov_token_set = set(prov_tokens)
 
-            # BM25-style term frequency score
+            # Term relevance normalized against capped query length so long petitions don't dilute matches
             matched_count = sum(1 for q in query_tokens if q in prov_token_set)
-            lexical_score = matched_count / (len(query_tokens) + 1e-5) if query_tokens else 0.0
+            denom = min(len(query_tokens), 12) + 1e-5
+            lexical_score = (matched_count / denom) if query_tokens else 0.0
 
             # Boost exact section matches
             sec_num = str(prov.get("section_number", "")).lower()

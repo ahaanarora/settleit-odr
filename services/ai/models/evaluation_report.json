@@ -1,7 +1,7 @@
 {
   "benchmark_meta": {
     "title": "SettleIt ODR Simulation & Model Benchmark Report",
-    "evaluated_at": "2026-11-19T03:51:16.562702+00:00",
+    "evaluated_at": "2026-12-29T09:40:00.344867+00:00",
     "sample_size": 200,
     "nature_of_data": "Synthetic Simulation (Academic Benchmarking)",
     "disclaimer": "All figures in this report are generated through controlled synthetic conflict simulations and algorithmic tests. They do not constitute empirically verified court records or real-world litigation statistics."

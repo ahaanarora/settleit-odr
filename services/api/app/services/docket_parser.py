@@ -5,9 +5,18 @@ automatically structure timelines, exhibits, agreed/disputed facts, and statutor
 """
 
 import re
+import sys
 import hashlib
+from pathlib import Path
 from typing import Dict, Any, List, Optional
 from datetime import datetime, timezone
+
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from services.ai.nlp.claim_classifier import classifier
+from services.ai.nlp.ner_extractor import extract_entities
 
 # Pre-loaded Real Public Indian Consumer Commission Dockets
 PUBLIC_CASE_PRESETS = [
@@ -202,96 +211,288 @@ PRAYER:
     }
 ]
 
+CATEGORY_TO_DISPUTE_TYPE = {
+    "refund": "refund_refusal",
+    "defective_product": "defective_goods",
+    "non_delivery": "non_delivery",
+    "service_quality": "poor_service",
+    "b2b_invoice": "unpaid_invoices",
+}
+
+
+def _clean_party_line(raw: str) -> str:
+    cleaned = re.sub(r"\.\.\.\s*(?:COMPLAINANT|OPPOSITE PARTY.*|RESPONDENT.*|CLAIMANT.*|PETITIONER.*)", "", raw, flags=re.IGNORECASE)
+    cleaned = re.sub(r"^\s*\d+\.\s*", "", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" ,.;:-")
+    return cleaned[:110] if cleaned else ""
+
+
+def _extract_real_timeline(text: str, claim_amount: float) -> List[Dict[str, str]]:
+    date_pattern = re.compile(
+        r"(\b\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}\b"
+        r"|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}\b"
+        r"|\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b"
+        r"|\b\d{4}-\d{2}-\d{2}\b)",
+        re.IGNORECASE
+    )
+    events: List[Dict[str, str]] = []
+    seen_snippets = set()
+
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", text)
+    for sent in sentences:
+        s = re.sub(r"\s+", " ", sent).strip()
+        if len(s) < 18:
+            continue
+        m = date_pattern.search(s)
+        if not m:
+            continue
+        dt_str = m.group(1).strip()
+        key = dt_str.lower()
+        if key in seen_snippets:
+            continue
+        seen_snippets.add(key)
+
+        s_lower = s.lower()
+        if any(w in s_lower for w in ["ordered", "purchased", "booked", "paid", "remitted", "bought", "invoice"]):
+            title = "Transaction / Order Executed"
+            actor = "complainant"
+            stage = "filing"
+        elif any(w in s_lower for w in ["delivered", "received", "unbox", "wrong", "defect", "cancel", "grounded", "shut down"]):
+            title = "Incident / Breach Occurred"
+            actor = "respondent"
+            stage = "filing"
+        elif any(w in s_lower for w in ["service center", "job card", "notice", "demand", "complaint", "legal"]):
+            title = "Service Check / Formal Notice"
+            actor = "complainant"
+            stage = "negotiation"
+        elif any(w in s_lower for w in ["order dated", "commission", "awarded", "directed", "judgment", "decided"]):
+            title = "Commission / Forum Record"
+            actor = "mediator"
+            stage = "mediation"
+        else:
+            title = "Recorded Case Event"
+            actor = "complainant"
+            stage = "filing"
+
+        events.append({
+            "date": dt_str,
+            "title": title,
+            "description": s[:220] + ("..." if len(s) > 220 else ""),
+            "stage": stage,
+            "actor": actor
+        })
+        if len(events) >= 6:
+            break
+
+    if not events:
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        events = [
+            {"date": now_iso, "title": "Transaction Executed", "description": f"Consideration of INR {claim_amount:,.2f} recorded in petition.", "stage": "filing", "actor": "complainant"},
+            {"date": now_iso, "title": "Dispute & Statutory Notice", "description": "Grievance escalated for statutory ODR resolution.", "stage": "negotiation", "actor": "complainant"}
+        ]
+    return events
+
+
+def _extract_real_exhibits(text: str) -> List[Dict[str, Any]]:
+    exhibits: List[Dict[str, Any]] = []
+    seen = set()
+
+    ex_matches = re.finditer(
+        r"(?:Exhibit|Ex\.?|Annexure)\s*([A-Z]{1,2}-?\d+[A-Z]?)",
+        text,
+        re.IGNORECASE
+    )
+    for m in ex_matches:
+        ex_num = m.group(1).upper()
+        if ex_num in seen:
+            continue
+        seen.add(ex_num)
+        start = max(0, m.start() - 95)
+        end = min(len(text), m.end() + 95)
+        context = re.sub(r"\s+", " ", text[start:end]).strip()
+        ctx_low = context.lower()
+
+        if any(w in ctx_low for w in ["job card", "job sheet", "service center", "diagnostic", "technician", "defect"]):
+            cat = "diagnostic_report"
+            fname = f"Exhibit_{ex_num}_Service_Diagnostic_Report.pdf"
+        elif any(w in ctx_low for w in ["invoice", "bill", "tax", "receipt", "pnr", "booking", "upi", "payment"]):
+            cat = "invoice"
+            fname = f"Exhibit_{ex_num}_Transaction_Invoice_Proof.pdf"
+        elif any(w in ctx_low for w in ["tracking", "courier", "dispatch", "delivery", "shipment", "awb"]):
+            cat = "tracking_doc"
+            fname = f"Exhibit_{ex_num}_Delivery_Dispatch_Record.pdf"
+        elif any(w in ctx_low for w in ["video", "photo", "image", "unbox", "screenshot"]):
+            cat = "photo"
+            fname = f"Exhibit_{ex_num}_Visual_Evidence_Record.pdf"
+        else:
+            cat = "receipt"
+            fname = f"Exhibit_{ex_num}_Document_Record.pdf"
+
+        exhibits.append({
+            "exhibit_number": ex_num,
+            "file_name": fname,
+            "file_type": "application/pdf",
+            "file_size": 180000 + len(exhibits) * 42500,
+            "category": cat,
+            "description": context[:160] + ("..." if len(context) > 160 else "")
+        })
+
+    # Detect invoice / PNR / order / job sheet references even if not labeled "Exhibit"
+    ref_patterns = [
+        (r"(?:Tax\s+Invoice|Invoice\s+No\.?|Bill\s+No\.?)\s*[#:\-]?\s*([A-Z0-9\-\/]+)", "invoice", "Referenced Tax Invoice"),
+        (r"(?:PNR\s+No\.?|Booking\s+ID|Order\s+(?:ID|No\.?))\s*[#:\-]?\s*([A-Z0-9\-\/]+)", "receipt", "Referenced Order / Booking Record"),
+        (r"(?:Job\s+(?:Sheet|Card)\s*(?:No\.?|#)?)\s*([A-Z0-9\-\/]+)", "diagnostic_report", "Authorized Service Job Card"),
+    ]
+    for pat, cat, desc in ref_patterns:
+        for rm in re.finditer(pat, text, re.IGNORECASE):
+            ref_id = rm.group(1).strip()
+            if len(ref_id) < 3 or ref_id.upper() in seen:
+                continue
+            seen.add(ref_id.upper())
+            ex_idx = len([e for e in exhibits if e["exhibit_number"].startswith("C")]) + 1
+            exhibits.append({
+                "exhibit_number": f"C-{ex_idx}",
+                "file_name": f"{desc.replace(' ', '_')}_{ref_id}.pdf",
+                "file_type": "application/pdf",
+                "file_size": 215000,
+                "category": cat,
+                "description": f"{desc} ({ref_id}) extracted directly from petition text"
+            })
+            if len(exhibits) >= 6:
+                break
+
+    if not exhibits:
+        exhibits = [
+            {
+                "exhibit_number": "C-1",
+                "file_name": "Uploaded_Petition_Primary_Record.pdf",
+                "file_type": "application/pdf",
+                "file_size": max(12000, len(text.encode("utf-8", errors="ignore"))),
+                "category": "receipt",
+                "description": "Primary complaint petition and documentary record submitted"
+            }
+        ]
+    return exhibits[:8]
+
+
 def analyze_raw_case_file(text: str) -> Dict[str, Any]:
     """
     Parses and extracts structured dispute data from any raw legal petition or docket.
-    Synthesizes parties, claim amount, timeline, numbered exhibits, and disputed facts.
+    Uses regex NER, ML claim classification, real date timeline extraction, and exhibit detection.
     """
-    # 1. Check if matching any preset directly
+    # 1. Check if matching any preset directly by citation or exact title
     for preset in PUBLIC_CASE_PRESETS:
         if preset["citation"].lower() in text.lower() or preset["title"].lower() in text.lower():
-            return dict(preset)
+            enriched = dict(preset)
+            clf = classifier.predict(text)
+            enriched["ai_classification"] = {
+                "predicted_category": clf["category"],
+                "category_label": clf["category_label"],
+                "confidence": clf["confidence"],
+                "all_scores": clf["all_scores"],
+            }
+            return enriched
 
-    # 2. Extract or infer fields from raw text
-    title_match = re.search(r"IN THE MATTER OF:?\s*([^\n\r]+)", text, re.IGNORECASE)
-    case_title = title_match.group(1).strip() if title_match else "Consumer Dispute Case Docket"
+    # 2. Extract structured fields using NER + enhanced legal regexes
+    entities = extract_entities(text)
+    clf = classifier.predict(text)
+    dispute_type = CATEGORY_TO_DISPUTE_TYPE.get(clf["category"], "refund_refusal")
 
-    forum_match = re.search(r"BEFORE THE\s+([^\n\r]+)", text, re.IGNORECASE)
-    forum = forum_match.group(1).strip() if forum_match else "District Consumer Disputes Redressal Commission"
-
-    citation_match = re.search(r"(?:NO\.?|CASE NO\.?|CITATION)\s*[:\-–]?\s*([A-Z0-9\/\-]+)", text, re.IGNORECASE)
-    citation = citation_match.group(1).strip() if citation_match else f"DCDRC/CC/{datetime.now().year}/{datetime.now().strftime('%H%M')}"
-
-    # Extract amount
-    amount_matches = re.findall(r"(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{2})?)", text, re.IGNORECASE)
-    claim_amount = 25000.0
-    if amount_matches:
-        try:
-            cleaned_num = amount_matches[0].replace(",", "")
-            claim_amount = float(cleaned_num)
-        except ValueError:
-            pass
-
-    # Infer dispute category
+    # Override keyword guard for clear legal domains
     text_lower = text.lower()
-    dispute_type = "refund_refusal"
-    if "defect" in text_lower or "motherboard" in text_lower or "hardware" in text_lower or "warranty" in text_lower:
+    if any(w in text_lower for w in ["obsolete", "wrong item", "wrong product", "motherboard", "defective", "product liability", "section 84"]):
         dispute_type = "defective_goods"
-    elif "invoice" in text_lower or "msme" in text_lower or "purchase order" in text_lower or "b2b" in text_lower:
+    elif any(w in text_lower for w in ["msmed", "section 15", "purchase order", "overdue invoice", "b2b"]):
         dispute_type = "unpaid_invoices"
-    elif "non-delivery" in text_lower or "not delivered" in text_lower:
-        dispute_type = "non_delivery"
-    elif "deficiency" in text_lower or "flight" in text_lower or "cancellation" in text_lower:
-        dispute_type = "refund_refusal"
 
-    # Extract parties
-    complainant_match = re.search(r"([A-Z][a-zA-Z\.\s]+)\s*\.\.\.\s*COMPLAINANT", text)
-    complainant_name = complainant_match.group(1).strip() if complainant_match else "Complainant Party"
+    forum_match = re.search(
+        r"BEFORE THE\s+([\s\S]{5,180}?)(?=\s*(?:COMPLAINT|CASE|PETITION|REFERENCE|IN THE MATTER))",
+        text,
+        re.IGNORECASE
+    )
+    if forum_match:
+        forum = re.sub(r"\s+", " ", forum_match.group(1)).strip(" .:-")
+    else:
+        forum_line = re.search(r"BEFORE THE\s+([^\n\r]+)", text, re.IGNORECASE)
+        forum = forum_line.group(1).strip(" .:-") if forum_line else "District Consumer Disputes Redressal Commission"
 
-    respondent_match = re.search(r"VERSUS\s+(?:1\.\s*)?([^\n\r]+)", text)
-    respondent_name = respondent_match.group(1).strip() if respondent_match else "Opposite Party / Merchant"
+    citation_match = re.search(
+        r"(?:COMPLAINT\s+(?:PETITION\s+)?NO\.?|CASE\s+NO\.?|DC\/\d+\/[A-Z]+\/\d+\/\d+|CC\/\d+\/\d{4}|CITATION)\s*[:\-–]?\s*([A-Z0-9\/\-]{4,})",
+        text,
+        re.IGNORECASE
+    )
+    if citation_match:
+        citation = citation_match.group(1).strip()
+    else:
+        direct_cc = re.search(r"\b(?:DC\/\d+\/)?(?:CC|FA|RP|EA)\/\d+\/\d{4}\b", text, re.IGNORECASE)
+        citation = direct_cc.group(0).upper() if direct_cc else f"DCDRC/CC/{datetime.now().year}/{datetime.now().strftime('%H%M')}"
 
-    # Generate synthetic SHA-256 for exhibits found
-    exhibits = [
-        {
-            "exhibit_number": "C-1",
-            "file_name": "Complaint_Tax_Invoice_Payment_Proof.pdf",
-            "file_type": "application/pdf",
-            "file_size": 245800,
-            "description": "Proof of transaction and financial consideration remitted"
-        },
-        {
-            "exhibit_number": "C-2",
-            "file_name": "Written_Communications_And_Notice.pdf",
-            "file_type": "application/pdf",
-            "file_size": 189200,
-            "description": "Contemporaneous emails and formal demand notices sent to respondent"
-        },
-        {
-            "exhibit_number": "R-1",
-            "file_name": "Respondent_Terms_Of_Service.pdf",
-            "file_type": "application/pdf",
-            "file_size": 312000,
-            "description": "Merchant service policy and contractual terms"
-        }
-    ]
+    # Extract parties cleanly
+    comp_match = re.search(
+        r"(?:IN THE MATTER OF:?\s*)?([^\n\r]+?)\s*(?:\.\.\.\s*(?:COMPLAINANT|PETITIONER|SUPPLIER|CLAIMANT))",
+        text,
+        re.IGNORECASE | re.DOTALL
+    )
+    if comp_match:
+        comp_lines = [l.strip() for l in comp_match.group(1).splitlines() if l.strip()]
+        complainant_name = _clean_party_line(comp_lines[-1]) if comp_lines else "Complainant Party"
+    else:
+        vs_match = re.search(r"([A-Z][A-Za-z\.\s]{3,45}?)\s+(?:v\.|vs\.?|VERSUS)\s+([A-Z][^\n\r]{3,70})", text)
+        complainant_name = _clean_party_line(vs_match.group(1)) if vs_match else "Complainant Party"
 
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    timeline = [
-        {"date": now_iso, "title": "Transaction Executed", "description": f"Consideration of INR {claim_amount:,.2f} remitted.", "stage": "filing", "actor": "complainant"},
-        {"date": now_iso, "title": "Dispute Arisen", "description": "Breach, non-performance, or refund refusal occurred.", "stage": "filing", "actor": "respondent"},
-        {"date": now_iso, "title": "Formal Demand Served", "description": "Written complaint served under statutory notice period.", "stage": "negotiation", "actor": "complainant"}
-    ]
+    resp_match = re.search(
+        r"VERSUS\s+(?:1\.\s*)?([^\n\r]+)",
+        text,
+        re.IGNORECASE
+    )
+    if resp_match:
+        respondent_name = _clean_party_line(resp_match.group(1))
+    else:
+        vs_match2 = re.search(r"(?:v\.|vs\.?|VERSUS)\s+(?:1\.\s*)?([^\n\r]{3,80})", text, re.IGNORECASE)
+        respondent_name = _clean_party_line(vs_match2.group(1)) if vs_match2 else "Opposite Party / Merchant"
 
+    if complainant_name != "Complainant Party" or respondent_name != "Opposite Party / Merchant":
+        case_title = f"{complainant_name.split(',')[0]} vs. {respondent_name.split(',')[0]}"
+    else:
+        title_match = re.search(r"IN THE MATTER OF:?\s*([^\n\r]+)", text, re.IGNORECASE)
+        case_title = title_match.group(1).strip() if title_match else "Consumer Dispute Case Docket"
+
+    # Extract claim amount prioritizing primary consideration/refund amounts over small litigation costs
+    amount_matches = re.findall(r"(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d{1,2})?)", text, re.IGNORECASE)
+    parsed_amounts: List[float] = []
+    for raw_amt in amount_matches:
+        try:
+            val = float(raw_amt.replace(",", ""))
+            if 100.0 <= val <= 5000000.0:
+                parsed_amounts.append(val)
+        except ValueError:
+            continue
+    claim_amount = parsed_amounts[0] if parsed_amounts else 25000.0
+
+    # Real timeline & exhibits from the document
+    timeline = _extract_real_timeline(text, claim_amount)
+    exhibits = _extract_real_exhibits(text)
+
+    # Extract sentence-level agreed & contested facts
+    sentences = [re.sub(r"\s+", " ", s).strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if len(s.strip()) > 35]
     agreed_facts = [
-        f"Commercial transaction of INR {claim_amount:,.2f} was executed between parties.",
-        "Written grievance was submitted by complainant."
+        f"Transaction / claim consideration of INR {claim_amount:,.2f} between {complainant_name.split(',')[0]} and {respondent_name.split(',')[0]}."
     ]
+    for s in sentences:
+        sl = s.lower()
+        if any(w in sl for w in ["purchased", "ordered", "booked", "paid", "delivered", "invoice"]) and len(agreed_facts) < 3:
+            agreed_facts.append(s[:190] + ("..." if len(s) > 190 else ""))
 
-    disputed_facts = [
-        "Whether respondent's refusal or performance constitutes actionable statutory deficiency.",
-        f"Right to 100% financial refund of INR {claim_amount:,.2f} versus alternate commercial remedy."
-    ]
+    disputed_facts = []
+    for s in sentences:
+        sl = s.lower()
+        if any(w in sl for w in ["refused", "rejected", "violates", "unfair", "deficiency", "failed", "obsolete", "withheld", "prayer", "direct opposite"]) and len(disputed_facts) < 3:
+            disputed_facts.append(s[:190] + ("..." if len(s) > 190 else ""))
+    if not disputed_facts:
+        disputed_facts = [
+            "Whether opposite party's conduct constitutes statutory deficiency in service or unfair trade practice.",
+            f"Entitlement to full restitution of INR {claim_amount:,.2f} and consequential compensation."
+        ]
 
     return {
         "id": f"custom_{datetime.now().strftime('%Y%m%d%H%M%S')}",
@@ -315,5 +516,17 @@ def analyze_raw_case_file(text: str) -> Dict[str, Any]:
         "timeline": timeline,
         "exhibits": exhibits,
         "agreed_facts": agreed_facts,
-        "disputed_facts": disputed_facts
+        "disputed_facts": disputed_facts,
+        "ai_classification": {
+            "predicted_category": clf["category"],
+            "category_label": clf["category_label"],
+            "confidence": clf["confidence"],
+            "all_scores": clf["all_scores"],
+        },
+        "extracted_entities": {
+            "amounts": entities.get("amounts", []),
+            "dates": entities.get("dates", []),
+            "order_ids": entities.get("order_ids", []),
+            "key_terms": entities.get("key_terms", []),
+        }
     }
