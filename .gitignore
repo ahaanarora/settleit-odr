@@ -19,6 +19,8 @@ venv/
 
 # Local Database & Uploaded Evidence
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
 storage/
