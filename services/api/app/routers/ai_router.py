@@ -14,17 +14,51 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from services.ai.nlp.ner_extractor import extract_entities
 from services.ai.nlp.claim_classifier import classifier
 from services.ai.negotiation.engine import compute_nash_proposal_options
+from services.legal.retriever import retriever
 
 router = APIRouter(prefix="/ai", tags=["AI Decision Support"])
+
+CATEGORY_TO_PLAYBOOK = {
+    "refund": ("refund_refusal", "Withholding a refund past 30 days or failing to reverse cancelled order charges violates statutory e-commerce & consumer duties."),
+    "defective_product": ("defective_goods", "Supplying defective, damaged, or wrong/obsolete goods entitles the buyer to replacement, repair, or full refund under product liability rules."),
+    "non_delivery": ("non_delivery", "Failure to deliver prepaid goods constitutes deficiency in service and unfair trade practice."),
+    "service_quality": ("poor_service", "Shortcomings in agreed service standards create actionable deficiency in service claims."),
+    "b2b_invoice": ("unpaid_invoices", "Delaying verified commercial/MSME milestone payments breaches statutory payment timelines and digital contract law."),
+}
 
 @router.post("/analyze", response_model=LiveAnalysisResponse)
 def analyze_dispute_narrative(req: LiveAnalysisRequest):
     """
     Live AI understanding endpoint called dynamically as user types narrative.
-    Extracts entities (amounts, dates, order IDs, parties) and classifies legal category.
+    Extracts entities (amounts, dates, order IDs, parties), classifies category,
+    and retrieves grounded Indian statutory reasoning.
     """
     entities_dict = extract_entities(req.narrative_text)
     clf = classifier.predict(req.narrative_text)
+
+    playbook_key, default_why = CATEGORY_TO_PLAYBOOK.get(
+        clf["category"], ("refund_refusal", "Consumer protection and statutory fairness principles apply.")
+    )
+    provisions = retriever.search(query=req.narrative_text, dispute_type=playbook_key, top_k=3)
+
+    applicable_statutes = [
+        {
+            "act": p.get("act"),
+            "section_number": p.get("section_number"),
+            "heading": p.get("heading"),
+            "score": p.get("score", 0.0),
+        }
+        for p in provisions
+    ]
+
+    if provisions:
+        cited_list = "; ".join(f"{p.get('act')} Sec {p.get('section_number')} ({p.get('heading')})" for p in provisions[:2])
+        legal_reasoning = (
+            f"Identified as {clf['category_label']} ({round(clf['confidence'] * 100, 1)}% confidence). "
+            f"Applied law: {cited_list}. {default_why}"
+        )
+    else:
+        legal_reasoning = f"Identified as {clf['category_label']} ({round(clf['confidence'] * 100, 1)}% confidence). No applicable provision found in current index."
 
     entities = ExtractedEntities(
         parties=entities_dict["parties"],
@@ -38,9 +72,12 @@ def analyze_dispute_narrative(req: LiveAnalysisRequest):
         predicted_category=clf["category"],
         category_label=clf["category_label"],
         confidence=clf["confidence"],
+        confidence_score=clf["confidence"],
         all_scores=clf["all_scores"],
         entities=entities,
         suggested_focus=clf["suggested_focus"],
+        legal_reasoning=legal_reasoning,
+        applicable_statutes=applicable_statutes,
         disclaimer="AI suggestions are decision support, not legal advice."
     )
 

@@ -39,23 +39,32 @@ export default function AppTopBar({ onOpenCommandPalette }: AppTopBarProps) {
     }
   };
 
-  // Generate readable breadcrumbs from path
+  // Generate readable breadcrumbs from path (avoid 404 /disputes intermediate link)
   const getBreadcrumbs = () => {
-    if (pathname === '/') return [{ label: 'Home', href: '/' }];
+    const isHi = language === 'hi';
+    if (pathname === '/') return [{ label: isHi ? 'मुख्य पृष्ठ' : 'Home', href: '/' }];
     const segments = pathname.split('/').filter(Boolean);
-    const crumbs = [{ label: 'Portal', href: '/dashboard' }];
-    
+    const crumbs = [{ label: isHi ? 'पोर्टल' : 'Portal', href: '/dashboard' }];
+
     let curPath = '';
     segments.forEach((seg) => {
       curPath += `/${seg}`;
       let label = seg.charAt(0).toUpperCase() + seg.slice(1);
-      if (seg === 'disputes') label = 'Disputes';
-      if (seg === 'new') label = 'Guided Intake';
+      let href = curPath;
+      if (seg === 'disputes') {
+        label = isHi ? 'विवाद' : 'Disputes';
+        href = '/dashboard';
+      }
+      if (seg === 'new') label = isHi ? 'नया विवाद' : 'Guided Intake';
+      if (seg === 'ingest-docket') label = isHi ? 'फ़ाइल अपलोड' : 'Ingest Docket';
       if (seg.startsWith('case-')) label = seg.toUpperCase();
-      if (seg === 'mediator') label = 'Mediation Desk';
-      if (seg === 'dev') label = 'Dev';
+      if (seg === 'mediator') label = isHi ? 'मध्यस्थ डेस्क' : 'Mediation Desk';
+      if (seg === 'dev') {
+        label = 'Dev';
+        href = '/dev/outbox';
+      }
       if (seg === 'outbox') label = 'Outbox';
-      crumbs.push({ label, href: curPath });
+      crumbs.push({ label, href });
     });
     return crumbs;
   };
@@ -92,7 +101,7 @@ export default function AppTopBar({ onOpenCommandPalette }: AppTopBarProps) {
         >
           <div className="flex items-center gap-1.5 truncate">
             <Search className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Search cases, exhibits...</span>
+            <span className="truncate">{language === 'hi' ? 'मामले, साक्ष्य खोजें...' : 'Search cases, exhibits...'}</span>
           </div>
           <kbd className="font-mono text-[10px] bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-400">
             ⌘K
@@ -106,11 +115,11 @@ export default function AppTopBar({ onOpenCommandPalette }: AppTopBarProps) {
         {/* Language Switcher (EN / HI) */}
         <button
           onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-          className="flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-mono font-medium transition-colors"
-          title="Toggle English / Hindi"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800 text-xs font-mono font-semibold transition-colors"
+          title={language === 'hi' ? 'Switch to English' : 'हिन्दी में बदलें'}
         >
-          <Languages className="w-3.5 h-3.5 text-slate-500" />
-          <span>{language === 'en' ? 'EN' : 'हिन्दी'}</span>
+          <Languages className="w-3.5 h-3.5 text-[#0E6B5C]" />
+          <span>{language === 'en' ? 'EN → हिन्दी' : 'हिन्दी → EN'}</span>
         </button>
 
         {/* Theme Toggle */}

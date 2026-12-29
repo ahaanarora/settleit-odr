@@ -15,9 +15,12 @@ import {
   ArrowRight,
   Printer
 } from 'lucide-react';
+import { useAuth } from '@/lib/auth-context';
 import { api } from '@/lib/api';
 
 function VerifyContent() {
+  const { language } = useAuth();
+  const isHi = language === 'hi';
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('code') || searchParams.get('case') || '';
 
@@ -59,14 +62,22 @@ function VerifyContent() {
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 border border-teal-200 text-[#0E6B5C] rounded-full text-xs font-mono font-semibold">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Statutory Certificate Public Verification Registry</span>
+          <span>{isHi ? 'वैधानिक प्रमाणपत्र सार्वजनिक सत्यापन रजिस्ट्री' : 'Statutory Certificate Public Verification Registry'}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 tracking-tight">
-          Verify Mediated Settlement Certificate
+          {isHi ? 'मध्यस्थता समझौता प्रमाणपत्र सत्यापित करें' : 'Verify Mediated Settlement Certificate'}
         </h1>
         <p className="text-xs text-slate-500 max-w-xl mx-auto leading-relaxed">
-          Authenticate mediated settlements, court referrals, and arbitral consent awards rendered pursuant to the{' '}
-          <strong>Mediation Act, 2023 (Section 27)</strong>. Publicly check tamper continuity and digital signatures.
+          {isHi ? (
+            <>
+              <strong>मध्यस्थता अधिनियम, 2023 (धारा 27)</strong> के तहत हुए समझौतों, ऑडिट श्रृंखला की निरंतरता और डिजिटल हस्ताक्षर को सार्वजनिक रूप से जांचें।
+            </>
+          ) : (
+            <>
+              Authenticate mediated settlements, court referrals, and arbitral consent awards rendered pursuant to the{' '}
+              <strong>Mediation Act, 2023 (Section 27)</strong>. Publicly check tamper continuity and digital signatures.
+            </>
+          )}
         </p>
       </div>
 
@@ -74,7 +85,7 @@ function VerifyContent() {
       <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
         <form onSubmit={handleSubmit} className="space-y-3">
           <label className="block text-xs font-semibold text-slate-700">
-            Enter Verification Code or Dispute Case Docket Number
+            {isHi ? 'सत्यापन कोड या केस नंबर दर्ज करें' : 'Enter Verification Code or Dispute Case Docket Number'}
           </label>
           <div className="flex gap-2">
             <div className="relative flex-1">
@@ -93,11 +104,33 @@ function VerifyContent() {
               disabled={loading || !queryInput.trim()}
               className="px-4 py-2 bg-[#0E6B5C] hover:bg-[#0A5246] text-white rounded text-xs font-medium font-mono shadow-xs transition-colors disabled:opacity-50 flex items-center gap-1.5 shrink-0"
             >
-              {loading ? 'Verifying...' : 'Verify Authenticity'}
+              {loading ? (isHi ? 'सत्यापन जारी...' : 'Verifying...') : (isHi ? 'सत्यापित करें' : 'Verify Authenticity')}
             </button>
           </div>
-          <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-400 font-mono pt-1">
-            <span>Examples: SET-VERIFY-C7F03B5409 • SET-2026-1001 • case-01</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-mono pt-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span>Quick test:</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setQueryInput('SET-VERIFY-C7F03B5409');
+                  performVerification('SET-VERIFY-C7F03B5409');
+                }}
+                className="px-2 py-0.5 rounded bg-teal-50 text-[#0E6B5C] border border-teal-200 hover:bg-teal-100 font-semibold transition-colors"
+              >
+                SET-VERIFY-C7F03B5409
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setQueryInput('SET-2026-1001');
+                  performVerification('SET-2026-1001');
+                }}
+                className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 font-semibold transition-colors"
+              >
+                SET-2026-1001
+              </button>
+            </div>
             <span>Cryptographic SHA-256 Ledger Validation</span>
           </div>
         </form>

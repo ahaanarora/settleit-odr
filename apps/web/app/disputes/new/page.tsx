@@ -564,7 +564,15 @@ export default function GuidedDisputeFilingPage() {
                   <div className="p-2 bg-white rounded border border-teal-100">
                     <span className="text-[10px] text-slate-400 block">Amounts</span>
                     <span className="text-slate-800 font-medium">
-                      {extractedFacts.entities.amounts?.join(', ') || 'None found'}
+                      {extractedFacts.entities.amounts?.length
+                        ? extractedFacts.entities.amounts
+                            .map((a: any) =>
+                              typeof a === 'object' && a !== null
+                                ? a.raw || `₹${Number(a.value || 0).toLocaleString('en-IN')}`
+                                : String(a)
+                            )
+                            .join(', ')
+                        : 'None found'}
                     </span>
                   </div>
                   <div className="p-2 bg-white rounded border border-teal-100">
@@ -580,6 +588,14 @@ export default function GuidedDisputeFilingPage() {
                     </span>
                   </div>
                 </div>
+                {extractedFacts.legal_reasoning && (
+                  <div className="p-3 bg-white rounded border border-teal-200 text-xs space-y-1.5">
+                    <div className="font-semibold text-[#0E6B5C] text-[11px] uppercase tracking-wider">
+                      Applied Law &amp; Short AI Reasoning
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">{extractedFacts.legal_reasoning}</p>
+                  </div>
+                )}
                 <div className="flex items-center justify-between pt-2">
                   <span className="text-[11px] text-slate-500 italic">
                     Decision support, not legal advice. Confirm extracted facts before applying.

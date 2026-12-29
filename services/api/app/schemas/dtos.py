@@ -425,4 +425,6 @@ class LiveAnalysisResponse(BaseModel):
     confidence_score: Optional[float] = 0.85
     all_scores: Dict[str, float] = {}
     suggested_focus: Optional[str] = None
+    legal_reasoning: Optional[str] = None
+    applicable_statutes: List[Dict[str, Any]] = []
     disclaimer: str = "Decision support, not legal advice."

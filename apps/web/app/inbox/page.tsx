@@ -15,7 +15,8 @@ import {
 } from 'lucide-react';
 
 export default function NeedsActionInboxPage() {
-  const { user } = useAuth();
+  const { user, language } = useAuth();
+  const isHi = language === 'hi';
   const [cases, setCases] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -70,10 +71,12 @@ export default function NeedsActionInboxPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              Needs Action Queue
+              {isHi ? 'लंबित कार्रवाई कतार' : 'Needs Action Queue'}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Open disputes requiring your review, offer response, or mediation step ({user?.role || 'consumer'}).
+              {isHi
+                ? `समीक्षा, प्रस्ताव या मध्यस्थता के लिए लंबित मामले (${user?.role || 'consumer'})।`
+                : `Open disputes requiring your review, offer response, or mediation step (${user?.role || 'consumer'}).`}
             </p>
           </div>
         </div>
@@ -81,7 +84,7 @@ export default function NeedsActionInboxPage() {
           href="/dashboard"
           className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline"
         >
-          View All Disputes &rarr;
+          {isHi ? 'सभी मामले देखें →' : 'View All Disputes →'}
         </Link>
       </div>
 

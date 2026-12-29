@@ -26,7 +26,8 @@ import {
 } from 'lucide-react';
 
 export default function DashboardPage() {
-  const { user, isLoading: authLoading } = useAuth();
+  const { user, isLoading: authLoading, language } = useAuth();
+  const isHi = language === 'hi';
   const [cases, setCases] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
@@ -99,10 +100,12 @@ export default function DashboardPage() {
             </span>
           </div>
           <h1 className="text-xl font-bold text-slate-900 mt-1">
-            Online Dispute Resolution Overview
+            {isHi ? 'ऑनलाइन विवाद समाधान डैशबोर्ड' : 'Online Dispute Resolution Overview'}
           </h1>
           <p className="text-xs text-slate-500">
-            Track active proceedings, statutory response deadlines, structured negotiation ladders, and compliance obligations.
+            {isHi
+              ? 'सक्रिय विवाद, वैधानिक समय-सीमा, बातचीत प्रस्ताव और अनुपालन दायित्व ट्रैक करें।'
+              : 'Track active proceedings, statutory response deadlines, structured negotiation ladders, and compliance obligations.'}
           </p>
         </div>
 

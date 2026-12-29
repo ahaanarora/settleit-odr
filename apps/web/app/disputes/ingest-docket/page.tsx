@@ -24,9 +24,12 @@ import {
   X
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { useAuth } from '@/lib/auth-context';
 
 export default function IngestDocketPage() {
   const router = useRouter();
+  const { language } = useAuth();
+  const isHi = language === 'hi';
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [inputMode, setInputMode] = useState<'upload' | 'presets' | 'paste'>('upload');
@@ -185,12 +188,13 @@ PRAYER:
               <FileUp className="w-4.5 h-4.5" />
             </div>
             <h1 className="text-xl font-bold text-slate-900">
-              Live Legal Document Upload & Docket Decomposition
+              {isHi ? 'लाइव कानूनी दस्तावेज़ अपलोड और विश्लेषण' : 'Live Legal Document Upload & Docket Decomposition'}
             </h1>
           </div>
           <p className="text-xs text-slate-500 max-w-3xl leading-relaxed">
-            Upload any actual case document (.pdf, .txt, .md) downloaded from public consumer commissions or courts (e.g. e-Daakhil, DCDRC, Confonet).
-            SettleIt reads the document live, extracts parties, reconstructs the timeline, builds numbered exhibits (C-1, C-2), grounds statutes against India Code via RAG, and launches an end-to-end live dispute cockpit.
+            {isHi
+              ? 'सार्वजनिक उपभोक्ता आयोग या अदालत से कोई भी केस दस्तावेज़ (.pdf, .txt, .md) अपलोड करें। SettleIt पक्षों, समयरेखा, साक्ष्य सूचकांक और इंडिया कोड कानूनों का त्वरित विश्लेषण करता है।'
+              : 'Upload any actual case document (.pdf, .txt, .md) downloaded from public consumer commissions or courts (e.g. e-Daakhil, DCDRC, Confonet). SettleIt reads the document live, extracts parties, reconstructs the timeline, builds numbered exhibits (C-1, C-2), grounds statutes against India Code via RAG, and launches an end-to-end live dispute cockpit.'}
           </p>
         </div>
 
@@ -232,7 +236,7 @@ PRAYER:
                 }`}
               >
                 <FileUp className="w-3.5 h-3.5" />
-                <span>Upload Document (.pdf / .txt)</span>
+                <span>{isHi ? 'दस्तावेज़ अपलोड (.pdf / .txt)' : 'Upload Document (.pdf / .txt)'}</span>
               </button>
 
               <button
@@ -245,7 +249,7 @@ PRAYER:
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>Public Presets</span>
+                <span>{isHi ? 'सार्वजनिक केस नमूने' : 'Public Presets'}</span>
               </button>
 
               <button
@@ -258,7 +262,7 @@ PRAYER:
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Paste Text</span>
+                <span>{isHi ? 'पाठ पेस्ट करें' : 'Paste Text'}</span>
               </button>
             </div>
 
@@ -316,10 +320,12 @@ PRAYER:
                     <Upload className="w-5 h-5" />
                   </div>
                   <div className="text-xs font-semibold text-slate-800">
-                    Click to browse or drag & drop case file
+                    {isHi ? 'फ़ाइल चुनने के लिए क्लिक करें या यहाँ छोड़ें' : 'Click to browse or drag & drop case file'}
                   </div>
                   <p className="text-[11px] text-slate-500 mt-0.5">
-                    Supports official petitions, court orders, or complaints (.pdf, .txt, .md)
+                    {isHi
+                      ? 'आधिकारिक याचिकाएं, कोर्ट आदेश या शिकायतें (.pdf, .txt, .md)'
+                      : 'Supports official petitions, court orders, or complaints (.pdf, .txt, .md)'}
                   </p>
                 </div>
 
@@ -498,6 +504,31 @@ PRAYER:
                     <span className="text-[11px] font-mono text-slate-500 block break-all">{analysisResult.docket?.respondent?.email}</span>
                   </div>
                 </div>
+
+                {/* Short Plain-English AI Decision & Applied Law Reasoning */}
+                {analysisResult.legal_reasoning && (
+                  <div className="p-3.5 rounded-lg bg-teal-50/70 border border-teal-200 space-y-2 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-[#0E6B5C] uppercase tracking-wider text-[10px] flex items-center gap-1.5">
+                        <Scale className="w-3.5 h-3.5" />
+                        <span>{isHi ? 'एआई कानूनी तर्क एवं लागू धाराएं' : 'AI Legal Reasoning & Applied Statutes'}</span>
+                      </span>
+                      <span className="text-[10px] font-mono text-teal-800">India Code Grounded</span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">
+                      {analysisResult.legal_reasoning.decision_summary}
+                    </p>
+                    {Array.isArray(analysisResult.legal_reasoning.applied_laws) && analysisResult.legal_reasoning.applied_laws.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        {analysisResult.legal_reasoning.applied_laws.map((law: any, idx: number) => (
+                          <span key={idx} className="text-[10px] font-mono px-2 py-0.5 rounded bg-white text-slate-800 border border-teal-200">
+                            {law.act} &bull; Sec {law.section_number}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Card 2: AI Case Assessment & Evidence Strength Scorecard */}

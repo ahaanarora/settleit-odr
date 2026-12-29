@@ -142,6 +142,49 @@ def calculate_reference_range(dispute_type: str, claim_amount: float) -> Dict[st
         "label": "Decision support, not legal advice"
     }
 
+def build_docket_legal_reasoning(
+    docket: Dict[str, Any],
+    grounded_provisions: List[Dict[str, Any]],
+    ai_scores: Dict[str, Any],
+    ref_range: Dict[str, Any]
+) -> Dict[str, Any]:
+    dtype = docket.get("dispute_type", "refund_refusal")
+    domain_reasons = {
+        "refund_refusal": "Withholding paid funds or forcing expiring vouchers instead of direct refund breaches mandatory consumer refund obligations.",
+        "defective_goods": "Delivering defective, damaged, or wrong/obsolete items entitles the buyer to replacement or full monetary refund under statutory product liability and unfair trade practice rules.",
+        "non_delivery": "Failing to deliver prepaid goods or losing transit consignments constitutes statutory deficiency in service.",
+        "poor_service": "Substantial shortcomings against promised service quality support proportionate restitution and compensation.",
+        "unpaid_invoices": "Withholding payment beyond 45 days on accepted commercial deliverables breaches MSME statutory payment protections and e-contract enforceability."
+    }
+    why_applied = domain_reasons.get(dtype, ref_range.get("rationale", ""))
+    if grounded_provisions:
+        top_laws = [
+            f"{p.get('act')} ({p.get('year')}) Sec {p.get('section_number')}: {p.get('heading')}"
+            for p in grounded_provisions[:3]
+        ]
+        law_summary = "; ".join(top_laws)
+    else:
+        law_summary = "No applicable provision found."
+
+    summary_text = (
+        f"Based on the petition for ₹{docket.get('claim_amount', 0):,.0f} ({docket.get('dispute_type', '').replace('_', ' ')}), "
+        f"{why_applied} Verified documentary strength is {ai_scores.get('overall_evidence_score', 0)}% "
+        f"(Statutory Match: {ai_scores.get('statutory_grounding_score', 0)}%), supporting a balanced mediation zone of "
+        f"₹{ref_range.get('min_amount', 0):,.0f}–₹{ref_range.get('max_amount', 0):,.0f}."
+    )
+    return {
+        "applied_laws": [
+            {
+                "act": p.get("act"),
+                "section_number": p.get("section_number"),
+                "heading": p.get("heading"),
+            }
+            for p in grounded_provisions[:3]
+        ],
+        "why_law_applies": why_applied,
+        "decision_summary": summary_text if grounded_provisions else "No applicable provision found. " + summary_text
+    }
+
 @router.get("/presets")
 def get_public_case_presets():
     """
@@ -197,6 +240,7 @@ def analyze_legal_docket(req: AnalyzeDocketRequest):
     # 4. Calculate AI settlement reference range & scores
     ref_range = calculate_reference_range(docket["dispute_type"], docket["claim_amount"])
     ai_scores = compute_ai_case_scores(docket, grounded_provisions)
+    legal_reasoning = build_docket_legal_reasoning(docket, grounded_provisions, ai_scores, ref_range)
 
     # 5. Synthesize 3 Nash bargaining options immediately for instant file analysis preview
     clf_cat = DISPUTE_TO_CATEGORY.get(docket.get("dispute_type", ""), docket.get("ai_classification", {}).get("predicted_category", "refund"))
@@ -214,6 +258,7 @@ def analyze_legal_docket(req: AnalyzeDocketRequest):
         "grounded_provisions": grounded_provisions,
         "reference_range": ref_range,
         "ai_scores": ai_scores,
+        "legal_reasoning": legal_reasoning,
         "nash_proposals": nash_proposals,
         "analysis_ms": analysis_ms
     }
@@ -267,6 +312,7 @@ async def upload_and_analyze_case_file(
     # Reference range & AI Scores (computed from genuine file SHA-256 & ML output)
     ref_range = calculate_reference_range(docket["dispute_type"], docket["claim_amount"])
     ai_scores = compute_ai_case_scores(docket, grounded_provisions, uploaded_file_sha256=uploaded_sha256)
+    legal_reasoning = build_docket_legal_reasoning(docket, grounded_provisions, ai_scores, ref_range)
 
     # Synthesize 3 Nash bargaining settlement options
     clf_cat = DISPUTE_TO_CATEGORY.get(docket.get("dispute_type", ""), docket.get("ai_classification", {}).get("predicted_category", "refund"))
@@ -286,6 +332,7 @@ async def upload_and_analyze_case_file(
         "grounded_provisions": grounded_provisions,
         "reference_range": ref_range,
         "ai_scores": ai_scores,
+        "legal_reasoning": legal_reasoning,
         "nash_proposals": nash_proposals,
         "analysis_ms": analysis_ms
     }
