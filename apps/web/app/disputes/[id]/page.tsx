@@ -712,14 +712,14 @@ export default function DisputeCaseRoomPage() {
 
           {/* Stored Real Case Files & Official Dossier Card */}
           <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-              <div>
-                <div className="flex items-center gap-2">
-                  <FolderOpen className="w-4 h-4 text-[#0E6B5C]" />
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <FolderOpen className="w-4 h-4 text-[#0E6B5C] shrink-0" />
                   <h2 className="text-base font-bold text-slate-900">
                     {isHi ? 'संग्रहीत केस फ़ाइलें एवं आधिकारिक डॉकेट' : 'Stored Case Files & Official Dossier'}
                   </h2>
-                  <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded font-semibold shrink-0">
                     {storedFiles.length} {isHi ? 'फ़ाइलें संग्रहीत' : 'Stored Files'}
                   </span>
                 </div>
@@ -818,26 +818,49 @@ export default function DisputeCaseRoomPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono">
-                  <div className="p-2 bg-white rounded border border-teal-100">
-                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'साक्ष्य बल' : 'Evidence Score'}</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 font-mono">
+                  <div className="p-2.5 bg-white rounded border border-teal-100 min-w-0">
+                    <span className="text-[10px] text-slate-400 block uppercase truncate">{isHi ? 'साक्ष्य बल' : 'Evidence Score'}</span>
                     <strong className="text-sm text-[#0E6B5C]">{dossierAnalysis.ai_scores?.overall_evidence_score}%</strong>
                   </div>
-                  <div className="p-2 bg-white rounded border border-teal-100">
-                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'वैधानिक मिलान' : 'Statutory Match'}</span>
+                  <div className="p-2.5 bg-white rounded border border-teal-100 min-w-0">
+                    <span className="text-[10px] text-slate-400 block uppercase truncate">{isHi ? 'वैधानिक मिलान' : 'Statutory Match'}</span>
                     <strong className="text-sm text-slate-900">{dossierAnalysis.ai_scores?.statutory_grounding_score}%</strong>
                   </div>
-                  <div className="p-2 bg-white rounded border border-teal-100">
-                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'समझौता सीमा' : 'Fair Range'}</span>
-                    <strong className="text-sm text-slate-900">
+                  <div className="p-2.5 bg-white rounded border border-teal-100 min-w-0">
+                    <span className="text-[10px] text-slate-400 block uppercase truncate">{isHi ? 'समझौता सीमा' : 'Fair Range'}</span>
+                    <strong className="text-xs sm:text-sm text-slate-900 break-words">
                       ₹{dossierAnalysis.reference_range?.min_amount?.toLocaleString('en-IN')}–₹{dossierAnalysis.reference_range?.max_amount?.toLocaleString('en-IN')}
                     </strong>
                   </div>
-                  <div className="p-2 bg-white rounded border border-teal-100">
-                    <span className="text-[10px] text-slate-400 block uppercase">{isHi ? 'सुलह संभावना' : 'Settlement Score'}</span>
+                  <div className="p-2.5 bg-white rounded border border-teal-100 min-w-0">
+                    <span className="text-[10px] text-slate-400 block uppercase truncate">{isHi ? 'सुलह संभावना' : 'Settlement Score'}</span>
                     <strong className="text-sm text-emerald-700">{dossierAnalysis.ai_scores?.settlement_likelihood}%</strong>
                   </div>
                 </div>
+
+                {(dossierAnalysis.docket?.exceeds_small_claims_cap ||
+                  dossierAnalysis.docket?.document_metrics?.amount_detected === false) && (
+                  <div className="p-2.5 bg-amber-50 border border-amber-200 rounded text-[11px] text-amber-900 flex items-start gap-2 font-sans">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="space-y-0.5">
+                      {dossierAnalysis.docket?.exceeds_small_claims_cap && (
+                        <div>
+                          {isHi
+                            ? 'उच्च-मूल्य दावा चेतावनी (> ₹5,00,000): यह प्रकरण सेटलइट के ₹5,00,000 लघु-दावा लक्ष्य से अधिक है — प्रदर्शित Nash सीमा केवल परामर्श मानक है।'
+                            : 'High-Value Claim Alert (> ₹5,00,000): Claim exceeds SettleIt small-claims target ceiling; Nash range is advisory only.'}
+                        </div>
+                      )}
+                      {dossierAnalysis.docket?.document_metrics?.amount_detected === false && (
+                        <div>
+                          {isHi
+                            ? 'दस्तावेज़ में स्पष्ट रुपये राशि नहीं मिली — ₹25,000 मानक आधार मान उपयोग किया गया है।'
+                            : 'Claim amount not specified verbatim in text — ₹25,000 advisory baseline applied.'}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {dossierAnalysis.legal_reasoning?.decision_summary && (
                   <p className="text-slate-700 leading-relaxed font-sans">

@@ -21,6 +21,7 @@ import {
   Users,
   Download,
   FileUp,
+  Printer,
   X
 } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -146,6 +147,75 @@ PRAYER:
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+  };
+
+  const handlePrintAnalysisReport = () => {
+    if (!analysisResult) return;
+    const esc = (v: any) =>
+      String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    const dk = analysisResult.docket || {};
+    const sc = analysisResult.ai_scores || {};
+    const lr = analysisResult.legal_reasoning || {};
+    const nash = analysisResult.nash_proposals || [];
+    const laws = (lr.applied_laws || [])
+      .map((l: any) => `<li><strong>${esc(l.act)} — Sec ${esc(l.section_number)}</strong>: ${esc(l.heading)}</li>`)
+      .join('');
+    const nashRows = nash
+      .map(
+        (p: any) =>
+          `<tr><td>${esc(p.title)}</td><td>₹${Number(p.amount || 0).toLocaleString('en-IN')}</td><td>${esc(p.fairness_score)}/100</td><td>${esc(p.terms)}</td></tr>`
+      )
+      .join('');
+    const win = window.open('', '_blank', 'width=900,height=760');
+    if (!win) return;
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>SettleIt AI Report - ${esc(dk.citation || 'Docket')}</title>
+      <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 28px; line-height: 1.5; font-size: 12px; }
+        .hdr { border-bottom: 2px solid #0E6B5C; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .hdr h1 { margin: 0; font-size: 18px; color: #0E6B5C; }
+        .pill { display: inline-block; background: #f0fdfa; border: 1px solid #99f6e4; color: #0E6B5C; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
+        .card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; background: #f8fafc; }
+        .card small { color: #64748b; text-transform: uppercase; font-size: 10px; display: block; }
+        .card strong { font-size: 15px; color: #0f172a; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; font-size: 11px; }
+        th { background: #f1f5f9; }
+        h2 { font-size: 13px; text-transform: uppercase; color: #0E6B5C; margin: 16px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
+      </style></head><body>
+      <div class="hdr">
+        <div>
+          <span class="pill">SettleIt AI Legal Evaluation Report</span>
+          <h1>${esc(dk.title)}</h1>
+          <div>${esc(dk.forum)} • Citation: <strong>${esc(dk.citation)}</strong></div>
+        </div>
+        <div style="text-align:right">
+          <div>Claim Value: <strong>₹${Number(dk.claim_amount || 0).toLocaleString('en-IN')}</strong></div>
+          <div style="font-size:10px;color:#64748b">CPU Latency: ${esc(analysisResult.analysis_ms)} ms</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><small>Evidence Strength</small><strong>${esc(sc.overall_evidence_score)}%</strong></div>
+        <div class="card"><small>Statutory Match</small><strong>${esc(sc.statutory_grounding_score)}%</strong></div>
+        <div class="card"><small>Classifier Confidence</small><strong>${esc(sc.classification_confidence)}%</strong></div>
+        <div class="card"><small>Settlement Index</small><strong>${esc(sc.settlement_likelihood)}%</strong></div>
+      </div>
+      <h2>Parties & Source File</h2>
+      <p><strong>Complainant:</strong> ${esc(dk.complainant?.name)} &nbsp;|&nbsp; <strong>Respondent:</strong> ${esc(dk.respondent?.name)}</p>
+      <p style="font-size:11px;color:#475569">Source: ${esc(analysisResult.filename || 'Pasted/Preset Text')} • SHA-256: ${esc(sc.uploaded_file_sha256 || 'N/A')}</p>
+      <h2>Grounded India Code Statutes & Reasoning</h2>
+      <p>${esc(lr.decision_summary)}</p>
+      <ul>${laws}</ul>
+      <h2>Nash Bargaining Settlement Proposals</h2>
+      <table><thead><tr><th>Option</th><th>Amount</th><th>Fairness</th><th>Terms</th></tr></thead><tbody>${nashRows}</tbody></table>
+      <p style="margin-top:16px;font-size:10px;color:#64748b">Decision support, not legal advice. Generated deterministically by SettleIt ODR Engine.</p>
+      </body></html>`);
+    win.document.close();
+    win.focus();
+    setTimeout(() => win.print(), 250);
   };
 
   const handleInstantiate = async () => {
@@ -533,13 +603,49 @@ PRAYER:
                       )}
                     </div>
                   </div>
-                  <div className="text-right">
-                    <span className="text-[10px] font-mono text-slate-400 block uppercase">Claim Value</span>
-                    <span className="text-lg font-bold text-emerald-700">
-                      ₹{analysisResult.docket?.claim_amount?.toLocaleString('en-IN')}
-                    </span>
+                  <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
+                    <div className="sm:text-right">
+                      <span className="text-[10px] font-mono text-slate-400 block uppercase">Claim Value</span>
+                      <span className="text-lg font-bold text-emerald-700">
+                        ₹{analysisResult.docket?.claim_amount?.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handlePrintAnalysisReport}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 border border-slate-200 hover:bg-slate-50 text-slate-700 rounded text-[11px] font-medium transition-colors"
+                    >
+                      <Printer className="w-3 h-3 text-[#0E6B5C]" />
+                      <span>{isHi ? 'AI रिपोर्ट प्रिंट करें' : 'Print AI Report'}</span>
+                    </button>
                   </div>
                 </div>
+
+                {/* Guardrail Alerts for > ₹5L claims or unextracted default amount */}
+                {(analysisResult.docket?.exceeds_small_claims_cap ||
+                  analysisResult.docket?.document_metrics?.amount_detected === false) && (
+                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-md text-xs text-amber-900 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="space-y-0.5">
+                      {analysisResult.docket?.exceeds_small_claims_cap && (
+                        <div>
+                          <strong>{isHi ? 'उच्च-मूल्य दावा चेतावनी (> ₹5,00,000):' : 'Pecuniary Jurisdiction Alert (> ₹5,00,000):'}</strong>{' '}
+                          {isHi
+                            ? 'यह दावा सेटलइट के ₹5,00,000 लघु-दावा लक्ष्य से अधिक है — Nash सीमा केवल परामर्श मानक के रूप में दिखाई गई है।'
+                            : 'Claim exceeds SettleIt small-claims ODR ceiling (₹5,00,000). Nash benchmarks shown are advisory estimates only.'}
+                        </div>
+                      )}
+                      {analysisResult.docket?.document_metrics?.amount_detected === false && (
+                        <div>
+                          <strong>{isHi ? 'अनिर्दिष्ट दावा राशि:' : 'Amount Not Stated in Text:'}</strong>{' '}
+                          {isHi
+                            ? 'दस्तावेज़ में स्पष्ट रुपये मूल्य नहीं मिला; मानक ₹25,000 आधार लागू किया गया है।'
+                            : 'No rupee amount appeared verbatim in this order (procedural appeal); ₹25,000 baseline applied.'}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {/* Parties Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-slate-50 p-3 rounded border border-slate-100">
@@ -596,16 +702,16 @@ PRAYER:
                 </div>
 
                 {/* Score Hero Summary */}
-                <div className="p-4 bg-gradient-to-r from-teal-50/70 via-slate-50 to-emerald-50/50 border border-teal-200/80 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
+                <div className="p-4 bg-gradient-to-r from-teal-50/70 via-slate-50 to-emerald-50/50 border border-teal-200/80 rounded-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="flex items-start sm:items-center gap-4 min-w-0 flex-1">
                     <div className="w-16 h-16 rounded-full bg-[#0E6B5C] text-white flex flex-col items-center justify-center shrink-0 shadow-sm">
                       <span className="text-xl font-bold font-mono leading-none">
                         {analysisResult.ai_scores?.overall_evidence_score ?? 0}%
                       </span>
                       <span className="text-[9px] uppercase tracking-wider text-teal-100 mt-0.5">Strength</span>
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-bold text-slate-900 text-sm">
                           {analysisResult.ai_scores?.evidence_level ?? 'Evaluated'} Evidentiary Merit
                         </span>
@@ -624,7 +730,7 @@ PRAYER:
                     </div>
                   </div>
 
-                  <div className="border-t sm:border-t-0 sm:border-l border-teal-200/60 pt-3 sm:pt-0 sm:pl-4 text-xs font-mono shrink-0 space-y-1">
+                  <div className="border-t lg:border-t-0 lg:border-l border-teal-200/60 pt-3 lg:pt-0 lg:pl-4 text-xs font-mono shrink-0 space-y-1">
                     <div className="text-[10px] text-slate-400 uppercase">Settlement Likelihood</div>
                     <div className="text-lg font-bold text-[#0E6B5C]">
                       {analysisResult.ai_scores?.settlement_likelihood ?? 0}%

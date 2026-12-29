@@ -24,9 +24,10 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.core.database import get_db
+from app.core.config import settings
 from app.models.entities import Case, User, Narrative, Evidence, SettlementProposal, Offer, Message
 from app.services.audit_service import append_audit_block
-from app.services.case_file_service import ensure_case_dossier_pdf
+from app.services.case_file_service import ensure_case_dossier_pdf, ensure_exhibit_file_on_disk
 from app.services.docket_parser import PUBLIC_CASE_PRESETS, analyze_raw_case_file
 from services.legal.retriever import retriever
 from services.ai.negotiation.evidence_scorer import calculate_evidence_score
@@ -334,6 +335,16 @@ async def upload_and_analyze_case_file(
     docket["source_filename"] = filename
     docket["raw_text"] = text_content
 
+    # Stage raw uploaded file bytes on disk so Initialize Live Case Cockpit attaches the original file verbatim
+    staged_dir = Path(settings.STORAGE_DIR).parent / "uploads"
+    staged_dir.mkdir(parents=True, exist_ok=True)
+    safe_name = Path(filename).name
+    staged_path = staged_dir / f"{uploaded_sha256[:16]}_{safe_name}"
+    staged_path.write_bytes(content_bytes)
+    docket["staged_upload_path"] = str(staged_path)
+    docket["staged_upload_sha256"] = uploaded_sha256
+    docket["staged_upload_size"] = len(content_bytes)
+
     # Ground against India Code statutes via RAG using high-signal sentences from ALL pages
     rag_query = f"{docket['title']} {docket['dispute_type']} {docket.get('high_signal_summary') or text_content[:3200]}"
     grounded_provisions = retriever.search(
@@ -468,11 +479,34 @@ def instantiate_live_case_from_docket(
     )
     db.add(narrative)
 
-    # 5. Create Numbered Exhibits with SHA-256 hashes
+    # 5. Store Original Uploaded Petition (if present) + Numbered Exhibits on disk
+    staged_raw = docket_data.get("staged_upload_path")
+    if staged_raw and Path(staged_raw).is_file():
+        case_dir = Path(settings.STORAGE_DIR) / new_case.id
+        case_dir.mkdir(parents=True, exist_ok=True)
+        orig_name = Path(docket_data.get("source_filename") or Path(staged_raw).name).name
+        dest_file = case_dir / orig_name
+        raw_bytes = Path(staged_raw).read_bytes()
+        dest_file.write_bytes(raw_bytes)
+        real_sha = hashlib.sha256(raw_bytes).hexdigest()
+        db.add(Evidence(
+            case_id=new_case.id,
+            uploaded_by=comp_user.id,
+            exhibit_number="PETITION",
+            file_name=orig_name,
+            file_type="application/pdf" if orig_name.lower().endswith(".pdf") else "text/plain",
+            file_size=len(raw_bytes),
+            sha256_hash=real_sha,
+            storage_path=str(dest_file),
+            category="invoice",
+            created_at=now,
+        ))
+
+    created_exhibits = []
     for idx, ex in enumerate(docket_data.get("exhibits", [])):
         synthetic_seed = f"{new_case.id}_{ex['file_name']}_{idx}"
         sha_hash = hashlib.sha256(synthetic_seed.encode()).hexdigest()
-        
+
         uploader_id = comp_user.id if ex.get("exhibit_number", "").startswith("C") else resp_user.id
         evidence_item = Evidence(
             case_id=new_case.id,
@@ -483,9 +517,11 @@ def instantiate_live_case_from_docket(
             file_size=ex.get("file_size", 250000),
             sha256_hash=sha_hash,
             storage_path=f"/evidence/dockets/{new_case.id}/{ex['file_name']}",
+            category=ex.get("category", "receipt"),
             created_at=now
         )
         db.add(evidence_item)
+        created_exhibits.append(evidence_item)
 
     # 6. Create Initial Offer & Calculated Nash Proposals on the Negotiation Ladder
     initial_offer = Offer(
@@ -548,6 +584,8 @@ def instantiate_live_case_from_docket(
     db.commit()
     try:
         ensure_case_dossier_pdf(db, new_case)
+        for ev_obj in created_exhibits:
+            ensure_exhibit_file_on_disk(db, new_case, ev_obj)
     except Exception:
         pass
 

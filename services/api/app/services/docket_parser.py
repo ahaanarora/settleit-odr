@@ -613,6 +613,7 @@ def analyze_raw_case_file(text: str, page_count: Optional[int] = None) -> Dict[s
         "claim_amount": claim_amount,
         "currency": "INR",
         "detected_language": detected_language,
+        "exceeds_small_claims_cap": claim_amount > 500000.0,
         "high_signal_summary": core_signal_text,
         "document_metrics": {
             "pages": page_count or max(1, (len(text) + 1799) // 1800),

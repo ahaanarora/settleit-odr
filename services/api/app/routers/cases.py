@@ -826,6 +826,7 @@ def analyze_stored_case_dossier(
     docket["title"] = case.title
     docket["citation"] = case.case_number
     docket["claim_amount"] = float(case.claim_amount or docket["claim_amount"])
+    docket["exceeds_small_claims_cap"] = docket["claim_amount"] > 500000.0
 
     db_exhibits = db.query(Evidence).filter(Evidence.case_id == case.id).all()
     if db_exhibits:
