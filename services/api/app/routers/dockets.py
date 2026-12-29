@@ -50,33 +50,55 @@ class InstantiateDocketRequest(BaseModel):
     custom_analysis: Optional[Dict[str, Any]] = None
     is_pilot: bool = False
 
-def compute_ai_case_scores(docket: Dict[str, Any], grounded_provisions: List[Dict[str, Any]]) -> Dict[str, Any]:
+def compute_ai_case_scores(
+    docket: Dict[str, Any],
+    grounded_provisions: List[Dict[str, Any]],
+    uploaded_file_sha256: Optional[str] = None
+) -> Dict[str, Any]:
     exhibits = docket.get("exhibits", [])
     raw_text = docket.get("raw_text", "")
     claim_amount = docket.get("claim_amount", 0.0)
+    ext = docket.get("extracted_entities") or {}
+    if not ext.get("amounts") and claim_amount:
+        ext["amounts"] = [claim_amount]
+    if not ext.get("dates") and docket.get("timeline"):
+        ext["dates"] = [ev["date"] for ev in docket["timeline"] if ev.get("date")]
 
-    # 1. Evidence score
+    # Real SHA-256 verification: only assign verified byte-level SHA-256 to genuinely uploaded file bytes
+    evidence_items = []
+    for idx, ex in enumerate(exhibits):
+        verified_hash = ex.get("sha256_hash", "")
+        if not verified_hash and idx == 0 and uploaded_file_sha256:
+            verified_hash = uploaded_file_sha256
+        evidence_items.append({
+            "category": ex.get("category", "receipt"),
+            "sha256_hash": verified_hash
+        })
+
+    # 1. Evidence score computed from categories, genuine hashes, and entity corroboration
     ev_score = calculate_evidence_score(
-        evidence_list=[
-            {
-                "category": ex.get("category", "receipt"),
-                "sha256_hash": hashlib.sha256(ex.get("file_name", "doc").encode()).hexdigest()
-            }
-            for ex in exhibits
-        ],
+        evidence_list=evidence_items,
         narrative_text=raw_text,
-        extracted_entities={"amounts": [claim_amount]}
+        extracted_entities=ext
     )
 
-    # 2. Statutory Grounding score
-    grounded_count = len(grounded_provisions)
-    statutory_score = min(98.0, round(65.0 + (grounded_count * 7.0), 1))
+    # 2. Statutory Grounding score computed from actual BM25 retrieval relevance scores
+    if grounded_provisions:
+        mean_rel = sum(float(p.get("score", 0.0)) for p in grounded_provisions) / len(grounded_provisions)
+        statutory_score = round(min(100.0, mean_rel * 100.0), 1)
+    else:
+        statutory_score = 0.0
 
-    # 3. Claim Classification Confidence
-    classification_confidence = 96.0 if any(w in str(docket.get("dispute_type", "")).lower() for w in ["refund", "defect", "invoice"]) else 92.0
+    # 3. Claim Classification Confidence directly from TF-IDF + LogisticRegression predict_proba
+    clf_info = docket.get("ai_classification") or {}
+    raw_conf = float(clf_info.get("confidence", 0.0))
+    classification_confidence = round(raw_conf * 100.0, 1)
 
-    # 4. Solvability / Settlability Index (likelihood of consensual settlement)
-    solvability_index = round(0.4 * ev_score["score_percentage"] + 0.3 * statutory_score + 0.3 * classification_confidence, 1)
+    # 4. Solvability / Settlability Index (weighted mean of real computed scores)
+    solvability_index = round(
+        0.45 * ev_score["score_percentage"] + 0.35 * statutory_score + 0.20 * classification_confidence,
+        1
+    )
 
     return {
         "overall_evidence_score": ev_score["score_percentage"],
@@ -84,8 +106,9 @@ def compute_ai_case_scores(docket: Dict[str, Any], grounded_provisions: List[Dic
         "classification_confidence": classification_confidence,
         "statutory_grounding_score": statutory_score,
         "settlement_likelihood": solvability_index,
+        "uploaded_file_sha256": uploaded_file_sha256,
         "factors": ev_score.get("factors", []),
-        "recommendation": ev_score.get("recommendation", "Strong documentary foundation established.")
+        "recommendation": ev_score.get("recommendation", "Upload supporting transaction receipts to strengthen claim.")
     }
 
 def calculate_reference_range(dispute_type: str, claim_amount: float) -> Dict[str, Any]:
@@ -205,6 +228,7 @@ async def upload_and_analyze_case_file(
     """
     t0 = time.perf_counter()
     content_bytes = await file.read()
+    uploaded_sha256 = hashlib.sha256(content_bytes).hexdigest()
     filename = file.filename or "uploaded_case.txt"
     text_content = ""
 
@@ -240,9 +264,9 @@ async def upload_and_analyze_case_file(
         top_k=5
     )
 
-    # Reference range & AI Scores
+    # Reference range & AI Scores (computed from genuine file SHA-256 & ML output)
     ref_range = calculate_reference_range(docket["dispute_type"], docket["claim_amount"])
-    ai_scores = compute_ai_case_scores(docket, grounded_provisions)
+    ai_scores = compute_ai_case_scores(docket, grounded_provisions, uploaded_file_sha256=uploaded_sha256)
 
     # Synthesize 3 Nash bargaining settlement options
     clf_cat = DISPUTE_TO_CATEGORY.get(docket.get("dispute_type", ""), docket.get("ai_classification", {}).get("predicted_category", "refund"))
@@ -349,7 +373,8 @@ def instantiate_live_case_from_docket(
     db.add(new_case)
     db.flush()
 
-    # 4. Create Narrative
+    # 4. Create Narrative using actual classifier confidence
+    real_conf = float((docket_data.get("ai_classification") or {}).get("confidence") or 0.5)
     narrative = Narrative(
         case_id=new_case.id,
         party_role="complainant",
@@ -358,7 +383,7 @@ def instantiate_live_case_from_docket(
         stated_goal=f"Full statutory remedy of {new_case.currency} {new_case.claim_amount:,.2f}",
         minimum_acceptable=round(new_case.claim_amount * 0.85, 2),
         predicted_category=docket_data["dispute_type"],
-        confidence_score=0.96,
+        confidence_score=real_conf,
         created_at=now
     )
     db.add(narrative)
@@ -382,7 +407,7 @@ def instantiate_live_case_from_docket(
         )
         db.add(evidence_item)
 
-    # 6. Create Initial Offer on the Negotiation Ladder
+    # 6. Create Initial Offer & Calculated Nash Proposals on the Negotiation Ladder
     initial_offer = Offer(
         case_id=new_case.id,
         offered_by_id=comp_user.id,
@@ -396,6 +421,31 @@ def instantiate_live_case_from_docket(
         created_at=now
     )
     db.add(initial_offer)
+
+    # Generate and persist the 3 calculated Nash settlement proposals for the cockpit ladder
+    docket_scores = compute_ai_case_scores(docket_data, [])
+    nash_cat = DISPUTE_TO_CATEGORY.get(docket_data.get("dispute_type", ""), "refund")
+    nash_props = compute_nash_proposal_options(
+        claim_amount=new_case.claim_amount,
+        currency=new_case.currency,
+        legal_category=nash_cat,
+        evidence_score=round(docket_scores["overall_evidence_score"] / 100.0, 3)
+    )
+    for p in nash_props:
+        db.add(SettlementProposal(
+            case_id=new_case.id,
+            proposal_type=p["proposal_type"],
+            title=p["title"],
+            amount=p["amount"],
+            currency=p["currency"],
+            terms=p["terms"],
+            initiator_utility=p["initiator_utility"],
+            respondent_utility=p["respondent_utility"],
+            fairness_score=p["fairness_score"],
+            reasoning_steps=p["reasoning_steps"],
+            legal_basis=p["legal_basis"],
+            status="proposed"
+        ))
 
     # 7. Record Cryptographic Audit Block
     append_audit_block(

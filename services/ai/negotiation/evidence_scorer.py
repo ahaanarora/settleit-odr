@@ -59,12 +59,16 @@ def calculate_evidence_score(
     hash_bonus = 0.15 * hash_ratio
 
     # Entity corroboration bonus (up to 0.15)
-    corroboration_bonus = 0.05
-    if extracted_entities:
+    corroboration_bonus = 0.0
+    if extracted_entities is not None:
         if extracted_entities.get("order_ids"):
             corroboration_bonus += 0.05
         if extracted_entities.get("amounts"):
             corroboration_bonus += 0.05
+        if extracted_entities.get("dates"):
+            corroboration_bonus += 0.05
+    elif narrative_text.strip():
+        corroboration_bonus = 0.05
 
     final_score = min(0.98, base_score + hash_bonus + corroboration_bonus)
     final_pct = round(final_score * 100.0, 1)

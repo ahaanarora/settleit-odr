@@ -5,16 +5,15 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { 
   ArrowRight, 
-  CheckCircle2, 
   FileText, 
   ShieldCheck, 
   Scale, 
   Gavel, 
-  Clock, 
-  Building2, 
-  UserCheck, 
-  Search,
-  ExternalLink
+  Lock,
+  FileUp,
+  Sparkles,
+  UserCheck,
+  Building2
 } from 'lucide-react';
 
 export default function LandingPage() {
@@ -51,48 +50,112 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="space-y-16 py-4">
+    <div className="space-y-14 py-4">
       
-      {/* 1. HERO SECTION (Left-aligned, serious, product-focused) */}
-      <section className="space-y-6 max-w-4xl">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-300">
-          <span>STATUTORY ODR PROTOCOL</span>
-          <span>·</span>
-          <span>MEDIATION ACT 2023 & CONSUMER PROTECTION ACT 2019</span>
-        </div>
+      {/* 1. BRANDED HERO SECTION (Current SettleIt Slate & Teal Palette + Netra-inspired Giant SETTLEIT Centerpiece) */}
+      <section className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-[#2B323B] px-6 py-10 sm:px-10 sm:py-12 shadow-sm">
+        <div className="max-w-5xl mx-auto text-center space-y-7">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-700 dark:text-slate-300">
+            <span className="w-2 h-2 rounded-full bg-teal-600" />
+            <span>STATUTORY ODR PROTOCOL · MEDIATION ACT 2023 &amp; CONSUMER PROTECTION ACT 2019</span>
+          </div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.15]">
-          Online dispute resolution for commercial and consumer claims in India.
-        </h1>
+          {/* Giant SETTLE + Protocol Crest + IT Display Lockup */}
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 py-2">
+            <span className="text-5xl sm:text-7xl lg:text-[5.5rem] font-black tracking-tighter text-slate-900 dark:text-white leading-none select-none">
+              SETTLE
+            </span>
 
-        <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-          SettleIt provides an auditable, human-supervised pathway to resolve refund refusals, delivery failures, defective goods, and unpaid invoices. From initial filing to a signed, trackable settlement agreement in days, not months.
-        </p>
+            {/* Central Tilted Protocol Crest (Brand-only, no sample case data or percentages) */}
+            <div
+              className="w-[260px] sm:w-[285px] rounded-2xl bg-slate-900 text-white p-4 border border-slate-700 shadow-xl text-left transition-transform duration-300 hover:rotate-0 shrink-0"
+              style={{ transform: 'rotate(-2deg)' }}
+            >
+              <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-2.5">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-full bg-teal-600 flex items-center justify-center">
+                    <Scale className="w-3.5 h-3.5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-mono font-bold tracking-widest text-teal-300 uppercase">
+                      SettleIt ODR
+                    </div>
+                    <div className="text-[9px] font-mono text-slate-400">
+                      India Legal Decision Support
+                    </div>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-semibold bg-teal-950 text-teal-300 border border-teal-800">
+                  Sec 27
+                </span>
+              </div>
 
-        {/* Primary Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <Link
-            href="/disputes/new"
-            className="px-5 py-2.5 rounded-[6px] text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white transition-colors shadow-sm flex items-center gap-2"
-          >
-            <span>File a Dispute</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+              <div className="space-y-1.5 text-[10px] font-mono text-slate-300">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">FRAMEWORK</span>
+                  <span className="text-white font-semibold">CPA 2019 · DPDPA</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">RESOLUTION</span>
+                  <span className="text-teal-300 font-semibold">Nash + Human Mediation</span>
+                </div>
+                <div className="flex items-center justify-between pt-1 border-t border-slate-800">
+                  <span className="inline-flex items-center gap-1 text-emerald-300">
+                    <Lock className="w-3 h-3" />
+                    <span>SHA-256 Audit Chain</span>
+                  </span>
+                  <span className="text-slate-400">Verified</span>
+                </div>
+              </div>
+            </div>
 
-          <Link
-            href="/dashboard"
-            className="px-5 py-2.5 rounded-[6px] text-xs font-semibold bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors shadow-sm"
-          >
-            <span>Browse Active Cases</span>
-          </Link>
+            <span className="text-5xl sm:text-7xl lg:text-[5.5rem] font-black tracking-tighter text-[#0E6B5C] dark:text-teal-400 leading-none select-none">
+              IT
+            </span>
+          </div>
 
-          <Link
-            href="/verify"
-            className="px-4 py-2.5 rounded-[6px] text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors flex items-center gap-1.5"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-            <span>Verify a Certificate</span>
-          </Link>
+          <div className="space-y-3 max-w-3xl mx-auto">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-snug">
+              Explainable online dispute resolution for consumer &amp; commercial claims in India.
+            </h1>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Analyze full court petitions and complaints, ground claims against India Code statutes, synthesize fair Nash bargaining options, and execute tamper-evident Section 27 settlement agreements in days instead of months.
+            </p>
+          </div>
+
+          {/* Primary Action Buttons */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href="/disputes/new"
+              className="px-5 py-2.5 rounded-[6px] text-xs font-semibold bg-[#0E6B5C] hover:bg-[#0A5246] text-white transition-colors shadow-sm inline-flex items-center gap-2"
+            >
+              <span>File a Dispute</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+
+            <Link
+              href="/disputes/ingest-docket"
+              className="px-5 py-2.5 rounded-[6px] text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition-colors shadow-sm inline-flex items-center gap-2"
+            >
+              <FileUp className="w-3.5 h-3.5 text-teal-300" />
+              <span>Upload Case Document (.pdf / .txt)</span>
+            </Link>
+
+            <Link
+              href="/dashboard"
+              className="px-5 py-2.5 rounded-[6px] text-xs font-semibold bg-white dark:bg-[#161B22] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors shadow-sm"
+            >
+              <span>Browse Active Cases</span>
+            </Link>
+
+            <Link
+              href="/verify"
+              className="px-4 py-2.5 rounded-[6px] text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors inline-flex items-center gap-1.5"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+              <span>Verify a Certificate</span>
+            </Link>
+          </div>
         </div>
       </section>
 

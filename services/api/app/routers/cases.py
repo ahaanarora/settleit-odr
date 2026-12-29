@@ -188,12 +188,13 @@ def create_guided_case(
             metadata_json={"invite_token": invite_token, "mock_otp": mock_otp}
         )
 
-    # 4. Generate AI Reference Range & Proposals
+    # 4. Generate AI Reference Range & Proposals using real narrative entity score
+    initial_ev_result = calculate_evidence_score([], narrative_text=nar_text, extracted_entities=entities)
     proposals_data = compute_nash_proposal_options(
         claim_amount=new_case.claim_amount,
         currency=new_case.currency,
         legal_category=new_case.legal_category,
-        evidence_score=0.50,
+        evidence_score=initial_ev_result["score"],
         initiator_goal=case_in.desired_outcome
     )
     for p in proposals_data:
@@ -318,12 +319,15 @@ def create_case(
             }
         )
 
-        # 3. Generate initial 3 Nash proposals
+        # 3. Generate initial 3 Nash proposals from narrative entity corroboration
+        initial_ev_result = calculate_evidence_score(
+            [], narrative_text=case_in.initial_narrative, extracted_entities=entities
+        )
         proposals_data = compute_nash_proposal_options(
             claim_amount=new_case.claim_amount,
             currency=new_case.currency,
             legal_category=new_case.legal_category,
-            evidence_score=0.45,  # initial score before evidence upload
+            evidence_score=initial_ev_result["score"],
             initiator_goal=case_in.stated_goal
         )
 

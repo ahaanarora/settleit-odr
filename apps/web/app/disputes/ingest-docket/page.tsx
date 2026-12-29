@@ -512,7 +512,7 @@ PRAYER:
                     </h3>
                   </div>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-50 text-[#0E6B5C] border border-teal-200">
-                    Confidence: {analysisResult.ai_scores?.classification_confidence || 96}%
+                    Classifier Confidence: {analysisResult.ai_scores?.classification_confidence ?? 0}%
                   </span>
                 </div>
 
@@ -521,90 +521,62 @@ PRAYER:
                   <div className="flex items-center gap-4">
                     <div className="w-16 h-16 rounded-full bg-[#0E6B5C] text-white flex flex-col items-center justify-center shrink-0 shadow-sm">
                       <span className="text-xl font-bold font-mono leading-none">
-                        {analysisResult.ai_scores?.overall_evidence_score || 86}%
+                        {analysisResult.ai_scores?.overall_evidence_score ?? 0}%
                       </span>
                       <span className="text-[9px] uppercase tracking-wider text-teal-100 mt-0.5">Strength</span>
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-slate-900 text-sm">
-                          {analysisResult.ai_scores?.evidence_level || 'High'} Evidentiary Merit
+                          {analysisResult.ai_scores?.evidence_level ?? 'Evaluated'} Evidentiary Merit
                         </span>
                         <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-semibold uppercase">
-                          Tier 1 Mediation Ready
+                          {(analysisResult.ai_scores?.overall_evidence_score ?? 0) >= 65 ? 'Tier 1 Mediation Ready' : 'Upload Supporting Proof'}
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                        {analysisResult.ai_scores?.recommendation ||
-                          'Strong documentary foundation established with verifiable transaction invoices and notice proof.'}
+                        {analysisResult.ai_scores?.recommendation}
                       </p>
+                      {analysisResult.ai_scores?.uploaded_file_sha256 && (
+                        <p className="text-[10px] font-mono text-emerald-800 mt-1 break-all">
+                          Document SHA-256: {analysisResult.ai_scores.uploaded_file_sha256}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div className="border-t sm:border-t-0 sm:border-l border-teal-200/60 pt-3 sm:pt-0 sm:pl-4 text-xs font-mono shrink-0 space-y-1">
                     <div className="text-[10px] text-slate-400 uppercase">Settlement Likelihood</div>
                     <div className="text-lg font-bold text-[#0E6B5C]">
-                      {analysisResult.ai_scores?.settlement_likelihood || 88}%
+                      {analysisResult.ai_scores?.settlement_likelihood ?? 0}%
                     </div>
-                    <div className="text-[10px] text-slate-500">Statutory Grounding: {analysisResult.ai_scores?.statutory_grounding_score || 86}%</div>
+                    <div className="text-[10px] text-slate-500">
+                      Statutory Match: {analysisResult.ai_scores?.statutory_grounding_score ?? 0}%
+                    </div>
                   </div>
                 </div>
 
-                {/* Dimensional Breakdown Factors */}
+                {/* Real Calculated Breakdown Factors */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 bg-slate-50 rounded border border-slate-200 space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800 text-[11px]">Documentary Proof</span>
-                      <span className="font-mono text-[#0E6B5C] font-bold text-[11px]">
-                        {analysisResult.ai_scores?.factors?.[0]?.score || 85.7}%
-                      </span>
+                  {(analysisResult.ai_scores?.factors || []).map((factor: any, idx: number) => (
+                    <div key={idx} className="p-3 bg-slate-50 rounded border border-slate-200 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-800 text-[11px]">{factor.name}</span>
+                        <span className="font-mono text-[#0E6B5C] font-bold text-[11px]">
+                          {typeof factor.score === 'number' ? `${factor.score}%` : (factor.passed ? 'Verified' : 'Pending')}
+                        </span>
+                      </div>
+                      <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                        <div
+                          className="bg-[#0E6B5C] h-1.5 rounded-full"
+                          style={{ width: `${typeof factor.score === 'number' ? factor.score : (factor.passed ? 100 : 15)}%` }}
+                        />
+                      </div>
+                      <p className="text-[10px] text-slate-500 mt-1">
+                        {factor.detail}
+                      </p>
                     </div>
-                    <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                      <div
-                        className="bg-[#0E6B5C] h-1.5 rounded-full"
-                        style={{ width: `${analysisResult.ai_scores?.factors?.[0]?.score || 85.7}%` }}
-                      />
-                    </div>
-                    <p className="text-[10px] text-slate-500 mt-1">
-                      {analysisResult.ai_scores?.factors?.[0]?.detail || 'Invoices, notices, and payment receipts attached.'}
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-slate-50 rounded border border-slate-200 space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800 text-[11px]">SHA-256 Hash Audit</span>
-                      <span className="font-mono text-emerald-700 font-bold text-[11px]">
-                        {analysisResult.ai_scores?.factors?.[1]?.score || 100}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                      <div
-                        className="bg-emerald-600 h-1.5 rounded-full"
-                        style={{ width: `${analysisResult.ai_scores?.factors?.[1]?.score || 100}%` }}
-                      />
-                    </div>
-                    <p className="text-[10px] text-slate-500 mt-1">
-                      {analysisResult.ai_scores?.factors?.[1]?.detail || 'All exhibits cryptographically sealed per Evidence Act Sec 65B.'}
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-slate-50 rounded border border-slate-200 space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800 text-[11px]">Narrative Alignment</span>
-                      <span className="font-mono text-teal-800 font-bold text-[11px]">
-                        {analysisResult.ai_scores?.factors?.[2]?.score || 80}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                      <div
-                        className="bg-teal-700 h-1.5 rounded-full"
-                        style={{ width: `${analysisResult.ai_scores?.factors?.[2]?.score || 80}%` }}
-                      />
-                    </div>
-                    <p className="text-[10px] text-slate-500 mt-1">
-                      {analysisResult.ai_scores?.factors?.[2]?.detail || 'Claim amounts and transaction dates corroborated.'}
-                    </p>
-                  </div>
+                  ))}
                 </div>
               </div>
 
