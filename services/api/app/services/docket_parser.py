@@ -222,7 +222,9 @@ CATEGORY_TO_DISPUTE_TYPE = {
 
 
 def _clean_party_line(raw: str) -> str:
-    cleaned = re.sub(r"\.\.\.\s*(?:COMPLAINANT|OPPOSITE PARTY.*|RESPONDENT.*|CLAIMANT.*|PETITIONER.*|शिकायतकर्ता|वादी|प्रतिवादी|विपक्षी).*", "", raw, flags=re.IGNORECASE)
+    cleaned = raw.replace("\xa0", " ").replace("\u2026", "...").replace("\xad", "-")
+    cleaned = re.sub(r"\.\.\.\s*(?:COMPLAINANT|OPPOSITE PARTY.*|RESPONDENT.*|CLAIMANT.*|PETITIONER.*|APPELLANT.*|शिकायतकर्ता|वादी|प्रतिवादी|विपक्षी).*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s+(?:Appellant|Appellants|Respondent|Respondents|Complainant|Petitioner)\b.*$", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"^\s*\d+\.\s*", "", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip(" ,.;:-")
     return cleaned[:110] if cleaned else ""
@@ -394,7 +396,8 @@ def analyze_raw_case_file(text: str) -> Dict[str, Any]:
             }
             return enriched
 
-    # 2. Detect language & normalize Devanagari digits/terms for clean regex + NLP extraction
+    # 2. Normalize PDF non-breaking spaces / soft hyphens / ellipses and detect language
+    text = text.replace("\xa0", " ").replace("\u2026", "...").replace("\xad", "-")
     detected_language = detect_script_language(text)
     ascii_text = normalize_digits_and_currency(text)
     nlp_text = build_bilingual_nlp_text(text)
@@ -412,39 +415,55 @@ def analyze_raw_case_file(text: str) -> Dict[str, Any]:
             dispute_type = "refund_refusal"
     elif any(w in nlp_lower for w in ["msmed", "section 15", "purchase order", "overdue invoice", "b2b", "unpaid b2b invoice"]):
         dispute_type = "unpaid_invoices"
+    elif dispute_type == "unpaid_invoices" and "consumer protection act" in nlp_lower and "b2b" not in nlp_lower and "msme" not in nlp_lower:
+        dispute_type = "refund_refusal"
 
-    forum_match = re.search(
-        r"(?:BEFORE THE|समक्ष)\s+([\s\S]{5,180}?)(?=\s*(?:CONSUMER\s+COMPLAINT|CONSUMER\s+CASE|COMPLAINT|CASE|PETITION|REFERENCE|IN THE MATTER|प्रकरण|शिकायत))",
-        ascii_text,
-        re.IGNORECASE
-    )
-    if forum_match:
-        forum = re.sub(r"\s+", " ", forum_match.group(1)).strip(" .:-")
+    header_block = "\n".join(ascii_text.splitlines()[:35])
+    sc_match = re.search(r"IN\s+THE\s+SUPREME\s+COURT\s+OF\s+INDIA", header_block, re.IGNORECASE)
+    if sc_match:
+        forum = "Supreme Court of India (Civil Appellate Jurisdiction)"
     else:
-        forum_line = re.search(r"(?:BEFORE THE|जिला उपभोक्ता[^\n\r]*|राज्य उपभोक्ता[^\n\r]*)\s*([^\n\r]*)", ascii_text, re.IGNORECASE)
-        if forum_line:
-            raw_f = re.sub(r"\s*(?:प्रकरण|शिकायत|COMPLAINT|CASE)\s*(?:संख्या|NO\.?).*$", "", forum_line.group(0), flags=re.IGNORECASE)
-            forum = re.sub(r"\s+", " ", raw_f).replace("BEFORE THE", "").strip(" .:-")
+        forum_match = re.search(
+            r"(?:BEFORE THE|समक्ष)\s+([\s\S]{5,180}?)(?=\s*(?:CONSUMER\s+COMPLAINT|CONSUMER\s+CASE|COMPLAINT|CASE|PETITION|REFERENCE|IN THE MATTER|प्रकरण|शिकायत))",
+            header_block if "BEFORE THE" in header_block.upper() else ascii_text,
+            re.IGNORECASE
+        )
+        if forum_match:
+            forum = re.sub(r"\s+", " ", forum_match.group(1)).strip(" .:-")
         else:
-            forum = "जिला उपभोक्ता विवाद प्रतितोष आयोग" if detected_language == "hi" else "District Consumer Disputes Redressal Commission"
+            forum_line = re.search(r"(?:BEFORE THE|जिला उपभोक्ता[^\n\r]*|राज्य उपभोक्ता[^\n\r]*)\s*([^\n\r]*)", ascii_text, re.IGNORECASE)
+            if forum_line:
+                raw_f = re.sub(r"\s*(?:प्रकरण|शिकायत|COMPLAINT|CASE)\s*(?:संख्या|NO\.?).*$", "", forum_line.group(0), flags=re.IGNORECASE)
+                forum = re.sub(r"\s+", " ", raw_f).replace("BEFORE THE", "").strip(" .:-")
+            else:
+                forum = "जिला उपभोक्ता विवाद प्रतितोष आयोग" if detected_language == "hi" else "District Consumer Disputes Redressal Commission"
 
+    ca_match = re.search(r"CIVIL\s+APPEAL\s+NOS?\.?\s*[\d\-\s]+OF\s+\d{4}", header_block, re.IGNORECASE)
     citation_match = re.search(
         r"(?:COMPLAINT\s+(?:PETITION\s+)?NO\.?|CASE\s+NO\.?|प्रकरण\s+संख्या|शिकायत\s+संख्या|DC\/\d+\/[A-Z]+\/\d+\/\d+|CC\/\d+\/\d{4}|CITATION)\s*[:\-–]?\s*([A-Z0-9\/\-]{4,})",
         ascii_text,
         re.IGNORECASE
     )
-    if citation_match:
+    if ca_match:
+        citation = re.sub(r"\s+", " ", ca_match.group(0)).strip()
+    elif citation_match:
         citation = citation_match.group(1).strip()
     else:
         direct_cc = re.search(r"\b(?:DC\/\d+\/)?(?:CC|FA|RP|EA)\/\d+\/\d{4}\b", ascii_text, re.IGNORECASE)
         citation = direct_cc.group(0).upper() if direct_cc else f"DCDRC/CC/{datetime.now().year}/{datetime.now().strftime('%H%M')}"
 
-    # Extract parties cleanly (supports English and Hindi petitions)
+    # Extract parties cleanly (supports DCDRC petitions, Supreme Court appeals, and Hindi petitions)
     comp_match = re.search(
-        r"(?:IN THE MATTER OF:?\s*|मामले में:?\s*)?([^\n\r]+?)\s*(?:\.\.\.\s*(?:COMPLAINANT|PETITIONER|SUPPLIER|CLAIMANT|शिकायतकर्ता|वादी))",
-        ascii_text,
-        re.IGNORECASE | re.DOTALL
+        r"(?:IN THE MATTER OF:?\s*|मामले में:?\s*)?([^\n\r]+?)\s*(?:\.\.\.\s*(?:COMPLAINANT|PETITIONER|SUPPLIER|CLAIMANT|APPELLANT|शिकायतकर्ता|वादी)|\s+(?:Appellant|Complainant|Petitioner)\b)",
+        header_block,
+        re.IGNORECASE
     )
+    if not comp_match:
+        comp_match = re.search(
+            r"(?:IN THE MATTER OF:?\s*|मामले में:?\s*)?([^\n\r]+?)\s*(?:\.\.\.\s*(?:COMPLAINANT|PETITIONER|SUPPLIER|CLAIMANT|शिकायतकर्ता|वादी))",
+            ascii_text,
+            re.IGNORECASE | re.DOTALL
+        )
     if not comp_match:
         comp_match = re.search(r"(?:शिकायतकर्ता|वादी)\s*[:\-–]\s*([^\n\r]+)", ascii_text)
 
@@ -452,7 +471,7 @@ def analyze_raw_case_file(text: str) -> Dict[str, Any]:
         comp_lines = [l.strip() for l in comp_match.group(1).splitlines() if l.strip()]
         complainant_name = _clean_party_line(comp_lines[-1]) if comp_lines else ("शिकायतकर्ता पक्ष" if detected_language == "hi" else "Complainant Party")
     else:
-        vs_match = re.search(r"([A-Z\u0900-\u097F][^\n\r]{2,50}?)\s+(?:v\.|vs\.?|VERSUS|बनाम)\s+([^\n\r]{3,80})", ascii_text)
+        vs_match = re.search(r"([A-Z\u0900-\u097F][^\n\r]{2,60}?)\s+(?:v\.|vs\.?|VERSUS|बनाम)\s+([^\n\r]{3,80})", ascii_text, re.IGNORECASE)
         complainant_name = _clean_party_line(vs_match.group(1)) if vs_match else ("शिकायतकर्ता पक्ष" if detected_language == "hi" else "Complainant Party")
 
     resp_match = re.search(
