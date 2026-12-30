@@ -15,7 +15,6 @@ import {
   Settings, 
   UserCheck, 
   ChevronRight,
-  Scale,
   FileText,
   LogOut,
   LogIn
@@ -34,7 +33,6 @@ export default function AppSidebar() {
     { name: isHi ? 'मध्यस्थ डेस्क' : 'Mediation Desk', href: '/mediator', icon: Gavel },
     { name: isHi ? 'सिस्टम विश्लेषण' : 'System Analytics', href: '/analytics', icon: BarChart3 },
     { name: isHi ? 'प्रमाणपत्र सत्यापित करें' : 'Verify Certificate', href: '/verify', icon: ShieldCheck },
-    { name: isHi ? 'कानूनी ज्ञान आधार' : 'Legal Knowledge Base', href: '/admin/legal', icon: Scale, tag: 'RAG' },
     ...(isDemoMode ? [{ name: isHi ? 'देव आउटबॉक्स (SMS/ईमेल)' : 'Dev Outbox (SMS/Email)', href: '/dev/outbox', icon: Mail, tag: 'DEV' }] : []),
     { name: isHi ? 'सेटिंग्स और गोपनीयता' : 'Settings & Privacy', href: '/settings', icon: Settings },
   ];
