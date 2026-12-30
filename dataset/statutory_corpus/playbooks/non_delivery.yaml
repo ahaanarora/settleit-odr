@@ -1,0 +1,39 @@
+dispute_type: non_delivery
+display_name: Non-Delivery of Goods or Unperformed Service
+description: Transactions where consideration was paid but the seller/provider failed to deliver goods or perform the contracted service within the promised timeframe.
+
+statutory_provisions:
+  - act: Consumer Protection Act, 2019
+    section: "2(11)"
+    heading: Definition of deficiency
+    relevance: Non-delivery or failure to render promised service constitutes actionable deficiency in service.
+  - act: Consumer Protection (E-Commerce) Rules, 2020
+    section: "Rule 4(3)"
+    heading: Duties of e-commerce entities
+    relevance: Entity must acknowledge grievances within 48 hours and resolve delivery complaints within one month.
+  - act: Consumer Protection (E-Commerce) Rules, 2020
+    section: "Rule 5(2)"
+    heading: Liabilities of marketplace e-commerce entities
+    relevance: Marketplace must display accurate delivery timelines and grievance contact.
+
+limitation_and_notice_periods:
+  statutory_limitation: 2 years from promised delivery date
+  statutory_notice_period: 15 days formal notice demanding delivery or full refund
+  recommended_settlement_window: 5 to 7 days
+
+key_evidence:
+  mandatory:
+    - Order receipt showing promised delivery date
+    - Proof of payment / payment deduction
+    - Carrier tracking showing lack of delivery or lost status
+  supporting:
+    - Communications with seller regarding delay
+    - Written merchant admission of inventory shortage
+
+typical_remedies:
+  - Immediate 100% refund of payment
+  - Expedited dispatch of replacement shipment with waived shipping fees
+  - Compensation for consequential expenses if time-sensitive purchase
+
+settlement_guidelines:
+  standard: If non-delivery exceeds 14 days past estimated window, prompt 100% refund is the standard statutory baseline.

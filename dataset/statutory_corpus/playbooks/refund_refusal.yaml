@@ -1,0 +1,46 @@
+dispute_type: refund_refusal
+display_name: Refund Refusal / Withholding
+description: Consumer or commercial transactions where payment was completed but refund was withheld or refused following cancellation, return, or order failure.
+
+statutory_provisions:
+  - act: Consumer Protection Act, 2019
+    section: "2(47)"
+    heading: Definition of unfair trade practice
+    relevance: Categorizes refusal to refund consideration within stipulated period or 30 days after return as an unfair trade practice.
+  - act: Consumer Protection (E-Commerce) Rules, 2020
+    section: "Rule 7"
+    heading: Duties with respect to refund of payment
+    relevance: Mandates timely processing of refunds and prohibits unilateral consumer cancellation penalties without reciprocal merchant obligations.
+  - act: Consumer Protection (E-Commerce) Rules, 2020
+    section: "Rule 6(3)"
+    heading: Duties of sellers on marketplace
+    relevance: Sellers may not refuse to take back goods or refuse refund if goods/services are defective, deficient, or non-conforming.
+  - act: Mediation Act, 2023
+    section: "Section 27"
+    heading: Enforcement of mediated settlement agreement
+    relevance: Provides statutory legal force to mediated monetary refund agreements.
+
+limitation_and_notice_periods:
+  statutory_limitation: 2 years from date of cause of action (Consumer Protection Act, 2019 Sec 69)
+  statutory_notice_period: 15 to 30 days formal written demand prior to initiating legal complaint
+  recommended_settlement_window: 7 to 14 days
+
+key_evidence:
+  mandatory:
+    - Proof of payment (Bank statement, UPI receipt, payment gateway transaction ID)
+    - Order confirmation or commercial booking voucher
+    - Written refund request with date and timestamp
+  supporting:
+    - Merchant cancellation policy acknowledgment
+    - Merchant email/chat denial or proof of 30+ days lack of response
+    - Delivery/return tracking confirmation (AWB/POD)
+
+typical_remedies:
+  - Full refund of original consideration to source account
+  - Partial refund where partial benefit was received
+  - Full refund with interest (typically 6-9% p.a. for prolonged withholding)
+  - Merchant store credit / voucher (only with explicit mutual consent)
+
+settlement_guidelines:
+  tier_1_fast_track: Claims under Rs 25,000 should prioritize 100% principal refund within 5 business days.
+  tier_2_commercial: B2B or airline/hotel bookings with intermediate agency may apportion refund between booking platform and end service provider.

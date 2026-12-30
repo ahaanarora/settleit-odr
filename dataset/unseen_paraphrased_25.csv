@@ -1,0 +1,26 @@
+﻿sample_id,category,category_label,text
+UNSEEN-01,refund,Refund & Cancellation Dispute,"I was double charged ₹12,500 on order #ORD-99124 on 14th October 2026."
+UNSEEN-02,refund,Refund & Cancellation Dispute,"Airline cancelled flight due to weather and offered credit shell instead of ₹38,450 bank refund."
+UNSEEN-03,refund,Refund & Cancellation Dispute,"Returned unopened camera within 7-day return window but seller still hasn't credited ₹22,000 back."
+UNSEEN-04,refund,Refund & Cancellation Dispute,"Annual gym subscription auto-renewed without consent; management refuses to reverse ₹8,999 debit."
+UNSEEN-05,refund,Refund & Cancellation Dispute,"Hotel cancelled booking due to renovation but withheld my ₹15,000 advance deposit."
+UNSEEN-06,non_delivery,Non-Delivery & Fulfillment Failure,"Courier status shows delivered on portal, yet apartment CCTV confirms no parcel arrived for order ₹18,500."
+UNSEEN-07,non_delivery,Non-Delivery & Fulfillment Failure,"Paid ₹11,200 three weeks ago for festive hampers; shipment tracking stuck at sorting warehouse."
+UNSEEN-08,non_delivery,Non-Delivery & Fulfillment Failure,"Merchant took ₹42,000 for office chairs with 48-hour shipping guarantee and never dispatched the truck."
+UNSEEN-09,non_delivery,Non-Delivery & Fulfillment Failure,"Logistics partner confirmed parcel lost in transit at hub, but vendor refuses resend or reimbursement."
+UNSEEN-10,non_delivery,Non-Delivery & Fulfillment Failure,"Ordered medical equipment worth ₹9,500; delivery agent handed box to unknown stranger."
+UNSEEN-11,defective_product,Defective Goods & Product Conformity,"Newly unboxed laptop worth ₹64,990 has motherboard flickering and overheating within two weeks."
+UNSEEN-12,defective_product,Defective Goods & Product Conformity,LED television screen arrived cracked and sparked when plugged into the wall socket.
+UNSEEN-13,defective_product,Defective Goods & Product Conformity,Washing machine leaked water on first wash cycle; technician confirmed factory seal defect.
+UNSEEN-14,defective_product,Defective Goods & Product Conformity,Left earbud in wireless headphones has zero audio output straight out of the sealed box.
+UNSEEN-15,defective_product,Defective Goods & Product Conformity,Electric scooter motor seized and brakes squealed in week one; dealer denies warranty claim.
+UNSEEN-16,service_quality,Service Quality & Contract Performance,Interior contractor used cheap particle board instead of waterproof marine ply in modular kitchen.
+UNSEEN-17,service_quality,Service Quality & Contract Performance,"Marketing agency missed all SEO targets and delivered AI gibberish articles for ₹55,000 retainer."
+UNSEEN-18,service_quality,Service Quality & Contract Performance,Wedding caterer arrived three hours late with half the dishes missing from the agreed menu.
+UNSEEN-19,service_quality,Service Quality & Contract Performance,"Auto garage billed ₹19,000 for transmission overhaul, yet gearbox failed 20 km down the highway."
+UNSEEN-20,service_quality,Service Quality & Contract Performance,Cloud migration vendor caused 18 hours of unscheduled production database downtime.
+UNSEEN-21,b2b_invoice,B2B Commercial Invoice & Milestone Dispute,"Client approved software milestone in email, yet GST invoice of ₹1,85,000 overdue past 45 days under MSMED Act."
+UNSEEN-22,b2b_invoice,B2B Commercial Invoice & Milestone Dispute,Supplied 500 packaging cartons under PO #882; buyer accepted warehouse delivery but withholds 60% balance.
+UNSEEN-23,b2b_invoice,B2B Commercial Invoice & Milestone Dispute,Logistics vendor charged 35% extra demurrage beyond Master Service Agreement rate card.
+UNSEEN-24,b2b_invoice,B2B Commercial Invoice & Milestone Dispute,"Corporate buyer signed consulting timesheets but disputes ₹1,40,000 invoice 90 days later."
+UNSEEN-25,b2b_invoice,B2B Commercial Invoice & Milestone Dispute,Wholesale textile buyer paid half the invoice without issuing any debit note within 7-day inspection window.

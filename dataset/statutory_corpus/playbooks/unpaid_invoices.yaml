@@ -1,0 +1,40 @@
+dispute_type: unpaid_invoices
+display_name: Unpaid Commercial Invoices / B2B Dues
+description: Commercial, vendor, freelancer, or MSME contracts where deliverables or goods were accepted but payment remains withheld past agreed credit terms.
+
+statutory_provisions:
+  - act: Mediation Act, 2023
+    section: "Section 27"
+    heading: Enforcement of mediated settlement agreement
+    relevance: Mediated commercial settlement agreement enforceable as a civil court decree under Code of Civil Procedure, 1908.
+  - act: Information Technology Act, 2000
+    section: "Section 10A"
+    heading: Validity of contracts formed through electronic means
+    relevance: Recognizes digital purchase orders, invoices, and email approvals as legally enforceable contracts.
+  - act: Mediation Act, 2023
+    section: "Section 20"
+    heading: Mediated settlement agreement
+    relevance: Enforceable electronic execution of commercial settlement terms.
+
+limitation_and_notice_periods:
+  statutory_limitation: 3 years from invoice due date (Limitation Act, 1963)
+  statutory_notice_period: 15 to 30 days formal demand notice
+  recommended_settlement_window: 7 to 21 days
+
+key_evidence:
+  mandatory:
+    - Master Services Agreement, Purchase Order, or written proposal acceptance
+    - GST tax invoice with delivery date and payment terms
+    - Proof of delivery / milestone sign-off (email approval, delivery challan)
+  supporting:
+    - Statement of accounts / ledger reconciliation
+    - Debtor acknowledgment of debt or promise to pay
+
+typical_remedies:
+  - Immediate settlement of full principal invoice value
+  - Discounted lump-sum settlement (e.g. 85-95% of principal in exchange for 48-hour settlement)
+  - Structured installment plan (e.g. 3-4 monthly tranches with acceleration clause on default)
+  - Interest on overdue amount (typically MSME statutory rate or agreed contract rate)
+
+settlement_guidelines:
+  cash_flow_priority: For MSMEs and independent vendors, rapid milestone payment plans are preferred over prolonged court litigation.

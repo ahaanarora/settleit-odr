@@ -1,0 +1,40 @@
+dispute_type: defective_goods
+display_name: Defective Goods / Product Non-Conformity
+description: Tangible products delivered with manufacturing defects, functional malfunctions, transit damage, or deviation from advertised specifications.
+
+statutory_provisions:
+  - act: Consumer Protection Act, 2019
+    section: "84"
+    heading: Liability of product manufacturer
+    relevance: Establishes strict liability for manufacturing defects, design defects, or failure to conform to express warranties.
+  - act: Consumer Protection Act, 2019
+    section: "39"
+    heading: Findings of District Commission and orders of relief
+    relevance: Statutory hierarchy of remedies - removal of defects, replacement with new goods, or return of price with compensation.
+  - act: Consumer Protection (E-Commerce) Rules, 2020
+    section: "Rule 6(3)"
+    heading: Duties of sellers on marketplace
+    relevance: Mandatory return acceptance for defective, spurious, or non-matching goods.
+
+limitation_and_notice_periods:
+  statutory_limitation: 2 years from date defect was discovered or should reasonably have been discovered
+  statutory_notice_period: Prompt notification within warranty/return window (e.g. 7-15 days from delivery)
+  recommended_settlement_window: 7 to 10 days
+
+key_evidence:
+  mandatory:
+    - Purchase invoice showing serial number/model
+    - Unboxing video, photographs, or service center diagnostic report
+    - Proof of reporting defect within reasonable timeframe
+  supporting:
+    - Official authorized service center job sheet or rejection slip
+    - Warranty card / terms document
+
+typical_remedies:
+  - Free authorized repair and restoration of product to factory specifications
+  - Full unit replacement with identical or equivalent brand-new product
+  - Full refund upon return of defective item
+  - Price reduction / partial refund if buyer retains product with minor cosmetic flaw
+
+settlement_guidelines:
+  defect_within_30_days: Strong presumption favoring full replacement or 100% refund rather than repeated repairs.

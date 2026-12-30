@@ -1,0 +1,449 @@
+[
+  {
+    "id": "consumer_protection_act_2019_27",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(7)",
+    "heading": "Definition of \"consumer\"",
+    "text": "\"consumer\" means any person who—\n(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any user of such goods other than the person who buys such goods for consideration paid or promised... but does not include a person who obtains such goods for resale or for any commercial purpose; or\n(ii) hires or avails of any service for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any beneficiary of such service other than the person who hires or avails of the services for consideration paid or promised...",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.938113+00:00",
+        "source_file": "consumer_protection_act_2019.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_211",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(11)",
+    "heading": "Definition of \"deficiency\"",
+    "text": "\"deficiency\" means any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance which is required to be maintained by or under any law for the time being in force or has been undertaken to be performed by a person in pursuance of a contract or otherwise in relation to any service and includes—\n(i) any act of negligence or omission or commission by such person which causes loss or injury to the consumer;\n(ii) deliberate withholding of relevant information by such person to the consumer.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.938170+00:00",
+        "source_file": "consumer_protection_act_2019.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_247",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(47)",
+    "heading": "Definition of \"unfair trade practice\"",
+    "text": "\"unfair trade practice\" means a trade practice which, for the purpose of promoting the sale, use or supply of any goods or for the provision of any service, adopts any unfair method or unfair or deceptive practice including—\n(a) falsely representing that the goods are of a particular standard, quality, quantity, grade, composition, style or model;\n(b) refusing, after selling goods or providing services, to take back or withdraw defective goods or to withdraw or discontinue deficient services and to refund the consideration thereof within the period stipulated in the bill or cash memorandum or within thirty days.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": "Adv. Ananya Iyer (D/1429/2018)",
+    "verified_on": "2026-11-22T13:02:00.118305+00:00",
+    "verification_status": "verified",
+    "is_placeholder": false,
+    "version": 2,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.938191+00:00",
+        "source_file": "consumer_protection_act_2019.txt"
+      },
+      {
+        "version": 2,
+        "action": "verified_against_official_statute",
+        "verified_by": "Adv. Ananya Iyer (D/1429/2018)",
+        "notes": "Verified against official Gazette Notification No. 35",
+        "timestamp": "2026-11-22T13:02:00.118531+00:00"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_35",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "35",
+    "heading": "Manner in which complaint shall be made",
+    "text": "(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by—\n(a) the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided;\n(b) any recognised consumer association, whether the consumer to whom the goods sold or delivered or service provided is a member of such association or not;\n(c) one or more consumers, where there are numerous consumers having the same interest; or\n(d) the Central Government, the Central Authority or the State Government.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.938207+00:00",
+        "source_file": "consumer_protection_act_2019.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_39",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "39",
+    "heading": "Findings of District Commission and orders of relief",
+    "text": "(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices are proved, it shall issue an order to the opposite party directing him to do one or more of the following things, namely:—\n(a) to remove the defect pointed out by the appropriate laboratory from the goods in question;\n(b) to replace the goods with new goods of similar description which shall be free from any defect;\n(c) to return to the complainant the price, or, as the case may be, the charges paid by the complainant along with such interest on such price or charges as may be decided;\n(d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury suffered by the consumer due to the negligence of the opposite party.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.938223+00:00",
+        "source_file": "consumer_protection_act_2019.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_84",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "84",
+    "heading": "Liability of product manufacturer",
+    "text": "A product manufacturer shall be liable in a product liability action, if—\n(a) the product contains a manufacturing defect;\n(b) the product is defective in design;\n(c) there is a deviation from manufacturing specifications;\n(d) the product does not conform to the express warranty;\n(e) the product fails to contain adequate instructions of correct usage to prevent any harm or any warning regarding improper or incorrect usage.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.938237+00:00",
+        "source_file": "consumer_protection_act_2019.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_4",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "4",
+    "heading": "Duties of e-commerce entities",
+    "text": "(1) An e-commerce entity shall appoint a nodal person of contact or an alternate senior designated functionary who is a resident of India, to ensure compliance with the provisions of the Act or the rules made thereunder.\n(2) Every e-commerce entity shall establish an adequate grievance redressal mechanism having regard to the number of grievances ordinarily received by such entity from India, and shall appoint a grievance officer for consumer grievance redressal...\n(3) Every e-commerce entity shall ensure that the grievance officer acknowledges the receipt of any consumer complaint within forty-eight hours and redresses the complaint within one month from the date of receipt of the complaint.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942006+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_5",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "5",
+    "heading": "Liabilities of marketplace e-commerce entities",
+    "text": "(1) A marketplace e-commerce entity shall require an undertaking from sellers on its platform that description, images, and other content pertaining to goods or services on their platform is accurate and corresponds directly with the appearance, nature, quality, purpose and other general features of such good or service.\n(2) Every marketplace e-commerce entity shall provide in a clear and accessible manner, displayed prominently to its users at the appropriate place on its platform, information relating to return, refund, exchange, warranty and guarantee, delivery and shipment, modes of payment, and grievance redressal mechanism.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942059+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_6",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "6",
+    "heading": "Duties of sellers on marketplace",
+    "text": "(1) No seller offering goods or services through a marketplace e-commerce entity shall adopt any unfair trade practice whether in the course of the offer on the marketplace e-commerce platform or otherwise.\n(2) No seller shall falsely represent itself as a consumer and post reviews about goods or services or misrepresent the quality or the features of any goods or services.\n(3) No seller shall refuse to take back goods, or withdraw or discontinue services purchased or agreed to be purchased, or refuse to refund consideration paid if such goods and services are defective, deficient or spurious, or if the characteristics or features of the goods or services do not match the representations made.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942111+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_e_commerce_rules_2020_7",
+    "act": "Consumer Protection (E-Commerce) Rules",
+    "year": 2020,
+    "section_number": "7",
+    "heading": "Duties with respect to refund of payment",
+    "text": "(1) Every e-commerce entity shall effect all refunds requested by consumers in accordance with the prescribed terms, within a reasonable period of time, or as per the guidelines issued by the Reserve Bank of India or any other competent authority under any law for the time being in force.\n(2) An e-commerce entity shall not impose cancellation charges on consumers embarking on transactions after confirming purchase unless similar charges are also borne by the e-commerce entity if they cancel the purchase order unilaterally for any reason.",
+    "source_url": "https://consumeraffairs.nic.in/acts-and-rules/consumer-protection/rules-and-regulations",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.942138+00:00",
+        "source_file": "consumer_protection_ecommerce_rules_2020.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_5",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "5",
+    "heading": "Pre-litigation mediation",
+    "text": "(1) Subject to other provisions of this Act, whether any mediation agreement exists or not, any party before filing any suit or proceeding of civil or commercial nature in any court, may take steps to settle the dispute by pre-litigation mediation in accordance with the provisions of this Act:\nProvided that nothing contained in this sub-section shall prevent any court from referring the dispute to mediation at any stage of the proceeding with the consent of the parties.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944192+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_19",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "19",
+    "heading": "Role and conduct of mediator",
+    "text": "(1) The mediator shall assist the parties in an independent, neutral and impartial manner in their attempt to reach an amicable settlement of their dispute.\n(2) The mediator shall be guided by principles of objectivity and fairness and shall give consideration to, among other things, the rights and obligations of the parties, the usages of the trade concerned and the circumstances surrounding the dispute, including any previous business practices between the parties.\n(3) The mediator may conduct the mediation proceedings in such a manner as he considers appropriate, taking into account the circumstances of the case, any wishes that the parties may express and the need for a speedy settlement.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944424+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_20",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "20",
+    "heading": "Mediated settlement agreement",
+    "text": "(1) A mediated settlement agreement means and includes an agreement or contract between some or all of the parties resulting from mediation, settling some or all of the disputes between such parties, and authenticated by the mediator.\n(2) The terms of the mediated settlement agreement shall be reduced into writing and signed by the parties and authenticated by the mediator who shall provide a copy thereof to the parties.\n(3) The agreement may arrive in electronic form and authenticated through electronic signatures as defined under the Information Technology Act, 2000.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944452+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_27",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "27",
+    "heading": "Enforcement of mediated settlement agreement",
+    "text": "(1) A mediated settlement agreement resulting from a mediation signed by the parties and authenticated by the mediator shall be final and binding on the parties and persons claiming under them respectively and enforceable in accordance with the provisions of the Code of Civil Procedure, 1908, in the same manner as if it were a judgment or decree passed by a court.\n(2) The mediated settlement agreement may be relied upon by any of the parties by way of defence, set off or otherwise in any legal proceedings.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944473+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "mediation_act_2023_28",
+    "act": "Mediation Act",
+    "year": 2023,
+    "section_number": "28",
+    "heading": "Challenge to mediated settlement agreement",
+    "text": "(1) Notwithstanding anything contained in any other law for the time being in force, where a mediated settlement agreement is sought to be challenged, the party may apply to the court of competent jurisdiction on any of the following grounds, namely:—\n(i) fraud;\n(ii) corruption;\n(iii) impersonation;\n(iv) where the mediation was conducted in disputes relating to matters specified in the First Schedule:\nProvided that an application for challenging the mediated settlement agreement shall be made within ninety days from the date on which the copy of the mediated settlement agreement is received.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/19082",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.944494+00:00",
+        "source_file": "mediation_act_2023.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_27",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(7)",
+    "heading": "Definition of \"consumer\"",
+    "text": "\"consumer\" means any person who—\n(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any user of such goods other than the person who buys such goods for consideration paid or promised... but does not include a person who obtains such goods for resale or for any commercial purpose; or\n(ii) hires or avails of any service for a consideration which has been paid or promised or partly paid and partly promised...",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947523+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_211",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(11)",
+    "heading": "Definition of \"deficiency\"",
+    "text": "\"deficiency\" means any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance which is required to be maintained by or under any law for the time being in force or has been undertaken to be performed by a person in pursuance of a contract or otherwise in relation to any service and includes—\n(i) any act of negligence or omission or commission by such person to the consumer;\n(ii) deliberate withholding of relevant information by such person to the consumer.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947573+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_247",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "2(47)",
+    "heading": "Definition of \"unfair trade practice\"",
+    "text": "\"unfair trade practice\" means a trade practice which, for the purpose of promoting the sale, use or supply of any goods or for the provision of any service, adopts any unfair method or unfair or deceptive practice including refusing after selling goods or providing services to take back or withdraw defective goods or to refund the consideration contemplated.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947601+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_35",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "35",
+    "heading": "Manner in which complaint shall be made",
+    "text": "(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by—\n(a) the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided;\n(b) any recognised consumer association, whether the consumer to whom the goods sold or delivered or service provided is a member of such association or not...",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947640+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  },
+  {
+    "id": "consumer_protection_act_2019_84",
+    "act": "Consumer Protection Act",
+    "year": 2019,
+    "section_number": "84",
+    "heading": "Liability of product manufacturer",
+    "text": "A product manufacturer shall be liable in a product liability action, if—\n(a) the product contains a manufacturing defect; or\n(b) the product is defective in design; or\n(c) there is a deviation from manufacturing specifications; or\n(d) the product does not conform to the express warranty; or\n(e) the product fails to contain adequate instructions of correct usage to prevent any harm or any warning regarding improper or incorrect usage.",
+    "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+    "verified_by": null,
+    "verified_on": null,
+    "verification_status": "unverified",
+    "is_placeholder": true,
+    "version": 1,
+    "history": [
+      {
+        "version": 1,
+        "action": "ingested_from_raw",
+        "timestamp": "2026-11-22T12:56:22.947668+00:00",
+        "source_file": "sample_official_statute_raw.txt"
+      }
+    ]
+  }
+]
